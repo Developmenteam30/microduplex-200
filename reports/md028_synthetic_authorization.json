@@ -1,0 +1,9 @@
+{
+  "authority": "Project owner",
+  "decision": "AUTHORIZE_SYNTHETIC_TRAINING_EXPERIMENT",
+  "decision_date": "2026-12-08",
+  "milestone": "MD-028",
+  "real_data_training_authorized": false,
+  "scope": "synthetic_signals_only",
+  "source": "Explicit project-owner instruction in the current project conversation"
+}

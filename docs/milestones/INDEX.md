@@ -1,6 +1,6 @@
 # Milestone index
 
-The live project status is `PROJECT_ACTIVE`. Training is not authorized.
+The live project status is `PROJECT_ACTIVE`. Real-data training is not authorized. MD-028 ran a synthetic-only experiment.
 
 | Milestone | Record |
 | --- | --- |
@@ -11,3 +11,4 @@ The live project status is `PROJECT_ACTIVE`. Training is not authorized.
 | MD-023 | `NEURAL_STREAMING_PARTIALLY_VALIDATED` in `docs/milestones/MD-023.md` |
 | MD-024 | `THROUGHPUT_IMPROVES_WITH_LATENCY_TRADEOFF` in `docs/milestones/MD-024.md` |
 | MD-025 | `CONCURRENCY_IMPROVES_THROUGHPUT_WITH_TRADEOFF` in `docs/milestones/MD-025.md` |
+| MD-028 | `SYNTHETIC_TRAINING_SUCCESSFUL` in `docs/milestones/MD-028.md` |

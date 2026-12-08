@@ -1,0 +1,4068 @@
+{
+  "baseline_fingerprint": "91de50bc32501a930bc60c7b5c8a644005c906d23e58724c363cbbc5c2fd5cd9",
+  "baseline_fingerprint_after": "91de50bc32501a930bc60c7b5c8a644005c906d23e58724c363cbbc5c2fd5cd9",
+  "baseline_parameters": 3982720,
+  "baseline_unchanged": true,
+  "batch_size": 1,
+  "checkpoint_storage_bytes": 15952034,
+  "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+  "context_frames": 150,
+  "dataset": {
+    "codebooks": 8,
+    "example_count": 12,
+    "fingerprint": "9681b1d478630511b616ea5a8b88ce5f2b010a3a044ab2150c8941d1daab20af",
+    "frames": 1800,
+    "generated_channel_seconds": 48.0,
+    "label_distribution": {
+      "companion_activity": {
+        "0": 850,
+        "1": 950
+      },
+      "turn": {
+        "0": 250,
+        "1": 375,
+        "2": 575,
+        "3": 600
+      },
+      "user_activity": {
+        "0": 825,
+        "1": 975
+      }
+    },
+    "language_claim": null,
+    "limitation": "Tones and silence encoded by the frozen EnCodec checkpoint. Not Hindi, English, Hinglish, or conversation.",
+    "natural_speech": false,
+    "sample_rate": 24000,
+    "seed": 20261208,
+    "timeline_seconds": 24.0,
+    "train_count": 8,
+    "validation_count": 4,
+    "vocab": 1024
+  },
+  "default_candidate_unchanged": true,
+  "device": "cpu",
+  "evaluation": {
+    "parameter_max_abs_from_baseline": 0.03301271051168442,
+    "train": {
+      "final": {
+        "examples": 8,
+        "finite": true,
+        "loss": 7.242163360118866,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.72689813375473,
+          "companion_activity": 0.6302783414721489,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.2910406589508057,
+          "user_activity": 0.6550070866942406
+        },
+        "token_accuracy": 0.3314583333333333
+      },
+      "final_loss": 7.242163360118866,
+      "initial": {
+        "examples": 8,
+        "finite": true,
+        "loss": 7.482230365276337,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.927660286426544,
+          "companion_activity": 0.6924609765410423,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3866596221923828,
+          "user_activity": 0.6937297880649567
+        },
+        "token_accuracy": 0.0
+      },
+      "initial_loss": 7.482230365276337
+    },
+    "validation": {
+      "final": {
+        "examples": 4,
+        "finite": true,
+        "loss": 7.309709787368774,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.7770984172821045,
+          "companion_activity": 0.667257085442543,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.327763170003891,
+          "user_activity": 0.6680367738008499
+        },
+        "token_accuracy": 0.22104166666666664
+      },
+      "final_loss": 7.309709787368774,
+      "initial": {
+        "examples": 4,
+        "finite": true,
+        "loss": 7.482364296913147,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.927679657936096,
+          "companion_activity": 0.6924741268157959,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3875965774059296,
+          "user_activity": 0.6933522522449493
+        },
+        "token_accuracy": 0.0010416666666666667
+      },
+      "initial_loss": 7.482364296913147
+    }
+  },
+  "full_duplex_conversation": false,
+  "governance_after": {
+    "EXTERNAL_DATASET_DOWNLOADS_ENABLED": false,
+    "PROJECT_ACTIVE": true,
+    "PROJECT_HOLD": false,
+    "REAL_DATA_TRAINING_AUTHORIZED": false,
+    "REAL_TRAINING_EXECUTED": false,
+    "RECRUITMENT_ENABLED": false,
+    "SYNTHETIC_TRAINING_EXECUTED": true,
+    "SYNTHETIC_TRAINING_EXPERIMENT_AUTHORIZED": true,
+    "TRAINING_AUTHORIZED": false,
+    "real_data_gate_decision": "DENY",
+    "training_blocked": true
+  },
+  "governance_before": {
+    "EXTERNAL_DATASET_DOWNLOADS_ENABLED": false,
+    "PROJECT_ACTIVE": true,
+    "PROJECT_HOLD": false,
+    "REAL_DATA_TRAINING_AUTHORIZED": false,
+    "REAL_TRAINING_EXECUTED": false,
+    "RECRUITMENT_ENABLED": false,
+    "SYNTHETIC_TRAINING_EXECUTED": false,
+    "SYNTHETIC_TRAINING_EXPERIMENT_AUTHORIZED": true,
+    "TRAINING_AUTHORIZED": false,
+    "real_data_gate_decision": "DENY",
+    "training_blocked": true
+  },
+  "grad_clip": 1.0,
+  "hardware": "MacBookAir10,1",
+  "integrity_after": {
+    "adapter_unchanged": true,
+    "checkpoint_bytes": 93171529,
+    "checkpoint_bytes_match_accounting_constant": true,
+    "checkpoint_unchanged": true,
+    "configuration_unchanged": true,
+    "dialogue_d1_unchanged": true,
+    "expected": {
+      "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+      "encodec_checkpoint": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+      "microduplex/dialogue_d1.py": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+      "microduplex/encodec_stream.py": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953"
+    },
+    "hashes": {
+      "configs/candidate_c_training.yaml": "30a3db5cee680572b3752b0eea3e4486b6499d22f5d4bf10ec194c6b25b8f63b",
+      "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+      "encodec_checkpoint": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+      "microduplex/dialogue_d1.py": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+      "microduplex/encodec_stream.py": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953"
+    }
+  },
+  "integrity_before": {
+    "adapter_unchanged": true,
+    "checkpoint_bytes": 93171529,
+    "checkpoint_bytes_match_accounting_constant": true,
+    "checkpoint_unchanged": true,
+    "configuration_unchanged": true,
+    "dialogue_d1_unchanged": true,
+    "expected": {
+      "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+      "encodec_checkpoint": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+      "microduplex/dialogue_d1.py": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+      "microduplex/encodec_stream.py": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953"
+    },
+    "hashes": {
+      "configs/candidate_c_training.yaml": "30a3db5cee680572b3752b0eea3e4486b6499d22f5d4bf10ec194c6b25b8f63b",
+      "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+      "encodec_checkpoint": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+      "microduplex/dialogue_d1.py": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+      "microduplex/encodec_stream.py": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953"
+    }
+  },
+  "language_competence": false,
+  "learning_rate": 0.0001,
+  "milestone": "MD-028",
+  "mps_used": false,
+  "natural_speech": false,
+  "package_after": {
+    "codec_bytes": 93171529,
+    "dialogue_bytes": 15930880,
+    "extra_bytes": 0,
+    "remaining_bytes": 90897591,
+    "total_bytes": 109102409,
+    "within_limit": true
+  },
+  "package_before": {
+    "codec_bytes": 93171529,
+    "dialogue_bytes": 15930880,
+    "extra_bytes": 0,
+    "remaining_bytes": 90897591,
+    "total_bytes": 109102409,
+    "within_limit": true
+  },
+  "platform": "macOS-26.5.2-x86_64-i386-64bit",
+  "precision": "float32",
+  "python": "3.12.13",
+  "real_gate_after": false,
+  "reload": {
+    "checkpoint": {
+      "file_bytes": 15952034,
+      "file_sha256": "8cd57e5ad58a956bbf857a7832faa172c7f0c39bc4ed82bc893517f1d0f5a339",
+      "path": "/Users/raghunathsingh/Projects/microduplex-200/checkpoints/experiments/md028_candidate_c_synthetic/checkpoint.pt",
+      "state_sha256": "490aefcca8ed284c33b25e2c3b2a4d0c42a453c509b36aea5ecaac9ba56090a3"
+    },
+    "equivalent": true,
+    "logit_max_abs": 0.0,
+    "real_training_executed": false,
+    "stored_state_sha256": "490aefcca8ed284c33b25e2c3b2a4d0c42a453c509b36aea5ecaac9ba56090a3",
+    "streaming_interface": {
+      "frames": 4,
+      "max_abs": 0.0
+    }
+  },
+  "run": {
+    "aborted": null,
+    "completed_steps": 200,
+    "cpu_percent": {
+      "max": 365.1,
+      "n": 200,
+      "p50": 348.4,
+      "samples_are_milliseconds": false
+    },
+    "nan_or_inf": false,
+    "optimizer_steps": 200,
+    "requested_max_steps": 200,
+    "requested_probe_steps": 50,
+    "rows": [
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.38148826360702515,
+        "loss": 7.480738162994385,
+        "nonzero_gradient": true,
+        "step": 1,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.925579071044922,
+          "companion_activity": 0.6938548684120178,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.385650634765625,
+          "user_activity": 0.6962900757789612
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.37953752279281616,
+        "loss": 7.479568958282471,
+        "nonzero_gradient": true,
+        "step": 2,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.924774646759033,
+          "companion_activity": 0.6939168572425842,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.388398289680481,
+          "user_activity": 0.6916566491127014
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.23749713599681854,
+        "loss": 7.479748725891113,
+        "nonzero_gradient": true,
+        "step": 3,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.92443323135376,
+          "companion_activity": 0.693425178527832,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3882858753204346,
+          "user_activity": 0.6948667168617249
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.22173477709293365,
+        "loss": 7.486220836639404,
+        "nonzero_gradient": true,
+        "step": 4,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.931859970092773,
+          "companion_activity": 0.6908994317054749,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.387795090675354,
+          "user_activity": 0.6931113600730896
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.21199600398540497,
+        "loss": 7.481901168823242,
+        "nonzero_gradient": true,
+        "step": 5,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.927744388580322,
+          "companion_activity": 0.6913745403289795,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3864314556121826,
+          "user_activity": 0.6929778456687927
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.24871858954429626,
+        "loss": 7.476537227630615,
+        "nonzero_gradient": true,
+        "step": 6,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.922210693359375,
+          "companion_activity": 0.6925736665725708,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3847442865371704,
+          "user_activity": 0.6943145990371704
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.3702540397644043,
+        "loss": 7.47582483291626,
+        "nonzero_gradient": true,
+        "step": 7,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.921590328216553,
+          "companion_activity": 0.6916720867156982,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3861442804336548,
+          "user_activity": 0.6933578252792358
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.2677305340766907,
+        "loss": 7.488846302032471,
+        "nonzero_gradient": true,
+        "step": 8,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.933899879455566,
+          "companion_activity": 0.6936591267585754,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3878703117370605,
+          "user_activity": 0.6932029128074646
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.3837292790412903,
+        "loss": 7.474213600158691,
+        "nonzero_gradient": true,
+        "step": 9,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.920410633087158,
+          "companion_activity": 0.6909180879592896,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.38332200050354,
+          "user_activity": 0.6947744488716125
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.381793349981308,
+        "loss": 7.473818778991699,
+        "nonzero_gradient": true,
+        "step": 10,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.919815540313721,
+          "companion_activity": 0.6924100518226624,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3861392736434937,
+          "user_activity": 0.6914660930633545
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.23733863234519958,
+        "loss": 7.477363586425781,
+        "nonzero_gradient": true,
+        "step": 11,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.922142505645752,
+          "companion_activity": 0.6942175030708313,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3869191408157349,
+          "user_activity": 0.6949693560600281
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.22207626700401306,
+        "loss": 7.48322057723999,
+        "nonzero_gradient": true,
+        "step": 12,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.92922306060791,
+          "companion_activity": 0.6902112364768982,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3879977464675903,
+          "user_activity": 0.6917783617973328
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.2136729508638382,
+        "loss": 7.477710723876953,
+        "nonzero_gradient": true,
+        "step": 13,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.9240241050720215,
+          "companion_activity": 0.6911681890487671,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3846237659454346,
+          "user_activity": 0.6926410794258118
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.25092893838882446,
+        "loss": 7.472167015075684,
+        "nonzero_gradient": true,
+        "step": 14,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.91835880279541,
+          "companion_activity": 0.691988468170166,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.383354902267456,
+          "user_activity": 0.6936975717544556
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.37345096468925476,
+        "loss": 7.470359802246094,
+        "nonzero_gradient": true,
+        "step": 15,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.9167327880859375,
+          "companion_activity": 0.6905321478843689,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3846724033355713,
+          "user_activity": 0.6929312348365784
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.2681712806224823,
+        "loss": 7.486356735229492,
+        "nonzero_gradient": true,
+        "step": 16,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.931631088256836,
+          "companion_activity": 0.6936079859733582,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3873481750488281,
+          "user_activity": 0.69267338514328
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.3873387277126312,
+        "loss": 7.468820571899414,
+        "nonzero_gradient": true,
+        "step": 17,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.915504455566406,
+          "companion_activity": 0.689464807510376,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3830530643463135,
+          "user_activity": 0.6940662860870361
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.38544246554374695,
+        "loss": 7.4683332443237305,
+        "nonzero_gradient": true,
+        "step": 18,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.9149250984191895,
+          "companion_activity": 0.6918302774429321,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3841140270233154,
+          "user_activity": 0.691093385219574
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.23812855780124664,
+        "loss": 7.475057601928711,
+        "nonzero_gradient": true,
+        "step": 19,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.919919490814209,
+          "companion_activity": 0.694745659828186,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3856151103973389,
+          "user_activity": 0.6953303813934326
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.22345559298992157,
+        "loss": 7.480151653289795,
+        "nonzero_gradient": true,
+        "step": 20,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.926558017730713,
+          "companion_activity": 0.6893905401229858,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3881858587265015,
+          "user_activity": 0.6903929114341736
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.21647226810455322,
+        "loss": 7.473408222198486,
+        "nonzero_gradient": true,
+        "step": 21,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.92020320892334,
+          "companion_activity": 0.6909599900245667,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3827579021453857,
+          "user_activity": 0.6923046112060547
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.25418028235435486,
+        "loss": 7.467685699462891,
+        "nonzero_gradient": true,
+        "step": 22,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.914377689361572,
+          "companion_activity": 0.6914525032043457,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3819830417633057,
+          "user_activity": 0.6931046843528748
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.37790152430534363,
+        "loss": 7.464738845825195,
+        "nonzero_gradient": true,
+        "step": 23,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.911694049835205,
+          "companion_activity": 0.6895243525505066,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.38322913646698,
+          "user_activity": 0.6924713253974915
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.2693031430244446,
+        "loss": 7.483628273010254,
+        "nonzero_gradient": true,
+        "step": 24,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.929172515869141,
+          "companion_activity": 0.6934212446212769,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3867238759994507,
+          "user_activity": 0.6921328902244568
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.3923441767692566,
+        "loss": 7.463245868682861,
+        "nonzero_gradient": true,
+        "step": 25,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.910371780395508,
+          "companion_activity": 0.6880563497543335,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.382914423942566,
+          "user_activity": 0.6934002041816711
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.3903898000717163,
+        "loss": 7.462599277496338,
+        "nonzero_gradient": true,
+        "step": 26,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.909792423248291,
+          "companion_activity": 0.6913164854049683,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3820430040359497,
+          "user_activity": 0.6906751990318298
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.23979559540748596,
+        "loss": 7.472624778747559,
+        "nonzero_gradient": true,
+        "step": 27,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.917569160461426,
+          "companion_activity": 0.6952649354934692,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3842735290527344,
+          "user_activity": 0.6957416534423828
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.22587363421916962,
+        "loss": 7.476874351501465,
+        "nonzero_gradient": true,
+        "step": 28,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.923717021942139,
+          "companion_activity": 0.6884891390800476,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3883413076400757,
+          "user_activity": 0.6889550685882568
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.2203752100467682,
+        "loss": 7.46884298324585,
+        "nonzero_gradient": true,
+        "step": 29,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.916141986846924,
+          "companion_activity": 0.6907328963279724,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3808146715164185,
+          "user_activity": 0.6919569969177246
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.2584477663040161,
+        "loss": 7.462926864624023,
+        "nonzero_gradient": true,
+        "step": 30,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.9101386070251465,
+          "companion_activity": 0.6908934712409973,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.380553126335144,
+          "user_activity": 0.6924949288368225
+        },
+        "token_accuracy": 0.015
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.38351988792419434,
+        "loss": 7.4587788581848145,
+        "nonzero_gradient": true,
+        "step": 31,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.906339645385742,
+          "companion_activity": 0.6884700655937195,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.381731390953064,
+          "user_activity": 0.6919953227043152
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.27118271589279175,
+        "loss": 7.480643272399902,
+        "nonzero_gradient": true,
+        "step": 32,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.926479816436768,
+          "companion_activity": 0.6932052969932556,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.386043667793274,
+          "user_activity": 0.6915685534477234
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.39866092801094055,
+        "loss": 7.457301616668701,
+        "nonzero_gradient": true,
+        "step": 33,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.904902458190918,
+          "companion_activity": 0.686553955078125,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.382755994796753,
+          "user_activity": 0.6926843523979187
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.3965080976486206,
+        "loss": 7.456503868103027,
+        "nonzero_gradient": true,
+        "step": 34,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.904322147369385,
+          "companion_activity": 0.6907724738121033,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3798869848251343,
+          "user_activity": 0.6902477741241455
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.24233491718769073,
+        "loss": 7.469970703125,
+        "nonzero_gradient": true,
+        "step": 35,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.914999008178711,
+          "companion_activity": 0.6958351731300354,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.382863998413086,
+          "user_activity": 0.6961615085601807
+        },
+        "token_accuracy": 0.056666666666666664
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.2293270081281662,
+        "loss": 7.473287582397461,
+        "nonzero_gradient": true,
+        "step": 36,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.920607089996338,
+          "companion_activity": 0.6875037550926208,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3884475231170654,
+          "user_activity": 0.6874515414237976
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.2252982258796692,
+        "loss": 7.463928699493408,
+        "nonzero_gradient": true,
+        "step": 37,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.911761283874512,
+          "companion_activity": 0.6904808282852173,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.378761887550354,
+          "user_activity": 0.691591739654541
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.2636723220348358,
+        "loss": 7.457806587219238,
+        "nonzero_gradient": true,
+        "step": 38,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.905578136444092,
+          "companion_activity": 0.6902837157249451,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.379021406173706,
+          "user_activity": 0.6918371319770813
+        },
+        "token_accuracy": 0.025833333333333333
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.3901880979537964,
+        "loss": 7.45241117477417,
+        "nonzero_gradient": true,
+        "step": 39,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.900623321533203,
+          "companion_activity": 0.687299907207489,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3801331520080566,
+          "user_activity": 0.6915060877799988
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.2738519310951233,
+        "loss": 7.477338790893555,
+        "nonzero_gradient": true,
+        "step": 40,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.923490524291992,
+          "companion_activity": 0.6929810643196106,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3852980136871338,
+          "user_activity": 0.6909622550010681
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.40618467330932617,
+        "loss": 7.450916767120361,
+        "nonzero_gradient": true,
+        "step": 41,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.899067401885986,
+          "companion_activity": 0.684887170791626,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3825114965438843,
+          "user_activity": 0.691849946975708
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.40366682410240173,
+        "loss": 7.450008869171143,
+        "nonzero_gradient": true,
+        "step": 42,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.898486614227295,
+          "companion_activity": 0.6901613473892212,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3776144981384277,
+          "user_activity": 0.6898359656333923
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.24572280049324036,
+        "loss": 7.46701717376709,
+        "nonzero_gradient": true,
+        "step": 43,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.912136554718018,
+          "companion_activity": 0.696485161781311,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3813565969467163,
+          "user_activity": 0.6965624690055847
+        },
+        "token_accuracy": 0.06416666666666666
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.23380626738071442,
+        "loss": 7.469316005706787,
+        "nonzero_gradient": true,
+        "step": 44,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.917169570922852,
+          "companion_activity": 0.6864035129547119,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3884658813476562,
+          "user_activity": 0.6858605742454529
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.2311582863330841,
+        "loss": 7.458625316619873,
+        "nonzero_gradient": true,
+        "step": 45,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.907031059265137,
+          "companion_activity": 0.6901993751525879,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3765701055526733,
+          "user_activity": 0.6912009716033936
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.269783616065979,
+        "loss": 7.452279567718506,
+        "nonzero_gradient": true,
+        "step": 46,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.900668621063232,
+          "companion_activity": 0.6896052956581116,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3773512840270996,
+          "user_activity": 0.6910982131958008
+        },
+        "token_accuracy": 0.025833333333333333
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.3978135287761688,
+        "loss": 7.445616722106934,
+        "nonzero_gradient": true,
+        "step": 47,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.894543647766113,
+          "companion_activity": 0.6859679222106934,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.378394365310669,
+          "user_activity": 0.6910041570663452
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.2773017883300781,
+        "loss": 7.4736552238464355,
+        "nonzero_gradient": true,
+        "step": 48,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.920155048370361,
+          "companion_activity": 0.6927432417869568,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3844640254974365,
+          "user_activity": 0.6902921795845032
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.4148215055465698,
+        "loss": 7.444062232971191,
+        "nonzero_gradient": true,
+        "step": 49,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.892871856689453,
+          "companion_activity": 0.6830015778541565,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3821234703063965,
+          "user_activity": 0.6908251047134399
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.4117884039878845,
+        "loss": 7.443114757537842,
+        "nonzero_gradient": true,
+        "step": 50,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.892289638519287,
+          "companion_activity": 0.6894629597663879,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3751970529556274,
+          "user_activity": 0.6894657015800476
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.4173600673675537,
+        "loss": 7.442021369934082,
+        "nonzero_gradient": true,
+        "step": 51,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.891169548034668,
+          "companion_activity": 0.6821961998939514,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3816275596618652,
+          "user_activity": 0.6904348134994507
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.4143010973930359,
+        "loss": 7.441009998321533,
+        "nonzero_gradient": true,
+        "step": 52,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.890498638153076,
+          "companion_activity": 0.6886816620826721,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3744336366653442,
+          "user_activity": 0.6894419193267822
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.2511357069015503,
+        "loss": 7.463242053985596,
+        "nonzero_gradient": true,
+        "step": 53,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.908210754394531,
+          "companion_activity": 0.6982874274253845,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3799220323562622,
+          "user_activity": 0.6969475746154785
+        },
+        "token_accuracy": 0.07416666666666667
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.24085433781147003,
+        "loss": 7.464146614074707,
+        "nonzero_gradient": true,
+        "step": 54,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.91251802444458,
+          "companion_activity": 0.6856735348701477,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3887720108032227,
+          "user_activity": 0.6836986541748047
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.23994216322898865,
+        "loss": 7.45139741897583,
+        "nonzero_gradient": true,
+        "step": 55,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.900544166564941,
+          "companion_activity": 0.6897810101509094,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3738189935684204,
+          "user_activity": 0.6906672120094299
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.2790292501449585,
+        "loss": 7.444425106048584,
+        "nonzero_gradient": true,
+        "step": 56,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.893815040588379,
+          "companion_activity": 0.6882066130638123,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3748189210891724,
+          "user_activity": 0.6900231838226318
+        },
+        "token_accuracy": 0.025833333333333333
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.4094424545764923,
+        "loss": 7.435601234436035,
+        "nonzero_gradient": true,
+        "step": 57,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.885961532592773,
+          "companion_activity": 0.6825332045555115,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3752566576004028,
+          "user_activity": 0.6904104351997375
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.2826632559299469,
+        "loss": 7.469151020050049,
+        "nonzero_gradient": true,
+        "step": 58,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.915643215179443,
+          "companion_activity": 0.6939703226089478,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3842556476593018,
+          "user_activity": 0.6893125176429749
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.42809805274009705,
+        "loss": 7.433536529541016,
+        "nonzero_gradient": true,
+        "step": 59,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.884057521820068,
+          "companion_activity": 0.6785576343536377,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3797463178634644,
+          "user_activity": 0.6890881061553955
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.42430758476257324,
+        "loss": 7.432749271392822,
+        "nonzero_gradient": true,
+        "step": 60,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.883420944213867,
+          "companion_activity": 0.6863963603973389,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3711628913879395,
+          "user_activity": 0.6890835165977478
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.2563973665237427,
+        "loss": 7.459991931915283,
+        "nonzero_gradient": true,
+        "step": 61,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.9046220779418945,
+          "companion_activity": 0.7005164623260498,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3790574073791504,
+          "user_activity": 0.6972743272781372
+        },
+        "token_accuracy": 0.09333333333333334
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.24766965210437775,
+        "loss": 7.459456920623779,
+        "nonzero_gradient": true,
+        "step": 62,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.908329486846924,
+          "companion_activity": 0.685055673122406,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3888909816741943,
+          "user_activity": 0.6816919445991516
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.24807018041610718,
+        "loss": 7.445075988769531,
+        "nonzero_gradient": true,
+        "step": 63,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.894886016845703,
+          "companion_activity": 0.6894044280052185,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3713611364364624,
+          "user_activity": 0.690183699131012
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.2872713804244995,
+        "loss": 7.437669277191162,
+        "nonzero_gradient": true,
+        "step": 64,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.887943744659424,
+          "companion_activity": 0.6870483756065369,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3725835084915161,
+          "user_activity": 0.6889967918395996
+        },
+        "token_accuracy": 0.02666666666666667
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.41941291093826294,
+        "loss": 7.427332401275635,
+        "nonzero_gradient": true,
+        "step": 65,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.878838539123535,
+          "companion_activity": 0.6799089908599854,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3726552724838257,
+          "user_activity": 0.6899059414863586
+        },
+        "token_accuracy": 0.0025
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.28763720393180847,
+        "loss": 7.464733123779297,
+        "nonzero_gradient": true,
+        "step": 66,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.9114766120910645,
+          "companion_activity": 0.6943063139915466,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3835692405700684,
+          "user_activity": 0.6884081959724426
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.43928560614585876,
+        "loss": 7.425055027008057,
+        "nonzero_gradient": true,
+        "step": 67,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.876853942871094,
+          "companion_activity": 0.6753938794136047,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3782541751861572,
+          "user_activity": 0.6873562932014465
+        },
+        "token_accuracy": 0.09666666666666666
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.4346609115600586,
+        "loss": 7.4245710372924805,
+        "nonzero_gradient": true,
+        "step": 68,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.876227855682373,
+          "companion_activity": 0.6848479509353638,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.368030309677124,
+          "user_activity": 0.6888394951820374
+        },
+        "token_accuracy": 0.1125
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.26249006390571594,
+        "loss": 7.455887794494629,
+        "nonzero_gradient": true,
+        "step": 69,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.900447368621826,
+          "companion_activity": 0.7020875215530396,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3776271343231201,
+          "user_activity": 0.6974874138832092
+        },
+        "token_accuracy": 0.09416666666666666
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.25547194480895996,
+        "loss": 7.453792095184326,
+        "nonzero_gradient": true,
+        "step": 70,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.903582572937012,
+          "companion_activity": 0.6834505796432495,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3881323337554932,
+          "user_activity": 0.6794652938842773
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.25707677006721497,
+        "loss": 7.43824577331543,
+        "nonzero_gradient": true,
+        "step": 71,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.888792514801025,
+          "companion_activity": 0.6889891028404236,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.368643045425415,
+          "user_activity": 0.6896324753761292
+        },
+        "token_accuracy": 0.0675
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.2961645722389221,
+        "loss": 7.430493354797363,
+        "nonzero_gradient": true,
+        "step": 72,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.881720542907715,
+          "companion_activity": 0.6859490871429443,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3701826333999634,
+          "user_activity": 0.6877338886260986
+        },
+        "token_accuracy": 0.12
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.42989853024482727,
+        "loss": 7.418797016143799,
+        "nonzero_gradient": true,
+        "step": 73,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.871435165405273,
+          "companion_activity": 0.6774435639381409,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3699920177459717,
+          "user_activity": 0.6893743276596069
+        },
+        "token_accuracy": 0.14
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.2933543026447296,
+        "loss": 7.459496974945068,
+        "nonzero_gradient": true,
+        "step": 74,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.906741142272949,
+          "companion_activity": 0.6940666437149048,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.382363200187683,
+          "user_activity": 0.6873480081558228
+        },
+        "token_accuracy": 0.005
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.45116931200027466,
+        "loss": 7.416131973266602,
+        "nonzero_gradient": true,
+        "step": 75,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.869331359863281,
+          "companion_activity": 0.6721826195716858,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3766658306121826,
+          "user_activity": 0.6851549744606018
+        },
+        "token_accuracy": 0.15666666666666668
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.445571631193161,
+        "loss": 7.416130542755127,
+        "nonzero_gradient": true,
+        "step": 76,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.868710994720459,
+          "companion_activity": 0.6835861206054688,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3648358583450317,
+          "user_activity": 0.688675582408905
+        },
+        "token_accuracy": 0.14583333333333334
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.2695715129375458,
+        "loss": 7.451113700866699,
+        "nonzero_gradient": true,
+        "step": 77,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.895725727081299,
+          "companion_activity": 0.7034270167350769,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3759022951126099,
+          "user_activity": 0.6976115107536316
+        },
+        "token_accuracy": 0.09666666666666666
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.26436951756477356,
+        "loss": 7.447200298309326,
+        "nonzero_gradient": true,
+        "step": 78,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.898319244384766,
+          "companion_activity": 0.681063711643219,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3864541053771973,
+          "user_activity": 0.6768866181373596
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.26697614789009094,
+        "loss": 7.4308576583862305,
+        "nonzero_gradient": true,
+        "step": 79,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.882216930389404,
+          "companion_activity": 0.6885138750076294,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3656935691833496,
+          "user_activity": 0.6889971494674683
+        },
+        "token_accuracy": 0.1125
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.3057583272457123,
+        "loss": 7.42278528213501,
+        "nonzero_gradient": true,
+        "step": 80,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8750834465026855,
+          "companion_activity": 0.6847924590110779,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.367529273033142,
+          "user_activity": 0.6861886382102966
+        },
+        "token_accuracy": 0.18666666666666668
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.44096696376800537,
+        "loss": 7.409782409667969,
+        "nonzero_gradient": true,
+        "step": 81,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.863639831542969,
+          "companion_activity": 0.674774706363678,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3671011924743652,
+          "user_activity": 0.6888363361358643
+        },
+        "token_accuracy": 0.25083333333333335
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.29994863271713257,
+        "loss": 7.453551769256592,
+        "nonzero_gradient": true,
+        "step": 82,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.9014997482299805,
+          "companion_activity": 0.6934626698493958,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3807040452957153,
+          "user_activity": 0.6860944032669067
+        },
+        "token_accuracy": 0.013333333333333334
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.46380242705345154,
+        "loss": 7.406529903411865,
+        "nonzero_gradient": true,
+        "step": 83,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.861409664154053,
+          "companion_activity": 0.668601930141449,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3746371269226074,
+          "user_activity": 0.6823603510856628
+        },
+        "token_accuracy": 0.2633333333333333
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.4571177363395691,
+        "loss": 7.407275199890137,
+        "nonzero_gradient": true,
+        "step": 84,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.860786437988281,
+          "companion_activity": 0.6823501586914062,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.361495018005371,
+          "user_activity": 0.688599705696106
+        },
+        "token_accuracy": 0.26166666666666666
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.2777259647846222,
+        "loss": 7.445783615112305,
+        "nonzero_gradient": true,
+        "step": 85,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.890498638153076,
+          "companion_activity": 0.7047897577285767,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3740071058273315,
+          "user_activity": 0.6976286768913269
+        },
+        "token_accuracy": 0.03666666666666667
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.2743892967700958,
+        "loss": 7.4396538734436035,
+        "nonzero_gradient": true,
+        "step": 86,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8925676345825195,
+          "companion_activity": 0.6779252886772156,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3836755752563477,
+          "user_activity": 0.6738296151161194
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.2777280807495117,
+        "loss": 7.422906398773193,
+        "nonzero_gradient": true,
+        "step": 87,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.875156879425049,
+          "companion_activity": 0.6879622340202332,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3625255823135376,
+          "user_activity": 0.6882584095001221
+        },
+        "token_accuracy": 0.13833333333333334
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.3160535395145416,
+        "loss": 7.414495944976807,
+        "nonzero_gradient": true,
+        "step": 88,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.86802339553833,
+          "companion_activity": 0.6835121512413025,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3645555973052979,
+          "user_activity": 0.6842941045761108
+        },
+        "token_accuracy": 0.1875
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.4526273012161255,
+        "loss": 7.400199890136719,
+        "nonzero_gradient": true,
+        "step": 89,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.855424880981445,
+          "companion_activity": 0.671643853187561,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3638900518417358,
+          "user_activity": 0.6883397102355957
+        },
+        "token_accuracy": 0.2633333333333333
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.30753007531166077,
+        "loss": 7.446940898895264,
+        "nonzero_gradient": true,
+        "step": 90,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.89579439163208,
+          "companion_activity": 0.692572295665741,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3785607814788818,
+          "user_activity": 0.6845993995666504
+        },
+        "token_accuracy": 0.028333333333333332
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.4771241545677185,
+        "loss": 7.396101951599121,
+        "nonzero_gradient": true,
+        "step": 91,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8530683517456055,
+          "companion_activity": 0.6644486784934998,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3718963861465454,
+          "user_activity": 0.6788234710693359
+        },
+        "token_accuracy": 0.2633333333333333
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.46932902932167053,
+        "loss": 7.3979620933532715,
+        "nonzero_gradient": true,
+        "step": 92,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.852437973022461,
+          "companion_activity": 0.6809937357902527,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.357985258102417,
+          "user_activity": 0.6886445879936218
+        },
+        "token_accuracy": 0.2633333333333333
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.2869473397731781,
+        "loss": 7.439976215362549,
+        "nonzero_gradient": true,
+        "step": 93,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8848137855529785,
+          "companion_activity": 0.7063230276107788,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3719942569732666,
+          "user_activity": 0.6974963545799255
+        },
+        "token_accuracy": 0.030833333333333334
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.28535205125808716,
+        "loss": 7.43108606338501,
+        "nonzero_gradient": true,
+        "step": 94,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8863606452941895,
+          "companion_activity": 0.6739513874053955,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3795090913772583,
+          "user_activity": 0.6701658964157104
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.28925785422325134,
+        "loss": 7.414403915405273,
+        "nonzero_gradient": true,
+        "step": 95,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8676323890686035,
+          "companion_activity": 0.6873173117637634,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3591461181640625,
+          "user_activity": 0.6873933672904968
+        },
+        "token_accuracy": 0.14
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.3270111083984375,
+        "loss": 7.405603408813477,
+        "nonzero_gradient": true,
+        "step": 96,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8605499267578125,
+          "companion_activity": 0.6820789575576782,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3612126111984253,
+          "user_activity": 0.6819747686386108
+        },
+        "token_accuracy": 0.18083333333333335
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.4648417830467224,
+        "loss": 7.39001989364624,
+        "nonzero_gradient": true,
+        "step": 97,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.846790790557861,
+          "companion_activity": 0.6678621172904968,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3603185415267944,
+          "user_activity": 0.6879639625549316
+        },
+        "token_accuracy": 0.2708333333333333
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.31615370512008667,
+        "loss": 7.439666271209717,
+        "nonzero_gradient": true,
+        "step": 98,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.889664173126221,
+          "companion_activity": 0.6913620829582214,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.37583327293396,
+          "user_activity": 0.6828157305717468
+        },
+        "token_accuracy": 0.028333333333333332
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.4909426271915436,
+        "loss": 7.384759902954102,
+        "nonzero_gradient": true,
+        "step": 99,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.844307899475098,
+          "companion_activity": 0.6596217751502991,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3682219982147217,
+          "user_activity": 0.6744173765182495
+        },
+        "token_accuracy": 0.33916666666666667
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.48218849301338196,
+        "loss": 7.388190269470215,
+        "nonzero_gradient": true,
+        "step": 100,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.843667507171631,
+          "companion_activity": 0.6794667840003967,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3543190956115723,
+          "user_activity": 0.6888280510902405
+        },
+        "token_accuracy": 0.2866666666666667
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.2971777021884918,
+        "loss": 7.433741569519043,
+        "nonzero_gradient": true,
+        "step": 101,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8787102699279785,
+          "companion_activity": 0.7080836296081543,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3698828220367432,
+          "user_activity": 0.6971880793571472
+        },
+        "token_accuracy": 0.015833333333333335
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.29685989022254944,
+        "loss": 7.421422958374023,
+        "nonzero_gradient": true,
+        "step": 102,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.879735946655273,
+          "companion_activity": 0.669018030166626,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3736339807510376,
+          "user_activity": 0.6657825708389282
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.3014462888240814,
+        "loss": 7.405366897583008,
+        "nonzero_gradient": true,
+        "step": 103,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.859666347503662,
+          "companion_activity": 0.686560869216919,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3555665016174316,
+          "user_activity": 0.6863769292831421
+        },
+        "token_accuracy": 0.145
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.33851662278175354,
+        "loss": 7.39610481262207,
+        "nonzero_gradient": true,
+        "step": 104,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.852675437927246,
+          "companion_activity": 0.6804977655410767,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3574801683425903,
+          "user_activity": 0.6791710257530212
+        },
+        "token_accuracy": 0.21416666666666667
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.47749221324920654,
+        "loss": 7.379230499267578,
+        "nonzero_gradient": true,
+        "step": 105,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.837727069854736,
+          "companion_activity": 0.6633101105690002,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3563944101333618,
+          "user_activity": 0.6878138184547424
+        },
+        "token_accuracy": 0.3383333333333333
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.32582277059555054,
+        "loss": 7.431695461273193,
+        "nonzero_gradient": true,
+        "step": 106,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.88313627243042,
+          "companion_activity": 0.6896930932998657,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3723808526992798,
+          "user_activity": 0.6807231307029724
+        },
+        "token_accuracy": 0.028333333333333332
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.5049377083778381,
+        "loss": 7.372457027435303,
+        "nonzero_gradient": true,
+        "step": 107,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.835115909576416,
+          "companion_activity": 0.6541280150413513,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3634716272354126,
+          "user_activity": 0.6691069602966309
+        },
+        "token_accuracy": 0.33916666666666667
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.4956206977367401,
+        "loss": 7.377962112426758,
+        "nonzero_gradient": true,
+        "step": 108,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.83447265625,
+          "companion_activity": 0.6778234243392944,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.350527048110962,
+          "user_activity": 0.6890971660614014
+        },
+        "token_accuracy": 0.3416666666666667
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.30835938453674316,
+        "loss": 7.427110195159912,
+        "nonzero_gradient": true,
+        "step": 109,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.872218132019043,
+          "companion_activity": 0.7100290656089783,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3676841259002686,
+          "user_activity": 0.6967469453811646
+        },
+        "token_accuracy": 0.008333333333333333
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.3084777891635895,
+        "loss": 7.410642147064209,
+        "nonzero_gradient": true,
+        "step": 110,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.872725009918213,
+          "companion_activity": 0.6630805730819702,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3658627271652222,
+          "user_activity": 0.6606438159942627
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.31414803862571716,
+        "loss": 7.395808219909668,
+        "nonzero_gradient": true,
+        "step": 111,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.851274490356445,
+          "companion_activity": 0.6856735944747925,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3518105745315552,
+          "user_activity": 0.6851868629455566
+        },
+        "token_accuracy": 0.17083333333333334
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.3503853976726532,
+        "loss": 7.386011600494385,
+        "nonzero_gradient": true,
+        "step": 112,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.844399929046631,
+          "companion_activity": 0.6788049340248108,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3533848524093628,
+          "user_activity": 0.6758695244789124
+        },
+        "token_accuracy": 0.25416666666666665
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.49040091037750244,
+        "loss": 7.36784553527832,
+        "nonzero_gradient": true,
+        "step": 113,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.828215599060059,
+          "companion_activity": 0.6579716801643372,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3521853685379028,
+          "user_activity": 0.6879915595054626
+        },
+        "token_accuracy": 0.4266666666666667
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.3364574611186981,
+        "loss": 7.422980308532715,
+        "nonzero_gradient": true,
+        "step": 114,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8762288093566895,
+          "companion_activity": 0.6873128414154053,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3680617809295654,
+          "user_activity": 0.6783818602561951
+        },
+        "token_accuracy": 0.028333333333333332
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.5187817811965942,
+        "loss": 7.359226703643799,
+        "nonzero_gradient": true,
+        "step": 115,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.825476169586182,
+          "companion_activity": 0.6480894088745117,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3576512336730957,
+          "user_activity": 0.6630143523216248
+        },
+        "token_accuracy": 0.4791666666666667
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.5095417499542236,
+        "loss": 7.367270469665527,
+        "nonzero_gradient": true,
+        "step": 116,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.824838161468506,
+          "companion_activity": 0.6762614250183105,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3466393947601318,
+          "user_activity": 0.6892600655555725
+        },
+        "token_accuracy": 0.44083333333333335
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.3204645812511444,
+        "loss": 7.420099258422852,
+        "nonzero_gradient": true,
+        "step": 117,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.865350723266602,
+          "companion_activity": 0.7119786143302917,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.365416407585144,
+          "user_activity": 0.6963493227958679
+        },
+        "token_accuracy": 0.008333333333333333
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.32015934586524963,
+        "loss": 7.398826599121094,
+        "nonzero_gradient": true,
+        "step": 118,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.865321636199951,
+          "companion_activity": 0.6562875509262085,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3563692569732666,
+          "user_activity": 0.6548678874969482
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.32723960280418396,
+        "loss": 7.385725021362305,
+        "nonzero_gradient": true,
+        "step": 119,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.842452526092529,
+          "companion_activity": 0.6846354603767395,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3479125499725342,
+          "user_activity": 0.6838144063949585
+        },
+        "token_accuracy": 0.21416666666666667
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.36244288086891174,
+        "loss": 7.375354290008545,
+        "nonzero_gradient": true,
+        "step": 120,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.835714340209961,
+          "companion_activity": 0.6770603656768799,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3490101099014282,
+          "user_activity": 0.6721280813217163
+        },
+        "token_accuracy": 0.31666666666666665
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.5034390091896057,
+        "loss": 7.355895519256592,
+        "nonzero_gradient": true,
+        "step": 121,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.818230628967285,
+          "companion_activity": 0.6519812345504761,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3478081226348877,
+          "user_activity": 0.6885339617729187
+        },
+        "token_accuracy": 0.4666666666666667
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.347795695066452,
+        "loss": 7.413468837738037,
+        "nonzero_gradient": true,
+        "step": 122,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8689398765563965,
+          "companion_activity": 0.6838408708572388,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3627936840057373,
+          "user_activity": 0.6760097742080688
+        },
+        "token_accuracy": 0.028333333333333332
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.532360315322876,
+        "loss": 7.345180988311768,
+        "nonzero_gradient": true,
+        "step": 123,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.815364360809326,
+          "companion_activity": 0.6417091488838196,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3509503602981567,
+          "user_activity": 0.656423032283783
+        },
+        "token_accuracy": 0.5275
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.52396160364151,
+        "loss": 7.356104850769043,
+        "nonzero_gradient": true,
+        "step": 124,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.814749240875244,
+          "companion_activity": 0.6751600503921509,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3426766395568848,
+          "user_activity": 0.688940703868866
+        },
+        "token_accuracy": 0.5225
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.3334972858428955,
+        "loss": 7.412702560424805,
+        "nonzero_gradient": true,
+        "step": 125,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.858099937438965,
+          "companion_activity": 0.7135911583900452,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.363090991973877,
+          "user_activity": 0.6963300108909607
+        },
+        "token_accuracy": 0.008333333333333333
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.3324248492717743,
+        "loss": 7.386159896850586,
+        "nonzero_gradient": true,
+        "step": 126,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.85746955871582,
+          "companion_activity": 0.6489697098731995,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3457605838775635,
+          "user_activity": 0.6487206220626831
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.3406568765640259,
+        "loss": 7.375109672546387,
+        "nonzero_gradient": true,
+        "step": 127,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.833188056945801,
+          "companion_activity": 0.6834211945533752,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3439056873321533,
+          "user_activity": 0.682279646396637
+        },
+        "token_accuracy": 0.24
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.37461185455322266,
+        "loss": 7.364174842834473,
+        "nonzero_gradient": true,
+        "step": 128,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.826604843139648,
+          "companion_activity": 0.6753219366073608,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3444602489471436,
+          "user_activity": 0.66806560754776
+        },
+        "token_accuracy": 0.33416666666666667
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.5166034698486328,
+        "loss": 7.343411445617676,
+        "nonzero_gradient": true,
+        "step": 129,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.807745933532715,
+          "companion_activity": 0.6455860137939453,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3433706760406494,
+          "user_activity": 0.6893696188926697
+        },
+        "token_accuracy": 0.5533333333333333
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.3592988848686218,
+        "loss": 7.403152942657471,
+        "nonzero_gradient": true,
+        "step": 130,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.861257553100586,
+          "companion_activity": 0.6788361072540283,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3566384315490723,
+          "user_activity": 0.6740032434463501
+        },
+        "token_accuracy": 0.028333333333333332
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.5458312034606934,
+        "loss": 7.330451488494873,
+        "nonzero_gradient": true,
+        "step": 131,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.804751873016357,
+          "companion_activity": 0.6351776123046875,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3436553478240967,
+          "user_activity": 0.6496647000312805
+        },
+        "token_accuracy": 0.5758333333333333
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.539118230342865,
+        "loss": 7.344451904296875,
+        "nonzero_gradient": true,
+        "step": 132,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8041887283325195,
+          "companion_activity": 0.6749371886253357,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3386452198028564,
+          "user_activity": 0.6877354383468628
+        },
+        "token_accuracy": 0.5725
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.34749868512153625,
+        "loss": 7.404900074005127,
+        "nonzero_gradient": true,
+        "step": 133,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8504533767700195,
+          "companion_activity": 0.7145588397979736,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.360688328742981,
+          "user_activity": 0.6969856023788452
+        },
+        "token_accuracy": 0.008333333333333333
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.3457529842853546,
+        "loss": 7.372856616973877,
+        "nonzero_gradient": true,
+        "step": 134,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.849102020263672,
+          "companion_activity": 0.6414682865142822,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3348134756088257,
+          "user_activity": 0.6424936652183533
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.35445699095726013,
+        "loss": 7.363956928253174,
+        "nonzero_gradient": true,
+        "step": 135,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8234663009643555,
+          "companion_activity": 0.6819909811019897,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3398042917251587,
+          "user_activity": 0.6806568503379822
+        },
+        "token_accuracy": 0.28833333333333333
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.38689354062080383,
+        "loss": 7.352492809295654,
+        "nonzero_gradient": true,
+        "step": 136,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.817047595977783,
+          "companion_activity": 0.6735849976539612,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3398066759109497,
+          "user_activity": 0.6638335585594177
+        },
+        "token_accuracy": 0.375
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.529974639415741,
+        "loss": 7.330394268035889,
+        "nonzero_gradient": true,
+        "step": 137,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.796735763549805,
+          "companion_activity": 0.6389715671539307,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3389153480529785,
+          "user_activity": 0.6904050707817078
+        },
+        "token_accuracy": 0.5783333333333334
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.37031784653663635,
+        "loss": 7.392115116119385,
+        "nonzero_gradient": true,
+        "step": 138,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.853174686431885,
+          "companion_activity": 0.6720909476280212,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3498681783676147,
+          "user_activity": 0.6727439165115356
+        },
+        "token_accuracy": 0.028333333333333332
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.5594388842582703,
+        "loss": 7.315123558044434,
+        "nonzero_gradient": true,
+        "step": 139,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.793612480163574,
+          "companion_activity": 0.6285853981971741,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3359928131103516,
+          "user_activity": 0.6429756879806519
+        },
+        "token_accuracy": 0.5775
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.5555692315101624,
+        "loss": 7.3322834968566895,
+        "nonzero_gradient": true,
+        "step": 140,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.793130397796631,
+          "companion_activity": 0.6754913926124573,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3345105648040771,
+          "user_activity": 0.6857636570930481
+        },
+        "token_accuracy": 0.5908333333333333
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.36263328790664673,
+        "loss": 7.396690845489502,
+        "nonzero_gradient": true,
+        "step": 141,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.842417240142822,
+          "companion_activity": 0.7151957154273987,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.358152985572815,
+          "user_activity": 0.6980178356170654
+        },
+        "token_accuracy": 0.008333333333333333
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.3600637912750244,
+        "loss": 7.359104633331299,
+        "nonzero_gradient": true,
+        "step": 142,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.84021520614624,
+          "companion_activity": 0.6339735984802246,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3240879774093628,
+          "user_activity": 0.6363852024078369
+        },
+        "token_accuracy": 0.008333333333333333
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.36884424090385437,
+        "loss": 7.352254867553711,
+        "nonzero_gradient": true,
+        "step": 143,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.81327486038208,
+          "companion_activity": 0.6802763342857361,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3355427980422974,
+          "user_activity": 0.6790804862976074
+        },
+        "token_accuracy": 0.29333333333333333
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.39927810430526733,
+        "loss": 7.340307712554932,
+        "nonzero_gradient": true,
+        "step": 144,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.807020664215088,
+          "companion_activity": 0.6717165112495422,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3350719213485718,
+          "user_activity": 0.6596460938453674
+        },
+        "token_accuracy": 0.3775
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.5436345934867859,
+        "loss": 7.316813945770264,
+        "nonzero_gradient": true,
+        "step": 145,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.785170555114746,
+          "companion_activity": 0.6321560740470886,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3344331979751587,
+          "user_activity": 0.6916291117668152
+        },
+        "token_accuracy": 0.5866666666666667
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.3806001543998718,
+        "loss": 7.380512714385986,
+        "nonzero_gradient": true,
+        "step": 146,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.844700813293457,
+          "companion_activity": 0.663957417011261,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3428537845611572,
+          "user_activity": 0.6722480058670044
+        },
+        "token_accuracy": 0.028333333333333332
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.5733742713928223,
+        "loss": 7.299213409423828,
+        "nonzero_gradient": true,
+        "step": 147,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.7819108963012695,
+          "companion_activity": 0.6219346523284912,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3280965089797974,
+          "user_activity": 0.6364813446998596
+        },
+        "token_accuracy": 0.5891666666666666
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.5736855864524841,
+        "loss": 7.319499969482422,
+        "nonzero_gradient": true,
+        "step": 148,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.781519412994385,
+          "companion_activity": 0.6756828427314758,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.330115556716919,
+          "user_activity": 0.684104323387146
+        },
+        "token_accuracy": 0.5916666666666667
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.37939271330833435,
+        "loss": 7.388110637664795,
+        "nonzero_gradient": true,
+        "step": 149,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.834012508392334,
+          "companion_activity": 0.7167866230010986,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.355454921722412,
+          "user_activity": 0.6982503533363342
+        },
+        "token_accuracy": 0.008333333333333333
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.37498632073402405,
+        "loss": 7.345020771026611,
+        "nonzero_gradient": true,
+        "step": 150,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.830871105194092,
+          "companion_activity": 0.6265128254890442,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3137487173080444,
+          "user_activity": 0.6304868459701538
+        },
+        "token_accuracy": 0.014166666666666666
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.38373756408691406,
+        "loss": 7.339962005615234,
+        "nonzero_gradient": true,
+        "step": 151,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.802599906921387,
+          "companion_activity": 0.6781627535820007,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3309515714645386,
+          "user_activity": 0.67769455909729
+        },
+        "token_accuracy": 0.29833333333333334
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.41183993220329285,
+        "loss": 7.327621936798096,
+        "nonzero_gradient": true,
+        "step": 152,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.796504020690918,
+          "companion_activity": 0.6695345044136047,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3302878141403198,
+          "user_activity": 0.6557674407958984
+        },
+        "token_accuracy": 0.37916666666666665
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.5576015710830688,
+        "loss": 7.302630424499512,
+        "nonzero_gradient": true,
+        "step": 153,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.773027420043945,
+          "companion_activity": 0.6251922845840454,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3298728466033936,
+          "user_activity": 0.6929489970207214
+        },
+        "token_accuracy": 0.59
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.3902837932109833,
+        "loss": 7.368460178375244,
+        "nonzero_gradient": true,
+        "step": 154,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.835855484008789,
+          "companion_activity": 0.6549714803695679,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3357943296432495,
+          "user_activity": 0.6722580194473267
+        },
+        "token_accuracy": 0.028333333333333332
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.587800145149231,
+        "loss": 7.282729625701904,
+        "nonzero_gradient": true,
+        "step": 155,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.769604206085205,
+          "companion_activity": 0.6152175664901733,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3201297521591187,
+          "user_activity": 0.6302791833877563
+        },
+        "token_accuracy": 0.6133333333333333
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.5929838418960571,
+        "loss": 7.305994510650635,
+        "nonzero_gradient": true,
+        "step": 156,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.769309997558594,
+          "companion_activity": 0.6743737459182739,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.325289249420166,
+          "user_activity": 0.6837590932846069
+        },
+        "token_accuracy": 0.5925
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.39859113097190857,
+        "loss": 7.379217147827148,
+        "nonzero_gradient": true,
+        "step": 157,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8252410888671875,
+          "companion_activity": 0.7202635407447815,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3527287244796753,
+          "user_activity": 0.696887731552124
+        },
+        "token_accuracy": 0.008333333333333333
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.390195369720459,
+        "loss": 7.330633163452148,
+        "nonzero_gradient": true,
+        "step": 158,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.821142196655273,
+          "companion_activity": 0.619026243686676,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.303610920906067,
+          "user_activity": 0.6248180270195007
+        },
+        "token_accuracy": 0.005
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.3987049460411072,
+        "loss": 7.327046871185303,
+        "nonzero_gradient": true,
+        "step": 159,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.791423797607422,
+          "companion_activity": 0.6755133271217346,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3259940147399902,
+          "user_activity": 0.676608145236969
+        },
+        "token_accuracy": 0.29
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.42484015226364136,
+        "loss": 7.3144354820251465,
+        "nonzero_gradient": true,
+        "step": 160,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.785475254058838,
+          "companion_activity": 0.6670750975608826,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3254913091659546,
+          "user_activity": 0.6522355079650879
+        },
+        "token_accuracy": 0.38
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.5718265771865845,
+        "loss": 7.287771701812744,
+        "nonzero_gradient": true,
+        "step": 161,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.760289192199707,
+          "companion_activity": 0.6183367371559143,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3250833749771118,
+          "user_activity": 0.6939934492111206
+        },
+        "token_accuracy": 0.595
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.39933156967163086,
+        "loss": 7.355974197387695,
+        "nonzero_gradient": true,
+        "step": 162,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.826650142669678,
+          "companion_activity": 0.6451696157455444,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3287068605422974,
+          "user_activity": 0.6727442145347595
+        },
+        "token_accuracy": 0.0275
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.6027802228927612,
+        "loss": 7.265694618225098,
+        "nonzero_gradient": true,
+        "step": 163,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.756662845611572,
+          "companion_activity": 0.6084402799606323,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3122848272323608,
+          "user_activity": 0.6244353652000427
+        },
+        "token_accuracy": 0.6808333333333333
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.6135777831077576,
+        "loss": 7.291769504547119,
+        "nonzero_gradient": true,
+        "step": 164,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.756496906280518,
+          "companion_activity": 0.6721577048301697,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3201121091842651,
+          "user_activity": 0.6840935945510864
+        },
+        "token_accuracy": 0.5866666666666667
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.4209635257720947,
+        "loss": 7.370031356811523,
+        "nonzero_gradient": true,
+        "step": 165,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.816071510314941,
+          "companion_activity": 0.7247651815414429,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.35020911693573,
+          "user_activity": 0.6948240399360657
+        },
+        "token_accuracy": 0.0075
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.40548670291900635,
+        "loss": 7.315889835357666,
+        "nonzero_gradient": true,
+        "step": 166,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.8110504150390625,
+          "companion_activity": 0.6114563941955566,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.293384075164795,
+          "user_activity": 0.6193576455116272
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.41394639015197754,
+        "loss": 7.313528537750244,
+        "nonzero_gradient": true,
+        "step": 167,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.779736042022705,
+          "companion_activity": 0.6722277998924255,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3208576440811157,
+          "user_activity": 0.6758771538734436
+        },
+        "token_accuracy": 0.2866666666666667
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.4383831024169922,
+        "loss": 7.300705909729004,
+        "nonzero_gradient": true,
+        "step": 168,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.773921489715576,
+          "companion_activity": 0.6645364165306091,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3206112384796143,
+          "user_activity": 0.6487718820571899
+        },
+        "token_accuracy": 0.4166666666666667
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.5862918496131897,
+        "loss": 7.27216911315918,
+        "nonzero_gradient": true,
+        "step": 169,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.746951103210449,
+          "companion_activity": 0.6117550134658813,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3198970556259155,
+          "user_activity": 0.6944378614425659
+        },
+        "token_accuracy": 0.6491666666666667
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.4081755578517914,
+        "loss": 7.34307336807251,
+        "nonzero_gradient": true,
+        "step": 170,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.817081451416016,
+          "companion_activity": 0.6347297430038452,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.321639895439148,
+          "user_activity": 0.6735904216766357
+        },
+        "token_accuracy": 0.0225
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.6181626915931702,
+        "loss": 7.2481184005737305,
+        "nonzero_gradient": true,
+        "step": 171,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.743103504180908,
+          "companion_activity": 0.6015861630439758,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3045787811279297,
+          "user_activity": 0.6189084649085999
+        },
+        "token_accuracy": 0.7133333333333334
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.6365596652030945,
+        "loss": 7.2768235206604,
+        "nonzero_gradient": true,
+        "step": 172,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.743066310882568,
+          "companion_activity": 0.669887900352478,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3146872520446777,
+          "user_activity": 0.6842107176780701
+        },
+        "token_accuracy": 0.5808333333333333
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.44714492559432983,
+        "loss": 7.3605756759643555,
+        "nonzero_gradient": true,
+        "step": 173,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.806488990783691,
+          "companion_activity": 0.7294650673866272,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3480234146118164,
+          "user_activity": 0.6929454803466797
+        },
+        "token_accuracy": 0.005833333333333334
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.42075419425964355,
+        "loss": 7.300736427307129,
+        "nonzero_gradient": true,
+        "step": 174,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.800573348999023,
+          "companion_activity": 0.6038100719451904,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.2829242944717407,
+          "user_activity": 0.6140821576118469
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.42965027689933777,
+        "loss": 7.299389839172363,
+        "nonzero_gradient": true,
+        "step": 175,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.767518520355225,
+          "companion_activity": 0.6683069467544556,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.315608263015747,
+          "user_activity": 0.6754418015480042
+        },
+        "token_accuracy": 0.2825
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.4523978531360626,
+        "loss": 7.2863640785217285,
+        "nonzero_gradient": true,
+        "step": 176,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.761837005615234,
+          "companion_activity": 0.6619484424591064,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3155217170715332,
+          "user_activity": 0.645164966583252
+        },
+        "token_accuracy": 0.425
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.6010406613349915,
+        "loss": 7.2557759284973145,
+        "nonzero_gradient": true,
+        "step": 177,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.733001708984375,
+          "companion_activity": 0.6053553223609924,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.314245343208313,
+          "user_activity": 0.6942732930183411
+        },
+        "token_accuracy": 0.71
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.41773301362991333,
+        "loss": 7.329795837402344,
+        "nonzero_gradient": true,
+        "step": 178,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.807140350341797,
+          "companion_activity": 0.6244302988052368,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.314591646194458,
+          "user_activity": 0.6742555499076843
+        },
+        "token_accuracy": 0.02
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.6336944699287415,
+        "loss": 7.229948997497559,
+        "nonzero_gradient": true,
+        "step": 179,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.728942394256592,
+          "companion_activity": 0.5946296453475952,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.2968326807022095,
+          "user_activity": 0.6135709881782532
+        },
+        "token_accuracy": 0.7141666666666666
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.6615810990333557,
+        "loss": 7.261080741882324,
+        "nonzero_gradient": true,
+        "step": 180,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.72899055480957,
+          "companion_activity": 0.6671993732452393,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3089423179626465,
+          "user_activity": 0.6843088865280151
+        },
+        "token_accuracy": 0.5766666666666667
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.47737032175064087,
+        "loss": 7.350896835327148,
+        "nonzero_gradient": true,
+        "step": 181,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.7964959144592285,
+          "companion_activity": 0.7345123887062073,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3462460041046143,
+          "user_activity": 0.6912453174591064
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.43592411279678345,
+        "loss": 7.285128593444824,
+        "nonzero_gradient": true,
+        "step": 182,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.789680480957031,
+          "companion_activity": 0.5961174964904785,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.272161841392517,
+          "user_activity": 0.6089614629745483
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.44553130865097046,
+        "loss": 7.284604072570801,
+        "nonzero_gradient": true,
+        "step": 183,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.754762649536133,
+          "companion_activity": 0.6638643145561218,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3101987838745117,
+          "user_activity": 0.6751437187194824
+        },
+        "token_accuracy": 0.2833333333333333
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.46684181690216064,
+        "loss": 7.27134370803833,
+        "nonzero_gradient": true,
+        "step": 184,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.749216556549072,
+          "companion_activity": 0.6592684388160706,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3100892305374146,
+          "user_activity": 0.6412795782089233
+        },
+        "token_accuracy": 0.43
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.6161008477210999,
+        "loss": 7.238557815551758,
+        "nonzero_gradient": true,
+        "step": 185,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.7184319496154785,
+          "companion_activity": 0.5991074442863464,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3080570697784424,
+          "user_activity": 0.6934634447097778
+        },
+        "token_accuracy": 0.7133333333333334
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.42823559045791626,
+        "loss": 7.3161187171936035,
+        "nonzero_gradient": true,
+        "step": 186,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.796813011169434,
+          "companion_activity": 0.6146912574768066,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3074339628219604,
+          "user_activity": 0.6744025945663452
+        },
+        "token_accuracy": 0.0175
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.6492743492126465,
+        "loss": 7.211121559143066,
+        "nonzero_gradient": true,
+        "step": 187,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.714177131652832,
+          "companion_activity": 0.587585985660553,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.2888400554656982,
+          "user_activity": 0.6082952618598938
+        },
+        "token_accuracy": 0.7141666666666666
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.6888488531112671,
+        "loss": 7.244533538818359,
+        "nonzero_gradient": true,
+        "step": 188,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.714275360107422,
+          "companion_activity": 0.6644472479820251,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.302863359451294,
+          "user_activity": 0.6839818954467773
+        },
+        "token_accuracy": 0.5775
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.51069176197052,
+        "loss": 7.340949535369873,
+        "nonzero_gradient": true,
+        "step": 189,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.786067008972168,
+          "companion_activity": 0.7392881512641907,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.344792127609253,
+          "user_activity": 0.6903325915336609
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.4509325623512268,
+        "loss": 7.269017696380615,
+        "nonzero_gradient": true,
+        "step": 190,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.778363227844238,
+          "companion_activity": 0.5883805751800537,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.2609403133392334,
+          "user_activity": 0.603951096534729
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.46186715364456177,
+        "loss": 7.269160747528076,
+        "nonzero_gradient": true,
+        "step": 191,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.7414631843566895,
+          "companion_activity": 0.6590597629547119,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3046258687973022,
+          "user_activity": 0.6748008728027344
+        },
+        "token_accuracy": 0.2825
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.48163414001464844,
+        "loss": 7.255566120147705,
+        "nonzero_gradient": true,
+        "step": 192,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.736055850982666,
+          "companion_activity": 0.6564841866493225,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3041304349899292,
+          "user_activity": 0.6369384527206421
+        },
+        "token_accuracy": 0.42833333333333334
+      },
+      {
+        "example": "user_middle",
+        "finite": true,
+        "grad_norm": 0.6314982175827026,
+        "loss": 7.220474720001221,
+        "nonzero_gradient": true,
+        "step": 193,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.703243255615234,
+          "companion_activity": 0.5930888652801514,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.3012006282806396,
+          "user_activity": 0.6918690800666809
+        },
+        "token_accuracy": 0.7041666666666667
+      },
+      {
+        "example": "companion_late_user",
+        "finite": true,
+        "grad_norm": 0.4395766854286194,
+        "loss": 7.301984786987305,
+        "nonzero_gradient": true,
+        "step": 194,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.7860918045043945,
+          "companion_activity": 0.605617880821228,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.299968957901001,
+          "user_activity": 0.6738778948783875
+        },
+        "token_accuracy": 0.015
+      },
+      {
+        "example": "both_silence",
+        "finite": true,
+        "grad_norm": 0.6649465560913086,
+        "loss": 7.1915411949157715,
+        "nonzero_gradient": true,
+        "step": 195,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.698791027069092,
+          "companion_activity": 0.5804982781410217,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.2803194522857666,
+          "user_activity": 0.6029314994812012
+        },
+        "token_accuracy": 0.7141666666666666
+      },
+      {
+        "example": "user_tone",
+        "finite": true,
+        "grad_norm": 0.7176313400268555,
+        "loss": 7.227177143096924,
+        "nonzero_gradient": true,
+        "step": 196,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.698927879333496,
+          "companion_activity": 0.6617071628570557,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.2963991165161133,
+          "user_activity": 0.6831414699554443
+        },
+        "token_accuracy": 0.5516666666666666
+      },
+      {
+        "example": "companion_tone",
+        "finite": true,
+        "grad_norm": 0.5455482602119446,
+        "loss": 7.330689430236816,
+        "nonzero_gradient": true,
+        "step": 197,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.775190353393555,
+          "companion_activity": 0.7436157464981079,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.343529462814331,
+          "user_activity": 0.690351128578186
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "both_tone",
+        "finite": true,
+        "grad_norm": 0.4657385051250458,
+        "loss": 7.252355098724365,
+        "nonzero_gradient": true,
+        "step": 198,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.7666192054748535,
+          "companion_activity": 0.5805922150611877,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.2490476369857788,
+          "user_activity": 0.599039614200592
+        },
+        "token_accuracy": 0.0
+      },
+      {
+        "example": "user_then_companion",
+        "finite": true,
+        "grad_norm": 0.47839221358299255,
+        "loss": 7.253030300140381,
+        "nonzero_gradient": true,
+        "step": 199,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.727610111236572,
+          "companion_activity": 0.6541146636009216,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.298796534538269,
+          "user_activity": 0.6741891503334045
+        },
+        "token_accuracy": 0.2808333333333333
+      },
+      {
+        "example": "staggered",
+        "finite": true,
+        "grad_norm": 0.496717244386673,
+        "loss": 7.238958835601807,
+        "nonzero_gradient": true,
+        "step": 200,
+        "terms": {
+          "backchannel": 0.0,
+          "codes": 6.722356796264648,
+          "companion_activity": 0.6535020470619202,
+          "distill": 0.0,
+          "interruption": 0.0,
+          "overlap": 0.0,
+          "turn": 1.297436237335205,
+          "user_activity": 0.6320715546607971
+        },
+        "token_accuracy": 0.4275
+      }
+    ],
+    "rss_peak": 811696128,
+    "rss_start": 707846144,
+    "seconds": 50.66941887499706,
+    "steps_per_second": 3.947154012036448
+  },
+  "seed": 20261208,
+  "stamp_utc": "2026-12-08T11:10:52Z",
+  "tests": {
+    "error_names": [],
+    "errors": 0,
+    "failure_names": [],
+    "failures": 0,
+    "passed": 176,
+    "ran": 176,
+    "seconds": 107.41718820799724,
+    "skipped": 0
+  },
+  "torch": "2.2.2",
+  "trained_fingerprint": "490aefcca8ed284c33b25e2c3b2a4d0c42a453c509b36aea5ecaac9ba56090a3",
+  "verdict": "SYNTHETIC_TRAINING_SUCCESSFUL",
+  "weight_decay": 0.01,
+  "weights_differ_from_baseline": true
+}
