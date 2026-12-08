@@ -1,0 +1,1785 @@
+{
+  "stamp_utc": "2026-12-08T07:29:59Z",
+  "machine": "MacBookAir10,1",
+  "cpu": "Apple M1",
+  "torch_threads": 4,
+  "device": "cpu",
+  "precision": "float32",
+  "mps_used": false,
+  "nnpack": "Torch reported that NNPACK could not initialize because the hardware is unsupported. Measured times include that backend.",
+  "preflight": {
+    "source": "reports/md022_audio_results.json",
+    "milestone_document_present": false,
+    "documented_verdict": null,
+    "tests_present": [
+      "A_baseline_5min",
+      "buffer_sweep",
+      "stall"
+    ],
+    "tests_missing": [
+      "B_optimized_5min",
+      "C_simultaneous_10min",
+      "D_sustained",
+      "E_barge_10min",
+      "F_recovery"
+    ],
+    "selected_buffer_ms": null,
+    "baseline_5min_underruns": 1,
+    "baseline_5min_input_drops": 0,
+    "buffer_sweep_underruns": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "buffer_sweep_all_zero_underruns": true,
+    "stall": {
+      "main_thread_pause_ms": 120,
+      "main_thread_depth_before": 4,
+      "main_thread_underruns": 6,
+      "filler_thread_main_pause_ms": 200,
+      "filler_thread_underruns": 0
+    },
+    "calibration_reliable": true,
+    "gate": "PARTIAL",
+    "decision": "Proceed with neural measurements on a separate baseline. MD-022 did not record PLAYBACK_RELIABILITY_VALIDATED. The saved run has a 5-minute main-thread playback with 1 underrun and a 45-second filler-thread sweep with zero underruns. The 10-minute run, 30-minute run, barge-in series, and recovery cycles are not in the file."
+  },
+  "saved_audio_files": [],
+  "natural_speech": false,
+  "language_competence": false,
+  "full_duplex_conversation": false,
+  "integrity_before": {
+    "hashes": {
+      "microduplex/dialogue_d1.py": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+      "microduplex/encodec_stream.py": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+      "configs/candidate_c_training.yaml": "30a3db5cee680572b3752b0eea3e4486b6499d22f5d4bf10ec194c6b25b8f63b",
+      "encodec_checkpoint": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+      "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220"
+    },
+    "expected": {
+      "microduplex/dialogue_d1.py": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+      "microduplex/encodec_stream.py": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+      "encodec_checkpoint": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+      "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220"
+    },
+    "dialogue_d1_unchanged": true,
+    "adapter_unchanged": true,
+    "checkpoint_unchanged": true,
+    "configuration_unchanged": true,
+    "checkpoint_bytes": 93171529,
+    "checkpoint_bytes_match_accounting_constant": true
+  },
+  "model": {
+    "loaded": true,
+    "trained": false,
+    "parameters": 3982720,
+    "optimizer_steps": 0,
+    "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+    "weight_fingerprint": "91de50bc32501a930bc60c7b5c8a644005c906d23e58724c363cbbc5c2fd5cd9",
+    "package": {
+      "codec_bytes": 93171529,
+      "dialogue_bytes": 15930880,
+      "extra_bytes": 0,
+      "total_bytes": 109102409,
+      "remaining_bytes": 90897591,
+      "within_limit": true,
+      "parameter_bytes": 15930880,
+      "limit_bytes": 200000000,
+      "checkpoint_file_bytes": 93171529
+    }
+  },
+  "architecture": {
+    "class_name": "ExperimentalDialogue",
+    "shape": "c_compact",
+    "parameter_count": 3982720,
+    "parameter_dtype": "torch.float32",
+    "parameter_device": "cpu",
+    "published_step_method": false,
+    "owned_kv_cache": false,
+    "block_cache_parameter": true,
+    "supported_batch_api": "sequence_forward",
+    "batch_api_recomputes_sequence": true,
+    "temporal_layers": 4,
+    "temporal_width": 256,
+    "temporal_heads": 4,
+    "temporal_kv_heads": 2,
+    "depth_layers": 2,
+    "depth_width": 128,
+    "depth_heads": 2,
+    "depth_kv_heads": 1,
+    "codebooks": 8,
+    "vocab": 1024,
+    "parallel_codebooks": false,
+    "max_context": 1200,
+    "depth_is_sequential_codebook_steps": true,
+    "input_layout": "[batch, time, 8] user ids, companion ids, teacher codes; [batch, time] language ids",
+    "output_layout": "code_logits [batch, time, 8, 1024]",
+    "contexts_requested": [
+      150,
+      600,
+      1200
+    ],
+    "contexts_within_model_limit": [
+      150,
+      600,
+      1200
+    ],
+    "note": "GroupedAttention.forward concatenates cached keys and values and keeps the last max_context. sequence_forward does not call that cache."
+  },
+  "sequence_forward": {
+    "150": {
+      "cold_start_ms": 43.167625000933185,
+      "warmup_discarded": 1,
+      "measured": {
+        "n": 20,
+        "p50_ms": 40.28079199633794,
+        "p95_ms": 46.930124997743405,
+        "p99_ms": 49.00604199792724,
+        "max_ms": 49.00604199792724
+      },
+      "deadline_ms": 13.333333333333334,
+      "deadline_misses": 20,
+      "deadline_miss_rate": 1.0,
+      "cpu_percent": {
+        "n": 5,
+        "p50_ms": 354.5,
+        "p95_ms": 374.7,
+        "p99_ms": 374.7,
+        "max_ms": 374.7
+      },
+      "rss_bytes": {
+        "before": 266809344,
+        "after": 295157760,
+        "growth": 28348416
+      },
+      "frames": 150,
+      "tokens": 1200,
+      "kind": "whole_sequence_recompute",
+      "complete_frame_latency": false
+    },
+    "600": {
+      "cold_start_ms": 129.12904200493358,
+      "warmup_discarded": 1,
+      "measured": {
+        "n": 20,
+        "p50_ms": 118.85854099818971,
+        "p95_ms": 140.1660840056138,
+        "p99_ms": 143.97116700274637,
+        "max_ms": 143.97116700274637
+      },
+      "deadline_ms": 13.333333333333334,
+      "deadline_misses": 20,
+      "deadline_miss_rate": 1.0,
+      "cpu_percent": {
+        "n": 5,
+        "p50_ms": 393.5,
+        "p95_ms": 399.2,
+        "p99_ms": 399.2,
+        "max_ms": 399.2
+      },
+      "rss_bytes": {
+        "before": 374255616,
+        "after": 411123712,
+        "growth": 36868096
+      },
+      "frames": 600,
+      "tokens": 4800,
+      "kind": "whole_sequence_recompute",
+      "complete_frame_latency": false
+    },
+    "1200": {
+      "cold_start_ms": 293.46945799625246,
+      "warmup_discarded": 1,
+      "measured": {
+        "n": 12,
+        "p50_ms": 263.00333400286036,
+        "p95_ms": 310.1537920010742,
+        "p99_ms": 342.05829100392293,
+        "max_ms": 342.05829100392293
+      },
+      "deadline_ms": 13.333333333333334,
+      "deadline_misses": 12,
+      "deadline_miss_rate": 1.0,
+      "cpu_percent": {
+        "n": 3,
+        "p50_ms": 396.4,
+        "p95_ms": 400.0,
+        "p99_ms": 400.0,
+        "max_ms": 400.0
+      },
+      "rss_bytes": {
+        "before": 548548608,
+        "after": 595255296,
+        "growth": 46706688
+      },
+      "frames": 1200,
+      "tokens": 9600,
+      "kind": "whole_sequence_recompute",
+      "complete_frame_latency": false
+    }
+  },
+  "equivalence": {
+    "frames": 6,
+    "max_context": 64,
+    "hidden_max_abs": 1.4901161193847656e-08,
+    "teacher_forced_logit_max_abs": 1.1175870895385742e-08,
+    "matches": true,
+    "scope": "fresh prefix that starts at frame 0 and does not slide the window",
+    "sequence_positions": "0..frames-1 inside the tensor",
+    "cache_positions": "running frame index"
+  },
+  "block_cache": {
+    "150": {
+      "context": 150,
+      "fill_frames": 150,
+      "fill": {
+        "n": 150,
+        "p50_ms": 11.022416001651436,
+        "p95_ms": 11.661999997159,
+        "p99_ms": 12.242917000548914,
+        "max_ms": 12.853166997956578
+      },
+      "fill_deadline_misses": 0,
+      "steady_after_context_full": {
+        "cold_start_ms": 12.176958000054583,
+        "warmup_discarded": 0,
+        "measured": {
+          "n": 40,
+          "p50_ms": 11.389499995857477,
+          "p95_ms": 12.737333003315143,
+          "p99_ms": 12.912666999909561,
+          "max_ms": 12.912666999909561
+        },
+        "deadline_ms": 13.333333333333334,
+        "deadline_misses": 0,
+        "deadline_miss_rate": 0.0,
+        "cpu_percent": {
+          "n": 10,
+          "p50_ms": 347.9,
+          "p95_ms": 399.3,
+          "p99_ms": 399.3,
+          "max_ms": 399.3
+        },
+        "rss_bytes": {
+          "before": 597319680,
+          "after": 596996096,
+          "growth": -323584
+        },
+        "warmup_ms": 11.332750000292435
+      },
+      "cache_frames_after_fill": 150,
+      "incremental": true,
+      "recomputes_full_window": false,
+      "tokens_per_frame": 8
+    },
+    "600": {
+      "context": 600,
+      "fill_frames": 600,
+      "fill": {
+        "n": 600,
+        "p50_ms": 11.175874999025837,
+        "p95_ms": 13.270750001538545,
+        "p99_ms": 18.77608300128486,
+        "max_ms": 85.19066699955147
+      },
+      "fill_deadline_misses": 30,
+      "steady_after_context_full": {
+        "cold_start_ms": 11.639791999186855,
+        "warmup_discarded": 0,
+        "measured": {
+          "n": 40,
+          "p50_ms": 12.081500004569534,
+          "p95_ms": 13.785292001557536,
+          "p99_ms": 14.68837499851361,
+          "max_ms": 14.68837499851361
+        },
+        "deadline_ms": 13.333333333333334,
+        "deadline_misses": 6,
+        "deadline_miss_rate": 0.15,
+        "cpu_percent": {
+          "n": 10,
+          "p50_ms": 349.2,
+          "p95_ms": 374.7,
+          "p99_ms": 374.7,
+          "max_ms": 374.7
+        },
+        "rss_bytes": {
+          "before": 597360640,
+          "after": 596918272,
+          "growth": -442368
+        },
+        "warmup_ms": 11.043209000490606
+      },
+      "cache_frames_after_fill": 600,
+      "incremental": true,
+      "recomputes_full_window": false,
+      "tokens_per_frame": 8
+    },
+    "1200": {
+      "context": 1200,
+      "fill_frames": 1200,
+      "fill": {
+        "n": 1200,
+        "p50_ms": 11.318666001898237,
+        "p95_ms": 11.965000005147886,
+        "p99_ms": 13.043499995546881,
+        "max_ms": 60.063584001909476
+      },
+      "fill_deadline_misses": 12,
+      "steady_after_context_full": {
+        "cold_start_ms": 11.520125000970438,
+        "warmup_discarded": 0,
+        "measured": {
+          "n": 40,
+          "p50_ms": 12.723625004582573,
+          "p95_ms": 14.273916000092868,
+          "p99_ms": 15.776790998643264,
+          "max_ms": 15.776790998643264
+        },
+        "deadline_ms": 13.333333333333334,
+        "deadline_misses": 13,
+        "deadline_miss_rate": 0.325,
+        "cpu_percent": {
+          "n": 10,
+          "p50_ms": 354.6,
+          "p95_ms": 398.5,
+          "p99_ms": 398.5,
+          "max_ms": 398.5
+        },
+        "rss_bytes": {
+          "before": 597397504,
+          "after": 597123072,
+          "growth": -274432
+        },
+        "warmup_ms": 11.227583003346808
+      },
+      "cache_frames_after_fill": 1200,
+      "incremental": true,
+      "recomputes_full_window": false,
+      "tokens_per_frame": 8
+    }
+  },
+  "recompute_prefix": {
+    "150": {
+      "requested_frames": 150,
+      "steps_timed": 150,
+      "truncated": false,
+      "incremental": false,
+      "recomputes_full_window": true,
+      "per_step": {
+        "n": 150,
+        "p50_ms": 26.674041997466702,
+        "p95_ms": 37.134458994842134,
+        "p99_ms": 39.1795830000774,
+        "max_ms": 40.45349999796599
+      },
+      "last_step_ms": 36.7574580013752,
+      "note": "Each step calls sequence_forward on the entire prefix. This is not incremental inference."
+    },
+    "600": {
+      "requested_frames": 600,
+      "steps_timed": 600,
+      "truncated": false,
+      "incremental": false,
+      "recomputes_full_window": true,
+      "per_step": {
+        "n": 600,
+        "p50_ms": 65.93716699717334,
+        "p95_ms": 128.94641599996248,
+        "p99_ms": 136.3082919997396,
+        "max_ms": 191.7272499995306
+      },
+      "last_step_ms": 136.3082919997396,
+      "note": "Each step calls sequence_forward on the entire prefix. This is not incremental inference."
+    },
+    "1200": {
+      "requested_frames": 1200,
+      "steps_timed": 1200,
+      "truncated": false,
+      "incremental": false,
+      "recomputes_full_window": true,
+      "per_step": {
+        "n": 1200,
+        "p50_ms": 145.8829590046662,
+        "p95_ms": 318.9848339970922,
+        "p99_ms": 387.6422920002369,
+        "max_ms": 885.4997500020545
+      },
+      "last_step_ms": 387.6422920002369,
+      "note": "Each step calls sequence_forward on the entire prefix. This is not incremental inference."
+    }
+  },
+  "codec_only": {
+    "input_samples": 24000,
+    "encoded_frames": 75,
+    "tokens": 600,
+    "encode_call_ms": 1036.9626250030706,
+    "encoder_reported_seconds": 1.0369157920067664,
+    "second_encode_call_ms": 90.5451250000624,
+    "second_encoded_frames": 75,
+    "pending_after_exact_second": 0,
+    "decode_calls": 75,
+    "decode": {
+      "n": 75,
+      "p50_ms": 21.756207999715116,
+      "p95_ms": 23.245666998263914,
+      "p99_ms": 24.464667003485374,
+      "max_ms": 24.526249995687976
+    },
+    "decoded_sample_counts": [
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320
+    ],
+    "decoded_sample_count_unique": [
+      320
+    ],
+    "decoder_failures": 0,
+    "tail_samples_pushed": 100,
+    "pending_after_short_tail": 100,
+    "tail_policy": "The frozen adapter keeps a remainder shorter than one hop. This measurement does not zero-fill it.",
+    "candidate_c_used": false
+  },
+  "synthetic_burst": {
+    "loaded": true,
+    "codec_loaded": true,
+    "trained": false,
+    "natural_speech": false,
+    "experimental_model_output": true,
+    "language_competence": false,
+    "full_duplex_conversation": false,
+    "context": 150,
+    "stage": "playback",
+    "input_frames": 75,
+    "encoded_frames": 32,
+    "tokens": 256,
+    "encode_failures": 0,
+    "validated_outputs": 30,
+    "invalid_inputs": 0,
+    "invalid_outputs": 0,
+    "inference_errors": 0,
+    "decoder_failures": 0,
+    "empty_decodes": 0,
+    "dropped_frames": 45,
+    "playback_drops": 0,
+    "played": 30,
+    "played_samples": 9600,
+    "deadline_misses": 30,
+    "deadline_ms": 13.333333333333334,
+    "cancelled": 0,
+    "stale_rejected": 0,
+    "underruns": 0,
+    "session_seconds": 1.353657125000609,
+    "cpu_percent": 734.3,
+    "rss_bytes": 1167216640,
+    "peak_rss_bytes": 1167216640,
+    "queue_depths": {
+      "frames": 0,
+      "inference": 0,
+      "decode": 0,
+      "playback": 0
+    },
+    "queue_limits": {
+      "frames": 32,
+      "inference": 4,
+      "decode": 8,
+      "playback": 8
+    },
+    "backpressure_drops": {
+      "frames": 43,
+      "inference": 2,
+      "decode": 0,
+      "playback": 0
+    },
+    "pending_hop_samples": 0,
+    "pending_codec_samples": 0,
+    "tail_policy": "A remainder shorter than one 320-sample hop stays pending. The frozen adapter is not given zero-fill.",
+    "capture_reads": 0,
+    "generation": 0,
+    "workers": [
+      "md023-encode",
+      "md023-infer",
+      "md023-decode",
+      "md023-play"
+    ],
+    "playing": true,
+    "playback_enabled": true,
+    "energy_barge_in": false,
+    "optimizer_steps": 0,
+    "parameters": 3982720,
+    "incremental_inference": true,
+    "incremental_method": "existing TransformerBlock cache, one new frame, no full-sequence recompute",
+    "matches_sequence_forward": null,
+    "latency": {
+      "framing": {
+        "n": 1,
+        "p50_ms": 1.3207920055720024,
+        "p95_ms": 1.3207920055720024,
+        "p99_ms": 1.3207920055720024,
+        "max_ms": 1.3207920055720024
+      },
+      "encode": {
+        "n": 32,
+        "p50_ms": 18.752000003587455,
+        "p95_ms": 22.815874996013008,
+        "p99_ms": 31.65912500116974,
+        "max_ms": 31.65912500116974
+      },
+      "input_queue": {
+        "n": 30,
+        "p50_ms": 0.10450000263517722,
+        "p95_ms": 91.34316699783085,
+        "p99_ms": 93.57358400302473,
+        "max_ms": 93.57358400302473
+      },
+      "inference": {
+        "n": 30,
+        "p50_ms": 20.921166003972758,
+        "p95_ms": 26.663000004191417,
+        "p99_ms": 26.753583006211556,
+        "max_ms": 26.753583006211556
+      },
+      "validation": {
+        "n": 30,
+        "p50_ms": 0.037625002732966095,
+        "p95_ms": 0.10516600013943389,
+        "p99_ms": 0.11625000479398295,
+        "max_ms": 0.11625000479398295
+      },
+      "decode": {
+        "n": 30,
+        "p50_ms": 26.052124994748738,
+        "p95_ms": 30.66433400090318,
+        "p99_ms": 32.73787500074832,
+        "max_ms": 32.73787500074832
+      },
+      "output_queue": {
+        "n": 30,
+        "p50_ms": 0.06504199700430036,
+        "p95_ms": 0.4000830012955703,
+        "p99_ms": 0.4277080006431788,
+        "max_ms": 0.4277080006431788
+      },
+      "speaker": {
+        "n": 30,
+        "p50_ms": 0.0012919990695081651,
+        "p95_ms": 0.0025420013116672635,
+        "p99_ms": 0.002707995008677244,
+        "max_ms": 0.002707995008677244
+      },
+      "input_to_model": {
+        "n": 30,
+        "p50_ms": 470.4614170041168,
+        "p95_ms": 1111.3202500055195,
+        "p99_ms": 1157.1592920008698,
+        "max_ms": 1157.1592920008698
+      },
+      "input_to_decoded": {
+        "n": 30,
+        "p50_ms": 729.4871250051074,
+        "p95_ms": 1282.7585840059328,
+        "p99_ms": 1307.6105840009404,
+        "max_ms": 1307.6105840009404
+      },
+      "input_to_speaker": {
+        "n": 30,
+        "p50_ms": 729.5478340020054,
+        "p95_ms": 1282.811875003972,
+        "p99_ms": 1307.6625000030617,
+        "max_ms": 1307.6625000030617
+      },
+      "infer_cancel": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "output_cancel": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "stale_reject": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "codec_lock": {
+        "n": 62,
+        "p50_ms": 19.598208004026674,
+        "p95_ms": 27.518458002305124,
+        "p99_ms": 30.491292003716808,
+        "max_ms": 32.60391599906143
+      }
+    },
+    "errors": [],
+    "last_interrupt": {},
+    "callback_invokes_model": false,
+    "idle": true,
+    "paced": false
+  },
+  "synthetic_paced": {
+    "loaded": true,
+    "codec_loaded": true,
+    "trained": false,
+    "natural_speech": false,
+    "experimental_model_output": true,
+    "language_competence": false,
+    "full_duplex_conversation": false,
+    "context": 150,
+    "stage": "playback",
+    "input_frames": 225,
+    "encoded_frames": 118,
+    "tokens": 944,
+    "encode_failures": 0,
+    "validated_outputs": 115,
+    "invalid_inputs": 0,
+    "invalid_outputs": 0,
+    "inference_errors": 0,
+    "decoder_failures": 0,
+    "empty_decodes": 0,
+    "dropped_frames": 110,
+    "playback_drops": 0,
+    "played": 115,
+    "played_samples": 36800,
+    "deadline_misses": 115,
+    "deadline_ms": 13.333333333333334,
+    "cancelled": 0,
+    "stale_rejected": 0,
+    "underruns": 0,
+    "session_seconds": 5.307227541001339,
+    "cpu_percent": 736.4,
+    "rss_bytes": 1211699200,
+    "peak_rss_bytes": 1211699200,
+    "queue_depths": {
+      "frames": 0,
+      "inference": 0,
+      "decode": 0,
+      "playback": 0
+    },
+    "queue_limits": {
+      "frames": 32,
+      "inference": 4,
+      "decode": 8,
+      "playback": 8
+    },
+    "backpressure_drops": {
+      "frames": 107,
+      "inference": 3,
+      "decode": 0,
+      "playback": 0
+    },
+    "pending_hop_samples": 0,
+    "pending_codec_samples": 0,
+    "tail_policy": "A remainder shorter than one 320-sample hop stays pending. The frozen adapter is not given zero-fill.",
+    "capture_reads": 0,
+    "generation": 0,
+    "workers": [
+      "md023-encode",
+      "md023-infer",
+      "md023-decode",
+      "md023-play"
+    ],
+    "playing": true,
+    "playback_enabled": true,
+    "energy_barge_in": false,
+    "optimizer_steps": 0,
+    "parameters": 3982720,
+    "incremental_inference": true,
+    "incremental_method": "existing TransformerBlock cache, one new frame, no full-sequence recompute",
+    "matches_sequence_forward": null,
+    "latency": {
+      "framing": {
+        "n": 225,
+        "p50_ms": 0.05020899698138237,
+        "p95_ms": 0.11058300151489675,
+        "p99_ms": 0.14579099661204964,
+        "max_ms": 0.9614580048946664
+      },
+      "encode": {
+        "n": 118,
+        "p50_ms": 18.13462500285823,
+        "p95_ms": 20.876957998552825,
+        "p99_ms": 33.53195800445974,
+        "max_ms": 61.09029200160876
+      },
+      "input_queue": {
+        "n": 115,
+        "p50_ms": 0.10129199654329568,
+        "p95_ms": 21.93641700432636,
+        "p99_ms": 74.07295800658176,
+        "max_ms": 95.30137499677949
+      },
+      "inference": {
+        "n": 115,
+        "p50_ms": 20.406540999829303,
+        "p95_ms": 26.225875000818633,
+        "p99_ms": 32.014291995437816,
+        "max_ms": 32.056541997008026
+      },
+      "validation": {
+        "n": 115,
+        "p50_ms": 0.03729199670488015,
+        "p95_ms": 0.08833299943944439,
+        "p99_ms": 0.11449999874457717,
+        "max_ms": 0.15491699741687626
+      },
+      "decode": {
+        "n": 115,
+        "p50_ms": 26.190749995294027,
+        "p95_ms": 28.73912500217557,
+        "p99_ms": 30.22199999395525,
+        "max_ms": 34.359833000053186
+      },
+      "output_queue": {
+        "n": 115,
+        "p50_ms": 0.060582999140024185,
+        "p95_ms": 0.21354100317694247,
+        "p99_ms": 0.2907920061261393,
+        "max_ms": 0.3729999953065999
+      },
+      "speaker": {
+        "n": 115,
+        "p50_ms": 0.0012080054148100317,
+        "p95_ms": 0.0014999968698248267,
+        "p99_ms": 0.0020830048015341163,
+        "max_ms": 0.0020830048015341163
+      },
+      "input_to_model": {
+        "n": 115,
+        "p50_ms": 1434.4511669987696,
+        "p95_ms": 1487.0479999954114,
+        "p99_ms": 1502.2977909975452,
+        "max_ms": 1516.1279579988332
+      },
+      "input_to_decoded": {
+        "n": 115,
+        "p50_ms": 1689.704458003689,
+        "p95_ms": 1782.668708001438,
+        "p99_ms": 1789.3364159972407,
+        "max_ms": 1791.7922909982735
+      },
+      "input_to_speaker": {
+        "n": 115,
+        "p50_ms": 1689.7624580014963,
+        "p95_ms": 1782.7255000011064,
+        "p99_ms": 1789.3917080000392,
+        "max_ms": 1791.8497909995494
+      },
+      "infer_cancel": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "output_cancel": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "stale_reject": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "codec_lock": {
+        "n": 233,
+        "p50_ms": 20.16745799483033,
+        "p95_ms": 27.64762500009965,
+        "p99_ms": 30.19079200021224,
+        "max_ms": 86.24412499921164
+      }
+    },
+    "errors": [],
+    "last_interrupt": {},
+    "callback_invokes_model": false,
+    "idle": true,
+    "paced": true
+  },
+  "audio_baseline": {
+    "status": "MEASURED",
+    "buffer_ms": 13.333,
+    "elapsed_seconds": 30.066924666993145,
+    "input_chunks": 2253,
+    "input_drops": 7,
+    "output_callbacks": 2255,
+    "output_underruns": 0,
+    "input_callback": {
+      "n": 2253,
+      "p50_ms": 0.1750840019667521,
+      "p95_ms": 0.5171250013518147,
+      "p99_ms": 0.6554169958690181,
+      "max_ms": 1.175958001113031
+    },
+    "output_callback": {
+      "n": 2255,
+      "p50_ms": 0.15945799532346427,
+      "p95_ms": 0.5594169997493736,
+      "p99_ms": 0.807167001767084,
+      "max_ms": 1.4295000000856817
+    },
+    "cpu_percent": {
+      "n": 30,
+      "p50_ms": 15.6,
+      "p95_ms": 22.4,
+      "p99_ms": 23.7,
+      "max_ms": 23.7
+    },
+    "rss_before": 1093525504,
+    "rss_after": 728268800,
+    "label": "Separate MD-023 baseline on the filler-thread tone. This does not finish the missing MD-022 10-minute or 30-minute runs."
+  },
+  "live_open": {
+    "state": "listening",
+    "error": null,
+    "rate": 24000,
+    "conversion": "none"
+  },
+  "live_to_inference": {
+    "loaded": true,
+    "codec_loaded": true,
+    "trained": false,
+    "natural_speech": false,
+    "experimental_model_output": true,
+    "language_competence": false,
+    "full_duplex_conversation": false,
+    "context": 150,
+    "stage": "inference",
+    "input_frames": 545,
+    "encoded_frames": 335,
+    "tokens": 2680,
+    "encode_failures": 0,
+    "validated_outputs": 305,
+    "invalid_inputs": 0,
+    "invalid_outputs": 0,
+    "inference_errors": 0,
+    "decoder_failures": 0,
+    "empty_decodes": 0,
+    "dropped_frames": 203,
+    "playback_drops": 0,
+    "played": 0,
+    "played_samples": 0,
+    "deadline_misses": 305,
+    "deadline_ms": 13.333333333333334,
+    "cancelled": 0,
+    "stale_rejected": 0,
+    "underruns": 0,
+    "session_seconds": 7.140370041001006,
+    "cpu_percent": 663.5,
+    "rss_bytes": 912101376,
+    "peak_rss_bytes": 912101376,
+    "queue_depths": {
+      "frames": 31,
+      "inference": 4,
+      "decode": 0,
+      "playback": 0
+    },
+    "queue_limits": {
+      "frames": 32,
+      "inference": 4,
+      "decode": 8,
+      "playback": 8
+    },
+    "backpressure_drops": {
+      "frames": 177,
+      "inference": 26,
+      "decode": 0,
+      "playback": 0
+    },
+    "pending_hop_samples": 0,
+    "pending_codec_samples": 0,
+    "tail_policy": "A remainder shorter than one 320-sample hop stays pending. The frozen adapter is not given zero-fill.",
+    "capture_reads": 545,
+    "generation": 0,
+    "workers": [
+      "md023-capture",
+      "md023-encode",
+      "md023-infer",
+      "md023-decode",
+      "md023-play"
+    ],
+    "playing": false,
+    "playback_enabled": false,
+    "energy_barge_in": false,
+    "optimizer_steps": 0,
+    "parameters": 3982720,
+    "incremental_inference": true,
+    "incremental_method": "existing TransformerBlock cache, one new frame, no full-sequence recompute",
+    "matches_sequence_forward": null,
+    "latency": {
+      "framing": {
+        "n": 545,
+        "p50_ms": 0.19266599701950327,
+        "p95_ms": 0.5982909933663905,
+        "p99_ms": 27.67245900031412,
+        "max_ms": 117.1629170057713
+      },
+      "encode": {
+        "n": 336,
+        "p50_ms": 20.31679100036854,
+        "p95_ms": 25.728624998009764,
+        "p99_ms": 52.47075000079349,
+        "max_ms": 95.57862500514602
+      },
+      "input_queue": {
+        "n": 306,
+        "p50_ms": 74.16508300229907,
+        "p95_ms": 115.15470899757929,
+        "p99_ms": 153.9086659977329,
+        "max_ms": 193.40175000252202
+      },
+      "inference": {
+        "n": 305,
+        "p50_ms": 21.778375004942063,
+        "p95_ms": 29.038458997092675,
+        "p99_ms": 56.590166001114994,
+        "max_ms": 101.7778330060537
+      },
+      "validation": {
+        "n": 305,
+        "p50_ms": 0.04108400025870651,
+        "p95_ms": 0.09495799895375967,
+        "p99_ms": 0.2091670030495152,
+        "max_ms": 0.5220419989200309
+      },
+      "decode": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "output_queue": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "speaker": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "input_to_model": {
+        "n": 306,
+        "p50_ms": 752.4007499960135,
+        "p95_ms": 836.395000005723,
+        "p99_ms": 852.6055830006953,
+        "max_ms": 860.5876250003348
+      },
+      "input_to_decoded": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "input_to_speaker": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "infer_cancel": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "output_cancel": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "stale_reject": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "codec_lock": {
+        "n": 337,
+        "p50_ms": 0.0006250047590583563,
+        "p95_ms": 0.0008330025593750179,
+        "p99_ms": 0.00145800004247576,
+        "max_ms": 0.0034999975468963385
+      }
+    },
+    "errors": [],
+    "last_interrupt": {},
+    "callback_invokes_model": false,
+    "idle_after_window": false,
+    "elapsed_seconds": 7.222074707999127,
+    "cpu_window": {
+      "n": 5,
+      "p50_ms": 637.5,
+      "p95_ms": 659.2,
+      "p99_ms": 659.2,
+      "max_ms": 659.2
+    },
+    "rss_before": 850001920,
+    "rss_after": 910499840,
+    "input_drops": 4,
+    "input_callbacks": 548,
+    "output_callbacks": 547,
+    "output_underruns": 0,
+    "input_callback": {
+      "n": 548,
+      "p50_ms": 0.10112500604009256,
+      "p95_ms": 0.2860000022337772,
+      "p99_ms": 0.512958002218511,
+      "max_ms": 0.7962499948916957
+    },
+    "output_callback": {
+      "n": 547,
+      "p50_ms": 0.048624999180901796,
+      "p95_ms": 0.2417089999653399,
+      "p99_ms": 0.4387079970911145,
+      "max_ms": 1.4186249973136
+    },
+    "playback_requested": false
+  },
+  "full_pipeline": {
+    "loaded": true,
+    "codec_loaded": true,
+    "trained": false,
+    "natural_speech": false,
+    "experimental_model_output": true,
+    "language_competence": false,
+    "full_duplex_conversation": false,
+    "context": 150,
+    "stage": "inference",
+    "input_frames": 766,
+    "encoded_frames": 237,
+    "tokens": 1896,
+    "encode_failures": 0,
+    "validated_outputs": 233,
+    "invalid_inputs": 0,
+    "invalid_outputs": 0,
+    "inference_errors": 0,
+    "decoder_failures": 0,
+    "empty_decodes": 0,
+    "dropped_frames": 500,
+    "playback_drops": 0,
+    "played": 228,
+    "played_samples": 72960,
+    "deadline_misses": 233,
+    "deadline_ms": 13.333333333333334,
+    "cancelled": 0,
+    "stale_rejected": 0,
+    "underruns": 522,
+    "session_seconds": 10.117303250000987,
+    "cpu_percent": 759.9,
+    "rss_bytes": 955469824,
+    "peak_rss_bytes": 955469824,
+    "queue_depths": {
+      "frames": 32,
+      "inference": 0,
+      "decode": 4,
+      "playback": 0
+    },
+    "queue_limits": {
+      "frames": 32,
+      "inference": 4,
+      "decode": 8,
+      "playback": 8
+    },
+    "backpressure_drops": {
+      "frames": 499,
+      "inference": 3,
+      "decode": 0,
+      "playback": 0
+    },
+    "pending_hop_samples": 0,
+    "pending_codec_samples": 0,
+    "tail_policy": "A remainder shorter than one 320-sample hop stays pending. The frozen adapter is not given zero-fill.",
+    "capture_reads": 769,
+    "generation": 0,
+    "workers": [
+      "md023-capture",
+      "md023-encode",
+      "md023-infer",
+      "md023-decode",
+      "md023-play"
+    ],
+    "playing": true,
+    "playback_enabled": true,
+    "energy_barge_in": true,
+    "optimizer_steps": 0,
+    "parameters": 3982720,
+    "incremental_inference": true,
+    "incremental_method": "existing TransformerBlock cache, one new frame, no full-sequence recompute",
+    "matches_sequence_forward": null,
+    "latency": {
+      "framing": {
+        "n": 769,
+        "p50_ms": 0.15833400539122522,
+        "p95_ms": 0.4224169970257208,
+        "p99_ms": 1.356958004180342,
+        "max_ms": 99.40279099828331
+      },
+      "encode": {
+        "n": 237,
+        "p50_ms": 17.02679199661361,
+        "p95_ms": 24.339042000065092,
+        "p99_ms": 48.52108400518773,
+        "max_ms": 55.16137499944307
+      },
+      "input_queue": {
+        "n": 234,
+        "p50_ms": 0.09412500367034227,
+        "p95_ms": 0.16762499581091106,
+        "p99_ms": 90.757541001949,
+        "max_ms": 118.4040830048616
+      },
+      "inference": {
+        "n": 233,
+        "p50_ms": 20.571542001562193,
+        "p95_ms": 27.65716599969892,
+        "p99_ms": 52.10416699992493,
+        "max_ms": 77.13508299639216
+      },
+      "validation": {
+        "n": 233,
+        "p50_ms": 0.03595899761421606,
+        "p95_ms": 0.07708300108788535,
+        "p99_ms": 0.11395900219213217,
+        "max_ms": 0.11879200610565022
+      },
+      "decode": {
+        "n": 228,
+        "p50_ms": 24.569624998548534,
+        "p95_ms": 30.271750001702458,
+        "p99_ms": 54.64916700293543,
+        "max_ms": 72.53879099880578
+      },
+      "output_queue": {
+        "n": 228,
+        "p50_ms": 0.06354099605232477,
+        "p95_ms": 0.21874999947613105,
+        "p99_ms": 0.24545899941585958,
+        "max_ms": 0.732166001398582
+      },
+      "speaker": {
+        "n": 228,
+        "p50_ms": 0.022416999854613096,
+        "p95_ms": 0.14279199967859313,
+        "p99_ms": 0.237083004321903,
+        "max_ms": 0.3207499976269901
+      },
+      "input_to_model": {
+        "n": 234,
+        "p50_ms": 1413.47895799845,
+        "p95_ms": 1495.2347910002572,
+        "p99_ms": 1507.5300829994376,
+        "max_ms": 1508.194458001526
+      },
+      "input_to_decoded": {
+        "n": 228,
+        "p50_ms": 1667.2501249995548,
+        "p95_ms": 1731.9228330015903,
+        "p99_ms": 1744.5886670029722,
+        "max_ms": 1745.2372920015478
+      },
+      "input_to_speaker": {
+        "n": 228,
+        "p50_ms": 1667.3514580033952,
+        "p95_ms": 1732.0005830042646,
+        "p99_ms": 1744.7790000005625,
+        "max_ms": 1745.3078750040731
+      },
+      "infer_cancel": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "output_cancel": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "stale_reject": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "codec_lock": {
+        "n": 466,
+        "p50_ms": 22.59283299645176,
+        "p95_ms": 28.2318750032573,
+        "p99_ms": 53.45966599998064,
+        "max_ms": 72.47274999826914
+      }
+    },
+    "errors": [],
+    "last_interrupt": {},
+    "callback_invokes_model": false,
+    "idle_after_window": false,
+    "elapsed_seconds": 10.230334874999244,
+    "cpu_window": {
+      "n": 8,
+      "p50_ms": 667.0,
+      "p95_ms": 701.4,
+      "p99_ms": 701.4,
+      "max_ms": 701.4
+    },
+    "rss_before": 912523264,
+    "rss_after": 954351616,
+    "input_drops": 4,
+    "input_callbacks": 774,
+    "output_callbacks": 773,
+    "output_underruns": 532,
+    "input_callback": {
+      "n": 774,
+      "p50_ms": 0.08208299550460652,
+      "p95_ms": 0.27762500394601375,
+      "p99_ms": 0.4739170035463758,
+      "max_ms": 2.390208996075671
+    },
+    "output_callback": {
+      "n": 773,
+      "p50_ms": 0.08108299516607076,
+      "p95_ms": 0.2424589984002523,
+      "p99_ms": 0.4107909990125336,
+      "max_ms": 1.2571250044857152
+    },
+    "playback_requested": true
+  },
+  "barge_in": {
+    "capture_before": 89,
+    "capture_during": 116,
+    "capture_after": 236,
+    "capture_continued": true,
+    "cancel": {
+      "generation": 1,
+      "drained": 36,
+      "capture_open": true
+    },
+    "cancelled": 1,
+    "stale_rejected": 2,
+    "infer_cancel": {
+      "n": 1,
+      "p50_ms": 3.748584000277333,
+      "p95_ms": 3.748584000277333,
+      "p99_ms": 3.748584000277333,
+      "max_ms": 3.748584000277333
+    },
+    "output_cancel": {
+      "n": 1,
+      "p50_ms": 24.245125001471024,
+      "p95_ms": 24.245125001471024,
+      "p99_ms": 24.245125001471024,
+      "max_ms": 24.245125001471024
+    },
+    "stale_reject": {
+      "n": 2,
+      "p50_ms": 3.7447089998750016,
+      "p95_ms": 34.776959000737406,
+      "p99_ms": 34.776959000737406,
+      "max_ms": 34.776959000737406
+    },
+    "encoded_after": 75,
+    "encoded_before": 31,
+    "new_cycle_encoded": true,
+    "workers_stopped": true,
+    "input_drops": 0,
+    "output_underruns": 165,
+    "natural_speech": false
+  },
+  "sustain_10min_request": {
+    "loaded": true,
+    "codec_loaded": true,
+    "trained": false,
+    "natural_speech": false,
+    "experimental_model_output": true,
+    "language_competence": false,
+    "full_duplex_conversation": false,
+    "context": 150,
+    "stage": "capture",
+    "input_frames": 45021,
+    "encoded_frames": 11552,
+    "tokens": 92416,
+    "encode_failures": 0,
+    "validated_outputs": 11550,
+    "invalid_inputs": 0,
+    "invalid_outputs": 0,
+    "inference_errors": 0,
+    "decoder_failures": 0,
+    "empty_decodes": 0,
+    "dropped_frames": 33442,
+    "playback_drops": 0,
+    "played": 11540,
+    "played_samples": 3692800,
+    "deadline_misses": 11550,
+    "deadline_ms": 13.333333333333334,
+    "cancelled": 0,
+    "stale_rejected": 0,
+    "underruns": 33478,
+    "session_seconds": 600.1561260419985,
+    "cpu_percent": {
+      "n": 600,
+      "p50_ms": 734.7,
+      "p95_ms": 755.1,
+      "p99_ms": 758.7,
+      "max_ms": 762.3
+    },
+    "rss_bytes": 422473728,
+    "peak_rss_bytes": 955506688,
+    "queue_depths": {
+      "frames": 32,
+      "inference": 0,
+      "decode": 4,
+      "playback": 0
+    },
+    "queue_limits": {
+      "frames": 32,
+      "inference": 4,
+      "decode": 8,
+      "playback": 8
+    },
+    "backpressure_drops": {
+      "frames": 33439,
+      "inference": 2,
+      "decode": 4,
+      "playback": 0
+    },
+    "pending_hop_samples": 0,
+    "pending_codec_samples": 0,
+    "tail_policy": "A remainder shorter than one 320-sample hop stays pending. The frozen adapter is not given zero-fill.",
+    "capture_reads": 45024,
+    "generation": 0,
+    "workers": [
+      "md023-capture",
+      "md023-encode",
+      "md023-infer",
+      "md023-decode",
+      "md023-play"
+    ],
+    "playing": true,
+    "playback_enabled": true,
+    "energy_barge_in": false,
+    "optimizer_steps": 0,
+    "parameters": 3982720,
+    "incremental_inference": true,
+    "incremental_method": "existing TransformerBlock cache, one new frame, no full-sequence recompute",
+    "matches_sequence_forward": null,
+    "latency": {
+      "framing": {
+        "n": 45024,
+        "p50_ms": 0.17099999968195334,
+        "p95_ms": 0.43958400055998936,
+        "p99_ms": 1.0764999969978817,
+        "max_ms": 101.15233399847057
+      },
+      "encode": {
+        "n": 11552,
+        "p50_ms": 19.749582999793347,
+        "p95_ms": 28.45225000055507,
+        "p99_ms": 60.528084002726246,
+        "max_ms": 147.26691699615913
+      },
+      "input_queue": {
+        "n": 11550,
+        "p50_ms": 0.1079580033547245,
+        "p95_ms": 0.1647079989197664,
+        "p99_ms": 0.23754200083203614,
+        "max_ms": 97.76608300307998
+      },
+      "inference": {
+        "n": 11550,
+        "p50_ms": 22.396749998733867,
+        "p95_ms": 35.582791999331675,
+        "p99_ms": 76.90812500368338,
+        "max_ms": 125.10395800200058
+      },
+      "validation": {
+        "n": 11550,
+        "p50_ms": 0.03983300121035427,
+        "p95_ms": 0.09687499550636858,
+        "p99_ms": 0.14812500012340024,
+        "max_ms": 25.10904199880315
+      },
+      "decode": {
+        "n": 11541,
+        "p50_ms": 27.9830409999704,
+        "p95_ms": 41.91858300328022,
+        "p99_ms": 82.37224999902537,
+        "max_ms": 149.77662499586586
+      },
+      "output_queue": {
+        "n": 11541,
+        "p50_ms": 0.07524999818997458,
+        "p95_ms": 0.24779199884505942,
+        "p99_ms": 0.35674999526236206,
+        "max_ms": 20.32479199988302
+      },
+      "speaker": {
+        "n": 11541,
+        "p50_ms": 0.02420799864921719,
+        "p95_ms": 0.15966600039973855,
+        "p99_ms": 0.20220899750711396,
+        "max_ms": 16.424375004135072
+      },
+      "input_to_model": {
+        "n": 11550,
+        "p50_ms": 1691.153291001683,
+        "p95_ms": 1803.0653330060886,
+        "p99_ms": 1880.3979169970262,
+        "max_ms": 2204.1868750020512
+      },
+      "input_to_decoded": {
+        "n": 11541,
+        "p50_ms": 2087.854042001709,
+        "p95_ms": 2205.9420830046292,
+        "p99_ms": 2312.4689160031267,
+        "max_ms": 2603.640875000565
+      },
+      "input_to_speaker": {
+        "n": 11541,
+        "p50_ms": 2088.0417080043117,
+        "p95_ms": 2206.02462500392,
+        "p99_ms": 2312.7344160020584,
+        "max_ms": 2603.811624998343
+      },
+      "infer_cancel": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "output_cancel": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "stale_reject": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "codec_lock": {
+        "n": 23094,
+        "p50_ms": 25.667458001407795,
+        "p95_ms": 35.81662500073435,
+        "p99_ms": 77.8760829998646,
+        "max_ms": 146.64458300103433
+      }
+    },
+    "errors": [],
+    "last_interrupt": {},
+    "callback_invokes_model": false,
+    "requested_seconds": 600.0,
+    "elapsed_seconds": 600.3507538339982,
+    "aborted": null,
+    "rss_before": 990334976,
+    "rss_max": 1010106368,
+    "rss_growth": 19771392,
+    "input_drops": 3,
+    "input_callbacks": 45032,
+    "output_callbacks": 45032,
+    "output_underruns": 33491,
+    "input_callback": {
+      "n": 45032,
+      "p50_ms": 0.11070800246670842,
+      "p95_ms": 0.32104099955176935,
+      "p99_ms": 0.5374999964260496,
+      "max_ms": 28.7857500006794
+    },
+    "output_callback": {
+      "n": 45032,
+      "p50_ms": 0.08641600288683549,
+      "p95_ms": 0.3206670007784851,
+      "p99_ms": 0.6050829979358241,
+      "max_ms": 28.47154200571822
+    },
+    "reason_energy_disabled": "The sustained window measures transport. Acoustic self-triggering is a separate short test."
+  },
+  "sustain_30min_request": {
+    "loaded": true,
+    "codec_loaded": true,
+    "trained": false,
+    "natural_speech": false,
+    "experimental_model_output": true,
+    "language_competence": false,
+    "full_duplex_conversation": false,
+    "context": 150,
+    "stage": "inference",
+    "input_frames": 135025,
+    "encoded_frames": 30585,
+    "tokens": 244680,
+    "encode_failures": 0,
+    "validated_outputs": 30581,
+    "invalid_inputs": 0,
+    "invalid_outputs": 0,
+    "inference_errors": 0,
+    "decoder_failures": 0,
+    "empty_decodes": 0,
+    "dropped_frames": 104423,
+    "playback_drops": 0,
+    "played": 30562,
+    "played_samples": 9779840,
+    "deadline_misses": 30581,
+    "deadline_ms": 13.333333333333334,
+    "cancelled": 0,
+    "stale_rejected": 0,
+    "underruns": 104462,
+    "session_seconds": 1800.1953953330012,
+    "cpu_percent": {
+      "n": 1800,
+      "p50_ms": 687.5,
+      "p95_ms": 745.3,
+      "p99_ms": 752.6,
+      "max_ms": 768.3
+    },
+    "rss_bytes": 344498176,
+    "peak_rss_bytes": 435032064,
+    "queue_depths": {
+      "frames": 32,
+      "inference": 0,
+      "decode": 6,
+      "playback": 0
+    },
+    "queue_limits": {
+      "frames": 32,
+      "inference": 4,
+      "decode": 8,
+      "playback": 8
+    },
+    "backpressure_drops": {
+      "frames": 104413,
+      "inference": 3,
+      "decode": 12,
+      "playback": 0
+    },
+    "pending_hop_samples": 0,
+    "pending_codec_samples": 0,
+    "tail_policy": "A remainder shorter than one 320-sample hop stays pending. The frozen adapter is not given zero-fill.",
+    "capture_reads": 135031,
+    "generation": 0,
+    "workers": [
+      "md023-capture",
+      "md023-encode",
+      "md023-infer",
+      "md023-decode",
+      "md023-play"
+    ],
+    "playing": true,
+    "playback_enabled": true,
+    "energy_barge_in": false,
+    "optimizer_steps": 0,
+    "parameters": 3982720,
+    "incremental_inference": true,
+    "incremental_method": "existing TransformerBlock cache, one new frame, no full-sequence recompute",
+    "matches_sequence_forward": null,
+    "latency": {
+      "framing": {
+        "n": 135031,
+        "p50_ms": 0.20487499568844214,
+        "p95_ms": 0.5927919992245734,
+        "p99_ms": 1.7270410025957972,
+        "max_ms": 97.97208300005877
+      },
+      "encode": {
+        "n": 30585,
+        "p50_ms": 22.025790996849537,
+        "p95_ms": 37.0309579957393,
+        "p99_ms": 78.60600000276463,
+        "max_ms": 214.9897079943912
+      },
+      "input_queue": {
+        "n": 30582,
+        "p50_ms": 0.11866600107168779,
+        "p95_ms": 0.18683399684960023,
+        "p99_ms": 0.29195800016168505,
+        "max_ms": 111.8925409973599
+      },
+      "inference": {
+        "n": 30581,
+        "p50_ms": 26.49658400332555,
+        "p95_ms": 52.92520800139755,
+        "p99_ms": 91.99670800444437,
+        "max_ms": 284.26649999892106
+      },
+      "validation": {
+        "n": 30581,
+        "p50_ms": 0.046375003876164556,
+        "p95_ms": 0.1239159973920323,
+        "p99_ms": 0.21429199841804802,
+        "max_ms": 28.82945899909828
+      },
+      "decode": {
+        "n": 30562,
+        "p50_ms": 31.514665999566205,
+        "p95_ms": 56.57649999920977,
+        "p99_ms": 91.5515000015148,
+        "max_ms": 281.83816700038733
+      },
+      "output_queue": {
+        "n": 30562,
+        "p50_ms": 0.1081669979612343,
+        "p95_ms": 0.28254099743207917,
+        "p99_ms": 0.4139579978073016,
+        "max_ms": 29.435875003400724
+      },
+      "speaker": {
+        "n": 30562,
+        "p50_ms": 0.02720800694078207,
+        "p95_ms": 0.18095799896400422,
+        "p99_ms": 0.25308299518655986,
+        "max_ms": 24.31783300562529
+      },
+      "input_to_model": {
+        "n": 30582,
+        "p50_ms": 1900.8634579950012,
+        "p95_ms": 2223.2326669982285,
+        "p99_ms": 2522.273624999798,
+        "max_ms": 3324.877875005768
+      },
+      "input_to_decoded": {
+        "n": 30562,
+        "p50_ms": 2374.7850409999955,
+        "p95_ms": 2762.6877080037957,
+        "p99_ms": 3153.5027919962886,
+        "max_ms": 3874.4849170034286
+      },
+      "input_to_speaker": {
+        "n": 30562,
+        "p50_ms": 2374.9635420026607,
+        "p95_ms": 2762.931874996866,
+        "p99_ms": 3153.604457998881,
+        "max_ms": 3874.626333999913
+      },
+      "infer_cancel": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "output_cancel": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "stale_reject": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      "codec_lock": {
+        "n": 61148,
+        "p50_ms": 27.83433399599744,
+        "p95_ms": 48.20166699937545,
+        "p99_ms": 86.59641700069187,
+        "max_ms": 278.9088339995942
+      }
+    },
+    "errors": [],
+    "last_interrupt": {},
+    "callback_invokes_model": false,
+    "requested_seconds": 1800.0,
+    "elapsed_seconds": 1800.6698155839986,
+    "aborted": null,
+    "rss_before": 575078400,
+    "rss_max": 651046912,
+    "rss_growth": 75968512,
+    "input_drops": 8,
+    "input_callbacks": 135059,
+    "output_callbacks": 135060,
+    "output_underruns": 104498,
+    "input_callback": {
+      "n": 135059,
+      "p50_ms": 0.12887499906355515,
+      "p95_ms": 0.37154200254008174,
+      "p99_ms": 0.6452919988078065,
+      "max_ms": 50.04808300145669
+    },
+    "output_callback": {
+      "n": 135062,
+      "p50_ms": 0.09470900113228709,
+      "p95_ms": 0.36816699866903946,
+      "p99_ms": 0.73441700078547,
+      "max_ms": 49.88554100418696
+    },
+    "reason_energy_disabled": "The sustained window measures transport. Acoustic self-triggering is a separate short test."
+  },
+  "integrity_after": {
+    "hashes": {
+      "microduplex/dialogue_d1.py": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+      "microduplex/encodec_stream.py": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+      "configs/candidate_c_training.yaml": "30a3db5cee680572b3752b0eea3e4486b6499d22f5d4bf10ec194c6b25b8f63b",
+      "encodec_checkpoint": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+      "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220"
+    },
+    "expected": {
+      "microduplex/dialogue_d1.py": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+      "microduplex/encodec_stream.py": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+      "encodec_checkpoint": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+      "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220"
+    },
+    "dialogue_d1_unchanged": true,
+    "adapter_unchanged": true,
+    "checkpoint_unchanged": true,
+    "configuration_unchanged": true,
+    "checkpoint_bytes": 93171529,
+    "checkpoint_bytes_match_accounting_constant": true
+  },
+  "weight_fingerprint_after": "91de50bc32501a930bc60c7b5c8a644005c906d23e58724c363cbbc5c2fd5cd9",
+  "weights_unchanged": true,
+  "optimizer_steps_after": 0,
+  "governance": {
+    "project": "PROJECT_ACTIVE",
+    "training_allowed": false,
+    "training_authorized": false,
+    "real_training_executed": false,
+    "optimizer_steps": 0
+  },
+  "peak_rss_bytes": 1268768768,
+  "tests": {
+    "ran": 154,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failure_names": [],
+    "error_names": []
+  }
+}

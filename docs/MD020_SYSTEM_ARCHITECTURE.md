@@ -22,3 +22,5 @@ What needs a trained model: natural speech, conversational duplex, and personali
 What needs data: Hindi, English, and Hinglish conversation. FLEURS was not used.
 
 What cannot be claimed from this Mac: mid-range phone latency, battery, or memory.
+
+MD-023 adds `md023_infer.py`, `md023_pipeline.py`, and `md023_tokens.py`. Those workers call the existing Candidate C modules and the existing EnCodec streaming adapter. They do not edit d1, the adapter, the checkpoint, or the Candidate C configuration. The d1 path in `live_pipeline.py` is still the d1 path.

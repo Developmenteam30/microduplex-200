@@ -13,6 +13,11 @@ def page(status: dict) -> str:
     personalities = "".join(
         f"<button data-personality=\"{name}\">{name}</button>" for name in status["personalities"]
     )
+    neural = status.get("neural") or {}
+    latency = neural.get("latency") or {}
+    infer = (latency.get("inference") or {}).get("p50_ms")
+    decode = (latency.get("decode") or {}).get("p50_ms")
+    depths = neural.get("queue_depths") or {}
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,6 +63,29 @@ Callback gap max {status["audio"]["max_output_gap_ms"]} ms.</p>
 <p>Application cancellation and acoustic stop are separate measurements. Acoustic latency stays empty until a local loopback test records it.</p>
 <p>Context limit {status["context_length"]}. Package {status["package_bytes"]} bytes.</p>
 <button id="synthetic">Run synthetic exchange</button>
+<h2>Neural streaming</h2>
+<p class="banner">Candidate C is untrained. Any audio from these controls is experimental model output. It is not conversational speech and it is not Hindi, English, or Hinglish competence.</p>
+<p>Loaded <strong id="n-loaded">{str(neural.get("loaded", False)).lower()}</strong>.
+Trained <strong id="n-trained">{str(neural.get("trained", False)).lower()}</strong>.
+Context <span id="n-context">{neural.get("context", status["context_length"])}</span>.
+Stage <span id="n-stage">{neural.get("stage", "idle")}</span>.</p>
+<p>Input frames <span id="n-frames">{neural.get("input_frames", 0)}</span>.
+Tokens <span id="n-tokens">{neural.get("tokens", 0)}</span>.
+Inference p50 ms <span id="n-infer">{infer}</span>.
+Decode p50 ms <span id="n-decode">{decode}</span>.</p>
+<p>Queues <span id="n-queues">{depths}</span>. Drops <span id="n-drops">{neural.get("dropped_frames", 0)}</span>. Deadline misses <span id="n-misses">{neural.get("deadline_misses", 0)}</span>.
+Cancelled <span id="n-cancel">{neural.get("cancelled", 0)}</span>. Stale rejects <span id="n-stale">{neural.get("stale_rejected", 0)}</span>.
+Underruns <span id="n-underrun">{neural.get("underruns", 0)}</span>.</p>
+<p>Session seconds <span id="n-session">{neural.get("session_seconds", 0)}</span>. CPU <span id="n-cpu">{neural.get("cpu_percent")}</span>. Peak RSS <span id="n-rss">{neural.get("peak_rss_bytes")}</span>.</p>
+<p>
+<button id="neural-load">Load Candidate C</button>
+<button id="neural-synthetic">Start synthetic pipeline test</button>
+<button id="neural-live">Start live pipeline test</button>
+<button id="neural-stop">Stop pipeline</button>
+<button id="neural-interrupt">Trigger controlled interruption</button>
+<button id="neural-reset">Reset diagnostics</button>
+<a id="neural-export" href="/api/export">Export JSON results</a>
+</p>
 <pre id="log"></pre>
 <script>
 const log = document.getElementById("log");
@@ -95,6 +123,45 @@ document.getElementById("diag-stop").addEventListener("click", async () => {{
   document.getElementById("mic").textContent = closed.state;
 }});
 document.getElementById("reset").addEventListener("click", () => post("/api/reset", {{}}));
+document.getElementById("neural-load").addEventListener("click", () => post("/api/neural/load", {{}}));
+document.getElementById("neural-synthetic").addEventListener("click", () => post("/api/neural/synthetic", {{}}));
+document.getElementById("neural-live").addEventListener("click", () => post("/api/neural/live", {{}}));
+document.getElementById("neural-stop").addEventListener("click", () => post("/api/neural/stop", {{}}));
+document.getElementById("neural-interrupt").addEventListener("click", () => post("/api/neural/interrupt", {{}}));
+document.getElementById("neural-reset").addEventListener("click", () => post("/api/neural/reset", {{}}));
+function show(id, value) {{
+  const node = document.getElementById(id);
+  if (node) node.textContent = value;
+}}
+async function refresh() {{
+  try {{
+    const response = await fetch("/api/status");
+    const payload = await response.json();
+    const neural = payload.neural || {{}};
+    const latency = neural.latency || {{}};
+    show("n-loaded", String(neural.loaded));
+    show("n-trained", String(neural.trained));
+    show("n-context", neural.context);
+    show("n-stage", neural.stage);
+    show("n-frames", neural.input_frames);
+    show("n-tokens", neural.tokens);
+    show("n-infer", latency.inference ? latency.inference.p50_ms : "");
+    show("n-decode", latency.decode ? latency.decode.p50_ms : "");
+    show("n-queues", JSON.stringify(neural.queue_depths || {{}}));
+    show("n-drops", neural.dropped_frames);
+    show("n-misses", neural.deadline_misses);
+    show("n-cancel", neural.cancelled);
+    show("n-stale", neural.stale_rejected);
+    show("n-underrun", neural.underruns);
+    show("n-session", neural.session_seconds);
+    show("n-cpu", neural.cpu_percent);
+    show("n-rss", neural.peak_rss_bytes);
+    show("mic", payload.live_microphone);
+  }} catch (error) {{
+    return error;
+  }}
+}}
+setInterval(refresh, 1000);
 </script>
 </body>
 </html>
@@ -189,6 +256,24 @@ class PrototypeHandler(BaseHTTPRequestHandler):
                 observed = self.session.io.observe(__import__("numpy").full(320, 0.5, dtype="float32"))
                 self._send(200, json.dumps(observed).encode("utf-8"), "application/json")
                 return
+            if self.path == "/api/neural/load":
+                self._send(200, json.dumps(self.session.load_neural()).encode("utf-8"), "application/json")
+                return
+            if self.path == "/api/neural/synthetic":
+                self._send(200, json.dumps(self.session.start_synthetic_neural(float(payload.get("seconds", 1.0)))).encode("utf-8"), "application/json")
+                return
+            if self.path == "/api/neural/live":
+                self._send(200, json.dumps(self.session.start_live_neural()).encode("utf-8"), "application/json")
+                return
+            if self.path == "/api/neural/stop":
+                self._send(200, json.dumps(self.session.stop_neural()).encode("utf-8"), "application/json")
+                return
+            if self.path == "/api/neural/interrupt":
+                self._send(200, json.dumps(self.session.interrupt_neural()).encode("utf-8"), "application/json")
+                return
+            if self.path == "/api/neural/reset":
+                self._send(200, json.dumps(self.session.reset_neural()).encode("utf-8"), "application/json")
+                return
             if self.path == "/api/synthetic":
                 exchange = self.session.synthetic_exchange()
                 infer = self.session.candidate.infer(2, self.session.language)
@@ -196,7 +281,7 @@ class PrototypeHandler(BaseHTTPRequestHandler):
                 exchange["infer"] = infer
                 self._send(200, json.dumps(exchange).encode("utf-8"), "application/json")
                 return
-        except (KeyError, ValueError, json.JSONDecodeError, AudioHardwareError) as exc:
+        except (KeyError, ValueError, json.JSONDecodeError, AudioHardwareError, RuntimeError) as exc:
             self._send(400, json.dumps({"error": str(exc)}).encode("utf-8"), "application/json")
             return
         self._send(404, b"not found", "text/plain")

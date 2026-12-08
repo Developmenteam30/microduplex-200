@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import threading
+import time
+
 from microduplex.md020_audio import HOP, FrameQueue, frame_activity
 from microduplex.md020_candidate import UntrainedCandidate
 from microduplex.md020_personality import PRESETS
@@ -21,6 +24,7 @@ class PrototypeSession:
         self.last_infer = None
         self.microphone_started = False
         self.io = IoSession()
+        self.neural = None
 
     def set_personality(self, name: str) -> dict:
         self.scheduler.set_personality(name)
@@ -61,6 +65,72 @@ class PrototypeSession:
             "microphone_started": self.microphone_started,
         }
 
+    def load_neural(self) -> dict:
+        from microduplex.md023_pipeline import NeuralStream
+
+        if self.neural is None:
+            self.neural = NeuralStream(self.candidate, language=lambda: self.language, device=self.io.device, max_context=self.candidate.model.max_context)
+        self.neural.device = self.io.device
+        self.neural.load_codec()
+        if self.neural.equivalence is None:
+            self.neural.check_equivalence()
+        return self.neural.snapshot()
+
+    def start_synthetic_neural(self, seconds: float = 1.0) -> dict:
+        if self.neural is None or self.neural.encoder is None:
+            raise RuntimeError("load Candidate C before the synthetic pipeline")
+        if self.neural.threads:
+            self.neural.stop()
+        self.neural.device = None
+        self.neural.playback_enabled = True
+        self.neural.start()
+        tone = np.sin(2.0 * np.pi * 440.0 * np.arange(int(seconds * 24000), dtype=np.float32) / 24000.0).astype(np.float32)
+        tone *= 0.05
+
+        def run() -> None:
+            self.neural.push_samples(tone, time.perf_counter())
+
+        threading.Thread(target=run, name="md023-synthetic", daemon=True).start()
+        return self.neural.snapshot()
+
+    def start_live_neural(self) -> dict:
+        if self.neural is None or self.neural.encoder is None:
+            raise RuntimeError("load Candidate C before the live pipeline")
+        if self.io.device is None:
+            from microduplex.mac_audio import MacAudioDevice
+
+            self.io.device = MacAudioDevice(output_buffer_ms=self.io.output_buffer_ms)
+        if self.io.state != "listening":
+            opened = self.io.start_microphone()
+            if opened["state"] != "listening":
+                return opened
+        if self.neural.threads:
+            self.neural.stop()
+        self.neural.device = self.io.device
+        self.neural.playback_enabled = True
+        self.neural.start()
+        return self.neural.snapshot()
+
+    def stop_neural(self) -> dict:
+        if self.neural is None:
+            return {"loaded": False, "trained": False, "stage": "idle"}
+        self.neural.request_cancel()
+        self.neural.stop()
+        return self.neural.snapshot()
+
+    def interrupt_neural(self) -> dict:
+        if self.neural is None:
+            return {"loaded": False, "cancelled": 0}
+        report = self.neural.request_cancel()
+        report["snapshot"] = self.neural.snapshot()
+        return report
+
+    def reset_neural(self) -> dict:
+        if self.neural is None:
+            return {"loaded": False, "trained": False}
+        self.neural.reset_diagnostics()
+        return self.neural.snapshot()
+
     def diagnostics(self) -> dict:
         status = self.candidate.status()
         status.update(
@@ -80,6 +150,33 @@ class PrototypeSession:
                 "scheduler_input_drops": self.user_queue.dropped,
                 "scheduler_output_underruns": self.output_queue.underruns,
                 "last_infer": self.last_infer,
+                "neural": self._neural_view(),
             }
         )
         return status
+
+    def _neural_view(self) -> dict:
+        if self.neural is None:
+            return {
+                "loaded": False,
+                "codec_loaded": False,
+                "trained": False,
+                "natural_speech": False,
+                "experimental_model_output": True,
+                "language_competence": False,
+                "context": self.candidate.model.max_context,
+                "stage": "idle",
+                "input_frames": 0,
+                "tokens": 0,
+                "dropped_frames": 0,
+                "deadline_misses": 0,
+                "cancelled": 0,
+                "stale_rejected": 0,
+                "underruns": 0,
+                "session_seconds": 0.0,
+                "cpu_percent": None,
+                "peak_rss_bytes": None,
+                "queue_depths": {},
+                "latency": {},
+            }
+        return self.neural.snapshot()
