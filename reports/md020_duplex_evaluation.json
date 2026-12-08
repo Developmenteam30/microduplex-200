@@ -1,0 +1,29 @@
+{
+  "stamp_utc": "2026-12-07T09:09:40Z",
+  "scheduler": {
+    "personality": "assistant",
+    "personality_learned_by_model": false,
+    "frames": 4,
+    "input_closed_while_speaking": false,
+    "listening_never_paused": true,
+    "interrupts": 1,
+    "cancelled_frames": 4,
+    "backchannels": 0,
+    "overlaps": 0,
+    "interrupt_detection_frames": 1,
+    "simultaneous_transport": true,
+    "full_duplex_audio_transport": true,
+    "full_duplex_scheduling": true,
+    "full_duplex_neural_generation": false,
+    "conversational_full_duplex": false,
+    "evidence": "SYNTHETIC_TEST"
+  },
+  "input_drops": 0,
+  "output_underruns": 1,
+  "full_duplex_neural_generation": false,
+  "conversational_full_duplex": false,
+  "evidence": "SYNTHETIC_TEST",
+  "unknowns": [
+    "Live microphone and speaker were not started."
+  ]
+}

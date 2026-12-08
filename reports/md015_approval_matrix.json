@@ -1,0 +1,54 @@
+{
+  "stamp_utc": "2026-12-07T07:29:01Z",
+  "approvals": [
+    {
+      "role": "organizational_project_owner",
+      "name": null,
+      "approved": false,
+      "evidence_reference": null,
+      "timestamp": null
+    },
+    {
+      "role": "data_controller",
+      "name": null,
+      "approved": false,
+      "evidence_reference": null,
+      "timestamp": null
+    },
+    {
+      "role": "qualified_legal_reviewer",
+      "name": null,
+      "approved": false,
+      "evidence_reference": null,
+      "timestamp": null
+    },
+    {
+      "role": "privacy_security_reviewer",
+      "name": null,
+      "approved": false,
+      "evidence_reference": null,
+      "timestamp": null
+    },
+    {
+      "role": "research_or_ethics_reviewer",
+      "name": null,
+      "approved": false,
+      "evidence_reference": null,
+      "timestamp": null
+    },
+    {
+      "role": "dataset_rights_holder",
+      "name": null,
+      "approved": false,
+      "evidence_reference": null,
+      "timestamp": null
+    },
+    {
+      "role": "technical_data_owner",
+      "name": null,
+      "approved": false,
+      "evidence_reference": null,
+      "timestamp": null
+    }
+  ]
+}

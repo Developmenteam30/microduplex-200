@@ -1,0 +1,213 @@
+{
+  "experiment_id": "MD-003B4",
+  "codec_frozen": false,
+  "recommendation": "reject_all_three",
+  "recommendation_is_a_freeze": false,
+  "human_listening": "pending",
+  "candidates": {
+    "c1": {
+      "checkpoint_step": 400,
+      "hindi": {
+        "clips": 204,
+        "snr_db": -6.616612541862477,
+        "log_spectral_distance": 5.571274922174566,
+        "spectral_convergence": 4.974198123695803,
+        "waveform_l1": 0.051474940871370195,
+        "duration_seconds": 1.28,
+        "alignment_mismatches": 0,
+        "median_abs_lag_samples": 136.0,
+        "stoi": 0.12254024063595792,
+        "estoi": 0.006409295228564733,
+        "stoi_valid_clips": 194,
+        "stoi_status": "valid"
+      },
+      "english": {
+        "clips": 108,
+        "snr_db": -5.897959440766084,
+        "log_spectral_distance": 6.072292526563008,
+        "spectral_convergence": 10.923352914827841,
+        "waveform_l1": 0.057687741812462244,
+        "duration_seconds": 1.28,
+        "alignment_mismatches": 0,
+        "median_abs_lag_samples": 111.0,
+        "stoi": 0.20858555689692398,
+        "estoi": 0.021540817084388507,
+        "stoi_valid_clips": 99,
+        "stoi_status": "valid"
+      },
+      "snr_audit": {
+        "hindi": {
+          "window_7680_snr_db": -23.37798433787846,
+          "reference_rms": 0.014164414180447194,
+          "reconstruction_rms": 0.04208732670282785,
+          "optimal_scale": 0.0026747949307973085,
+          "diagnostic_scaled_snr_db": 0.0447221237265734,
+          "reported_value_uses_scaling": false
+        },
+        "english": {
+          "window_7680_snr_db": -29.68429062738551,
+          "reference_rms": 0.014844323379397449,
+          "reconstruction_rms": 0.042087306719484956,
+          "optimal_scale": 0.00028503070368272697,
+          "diagnostic_scaled_snr_db": 0.003059294489740797,
+          "reported_value_uses_scaling": false
+        }
+      },
+      "signal_levels": {
+        "hindi": {
+          "reference_rms": 0.042205823369694674,
+          "reconstruction_rms": 0.04052113845787735,
+          "quiet_reference_fraction": 0.10294117647058823
+        },
+        "english": {
+          "reference_rms": 0.05671775309624399,
+          "reconstruction_rms": 0.04052042710796495,
+          "quiet_reference_fraction": 0.12037037037037036
+        }
+      },
+      "streaming_max_abs_difference": 0.0003789067268371582,
+      "streaming_real_time_factor": 2.9128162437473293,
+      "streaming_first_frame_seconds": 0.21000333374831825,
+      "int8_bytes": 29966290,
+      "peak_rss_bytes": 662724608,
+      "load_seconds": 0.3888197089836467,
+      "human_listening_scored": false
+    },
+    "c2": {
+      "checkpoint_step": 400,
+      "hindi": {
+        "clips": 204,
+        "snr_db": -9.640972344687107,
+        "log_spectral_distance": 5.671332830307531,
+        "spectral_convergence": 8.019465734853464,
+        "waveform_l1": 0.07550153388853918,
+        "duration_seconds": 1.28,
+        "alignment_mismatches": 0,
+        "median_abs_lag_samples": 110.5,
+        "stoi": 0.14692173670596656,
+        "estoi": 0.007841444780828183,
+        "stoi_valid_clips": 194,
+        "stoi_status": "valid"
+      },
+      "english": {
+        "clips": 108,
+        "snr_db": -8.307179224953067,
+        "log_spectral_distance": 6.251475148730808,
+        "spectral_convergence": 17.824354498474687,
+        "waveform_l1": 0.08076085322048095,
+        "duration_seconds": 1.28,
+        "alignment_mismatches": 0,
+        "median_abs_lag_samples": 88.0,
+        "stoi": 0.24136389596739422,
+        "estoi": 0.024237209021059067,
+        "stoi_valid_clips": 99,
+        "stoi_status": "valid"
+      },
+      "snr_audit": {
+        "hindi": {
+          "window_7680_snr_db": -26.997162467285737,
+          "reference_rms": 0.014164414180447194,
+          "reconstruction_rms": 0.0661248606909887,
+          "optimal_scale": -0.0027636655430361193,
+          "diagnostic_scaled_snr_db": 0.06204224619673076,
+          "reported_value_uses_scaling": false
+        },
+        "english": {
+          "window_7680_snr_db": -33.1708709081579,
+          "reference_rms": 0.014844323379397449,
+          "reconstruction_rms": 0.06612460975233476,
+          "optimal_scale": -7.114311332622605e-05,
+          "diagnostic_scaled_snr_db": 0.0034076314795791008,
+          "reported_value_uses_scaling": false
+        }
+      },
+      "signal_levels": {
+        "hindi": {
+          "reference_rms": 0.042205823369694674,
+          "reconstruction_rms": 0.0677752279374499,
+          "quiet_reference_fraction": 0.10294117647058823
+        },
+        "english": {
+          "reference_rms": 0.05671775309624399,
+          "reconstruction_rms": 0.06777605434039595,
+          "quiet_reference_fraction": 0.12037037037037036
+        }
+      },
+      "streaming_max_abs_difference": 0.00044690072536468506,
+      "streaming_real_time_factor": 3.7946904625187017,
+      "streaming_first_frame_seconds": 0.2658758539982955,
+      "int8_bytes": 39844050,
+      "peak_rss_bytes": 914690048,
+      "load_seconds": 0.4906566250137985,
+      "human_listening_scored": false
+    },
+    "c3": {
+      "checkpoint_step": 400,
+      "hindi": {
+        "clips": 204,
+        "snr_db": -0.9371860427112952,
+        "log_spectral_distance": 5.645676009795245,
+        "spectral_convergence": 1.3356043243525075,
+        "waveform_l1": 0.02556803917062936,
+        "duration_seconds": 1.28,
+        "alignment_mismatches": 0,
+        "median_abs_lag_samples": 88.0,
+        "stoi": 0.07138219978682565,
+        "estoi": 0.007507014306668399,
+        "stoi_valid_clips": 194,
+        "stoi_status": "valid"
+      },
+      "english": {
+        "clips": 108,
+        "snr_db": -1.7441770896329079,
+        "log_spectral_distance": 6.254323210981157,
+        "spectral_convergence": 2.155714801616139,
+        "waveform_l1": 0.03313429610353456,
+        "duration_seconds": 1.28,
+        "alignment_mismatches": 0,
+        "median_abs_lag_samples": 100.0,
+        "stoi": 0.1504824378377829,
+        "estoi": 0.031920701542971684,
+        "stoi_valid_clips": 99,
+        "stoi_status": "valid"
+      },
+      "snr_audit": {
+        "hindi": {
+          "window_7680_snr_db": -10.78071056089979,
+          "reference_rms": 0.014164414180447194,
+          "reconstruction_rms": 0.006112036351068664,
+          "optimal_scale": -0.10692987825925584,
+          "diagnostic_scaled_snr_db": 0.05864268234619011,
+          "reported_value_uses_scaling": false
+        },
+        "english": {
+          "window_7680_snr_db": -16.56421009981178,
+          "reference_rms": 0.014844323379397449,
+          "reconstruction_rms": 0.006111754067465632,
+          "optimal_scale": 0.002873866686539304,
+          "diagnostic_scaled_snr_db": 0.0026150737207402165,
+          "reported_value_uses_scaling": false
+        }
+      },
+      "signal_levels": {
+        "hindi": {
+          "reference_rms": 0.042205823369694674,
+          "reconstruction_rms": 0.005400909990931279,
+          "quiet_reference_fraction": 0.10294117647058823
+        },
+        "english": {
+          "reference_rms": 0.05671775309624399,
+          "reconstruction_rms": 0.005400598307541347,
+          "quiet_reference_fraction": 0.12037037037037036
+        }
+      },
+      "streaming_max_abs_difference": 0.0005739433690905571,
+      "streaming_real_time_factor": 4.646326561692149,
+      "streaming_first_frame_seconds": 0.33366360400395934,
+      "int8_bytes": 50061842,
+      "peak_rss_bytes": 986288128,
+      "load_seconds": 0.6478600830014329,
+      "human_listening_scored": false
+    }
+  }
+}

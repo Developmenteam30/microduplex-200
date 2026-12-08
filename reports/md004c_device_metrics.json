@@ -1,0 +1,58 @@
+{
+  "desktop": {
+    "status": "MEASURED",
+    "name": "Apple M1 MacBook Air, CPython x86_64 under Rosetta",
+    "cpu_count": 8,
+    "smallest_realtime_chunk_ms": 40,
+    "chunks": {
+      "20": {
+        "sustains_realtime": false,
+        "hindi_steady_rtf": 1.5593272165779126,
+        "english_steady_rtf": 1.645599186842223
+      },
+      "40": {
+        "sustains_realtime": true,
+        "hindi_steady_rtf": 0.7762920695035199,
+        "english_steady_rtf": 0.7731820644519286
+      },
+      "60": {
+        "sustains_realtime": true,
+        "hindi_steady_rtf": 0.607736844414721,
+        "english_steady_rtf": 0.6137329897594539
+      },
+      "80": {
+        "sustains_realtime": true,
+        "hindi_steady_rtf": 0.5362956750912127,
+        "english_steady_rtf": 0.5329451065223849
+      },
+      "120": {
+        "sustains_realtime": true,
+        "hindi_steady_rtf": 0.400632907181597,
+        "english_steady_rtf": 0.39800780164122324
+      },
+      "160": {
+        "sustains_realtime": true,
+        "hindi_steady_rtf": 0.346093559239943,
+        "english_steady_rtf": 0.34073998931242616
+      },
+      "240": {
+        "sustains_realtime": true,
+        "hindi_steady_rtf": 0.2920215648199439,
+        "english_steady_rtf": 0.2871448447443685
+      },
+      "320": {
+        "sustains_realtime": true,
+        "hindi_steady_rtf": 0.2580476192955909,
+        "english_steady_rtf": 0.2524904634919985
+      }
+    }
+  },
+  "android": {
+    "status": "NOT TESTED",
+    "reason": "adb devices listed no handset. No APK was installed."
+  },
+  "ios": {
+    "status": "NOT TESTED",
+    "reason": "xcrun listed an iPhone as offline. No app was installed or run. Simulators were not used as a stand-in."
+  }
+}

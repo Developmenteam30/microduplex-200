@@ -1,0 +1,42 @@
+{
+  "milestone": "MD-003B2",
+  "training_started": false,
+  "codec_frozen": false,
+  "participant_status": "PROJECT_HOLD",
+  "participant_training_allowed": false,
+  "external_gate": {
+    "gate": "licensed_external",
+    "ready": true,
+    "issues": [],
+    "opens_participant_gate": false,
+    "training_started": false
+  },
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "audio_licence": "CC-BY-4.0",
+  "text_licence": "CC-BY-SA-4.0",
+  "text_used": false,
+  "speaker_independence": "unknown",
+  "speaker_id_field": null,
+  "sufficient_for_controlled_experiment": true,
+  "speaker_independent_evaluation": false,
+  "splits": {
+    "hi_in": {
+      "train": {"rows": 2120, "accepted": 1835, "accepted_seconds": 20608.244, "sha256": "3b24169cda6ce63908f96427e4fd22481bfa9b2ff9ad112b129908f927e2531b"},
+      "validation": {"rows": 239, "accepted": 204, "accepted_seconds": 2198.511, "rejected_silence": 35, "sha256": "2c6286b884069103be9a8051b12dd9dfbfe1c0c3d4834ad7ecaab1a7689518c5"},
+      "test": {"rows": 418, "accepted": 380, "accepted_seconds": 4364.084, "rejected_silence": 38, "sha256": "8a0be26c5584c1478233a6f47fb90275c713f72565327ea1da76c9f1cd5dd38b"}
+    },
+    "en_us": {
+      "train": {"rows": 2602, "accepted": 2250, "accepted_seconds": 23255.866, "sha256": "0472c0b6eb31427c50350e8d44d5151ec9febfe26ffceaa6806c894806e87c07"},
+      "validation": {"rows": 394, "accepted": 108, "accepted_seconds": 1224.235, "rejected_silence": 286, "sha256": "7c3eeb11a9597bd52cdc1b0d637e85389fe094cfd8763913e7bf4fdf7a853959"},
+      "test": {"rows": 647, "accepted": 171, "accepted_seconds": 1990.013, "rejected_silence": 476, "sha256": "6428a4d04d3aac29e16b45e039bb1470a8bd7aa334cf92f7984c9c520d1f234d"}
+    }
+  },
+  "conversion_resamples_matched": 6,
+  "conversion_resamples_checked": 6,
+  "accepted_training_files_rewritten": false,
+  "file_overlap_across_splits": 0,
+  "manifests": [
+    "datasets/external/fleurs/manifest.jsonl",
+    "datasets/external/fleurs/eval_manifest.jsonl"
+  ]
+}

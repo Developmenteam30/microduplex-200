@@ -1,0 +1,166 @@
+{
+  "experiment_id": "MD-003B3",
+  "variant": "c3",
+  "training_started": true,
+  "codec_frozen": false,
+  "dialogue_transformer_trained": false,
+  "participant_status": "PROJECT_HOLD",
+  "participant_training_allowed": false,
+  "dataset": "google/fleurs",
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "manifests": {
+    "train": "datasets/external/fleurs/manifest.jsonl",
+    "train_sha256": "dbcb3f271f021870c8622e99a0a4b0c4c6680f97012634fd05ab32618831dca2",
+    "evaluation": "datasets/external/fleurs/eval_manifest.jsonl",
+    "evaluation_sha256": "6b1246bd3f69b972f637eda803bc7fba30fc55a768e034267afff59271e75486"
+  },
+  "counts": {
+    "train": 4085,
+    "validation": 312,
+    "test": 551
+  },
+  "policy": {
+    "seed": 20261202,
+    "steps": 500,
+    "frames_per_step": 4,
+    "batch_size": 1,
+    "optimizer": "adam",
+    "learning_rate": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "selection_clips_per_language": 8,
+    "validation_every_steps": 100,
+    "loss": "l1_waveform + log_magnitude_l1 + vq"
+  },
+  "seed": 20261202,
+  "started_utc": "2026-12-02T15:21:47Z",
+  "hardware": {
+    "python": "3.12.13",
+    "platform": "macOS-26.5.2-x86_64-i386-64bit",
+    "machine": "x86_64",
+    "torch": "2.2.2",
+    "device": "cpu",
+    "note": "Desktop CPU measurement. Not an Android or iOS measurement."
+  },
+  "sample_rate": 24000,
+  "frame_rate": 12.5,
+  "encoder_causal": true,
+  "decoder_streaming": false,
+  "encoder_params": 24737022,
+  "decoder_params": 24736895,
+  "quantizer_params": 524288,
+  "encoder_cap": 25000000,
+  "decoder_cap": 25000000,
+  "languages_evaluated": [
+    "hindi",
+    "english"
+  ],
+  "human_listening_passed": false,
+  "listening_samples_prepared": [
+    "reports/md003b3/listening/c3/hindi-00-source.wav",
+    "reports/md003b3/listening/c3/hindi-01-source.wav",
+    "reports/md003b3/listening/c3/hindi-02-source.wav",
+    "reports/md003b3/listening/c3/english-00-source.wav",
+    "reports/md003b3/listening/c3/english-01-source.wav",
+    "reports/md003b3/listening/c3/english-02-source.wav"
+  ],
+  "content_preserved": null,
+  "network_used_at_inference": false,
+  "training_loss_decreased": true,
+  "train_loss_first": 3.978541851043701,
+  "train_loss_last": 1.18218195438385,
+  "validation_selection_score": 3.415801264345646,
+  "validation_metrics": {
+    "hindi": {
+      "reconstruction_loss": 3.125644061495276,
+      "snr_db": -18.921591688270507,
+      "log_spectral_distance": 3.590143792769488,
+      "envelope_correlation": -0.05120530087893427,
+      "clips": 204
+    },
+    "english": {
+      "reconstruction_loss": 3.8091799048361956,
+      "snr_db": -16.56421098623994,
+      "log_spectral_distance": 4.603581973799953,
+      "envelope_correlation": 0.02006387204002951,
+      "clips": 108
+    },
+    "combined_unweighted_language_mean": {
+      "reconstruction_loss": 3.4674119831657357,
+      "snr_db": -17.742901337255223,
+      "log_spectral_distance": 4.096862883284721,
+      "envelope_correlation": -0.015570714419452378
+    }
+  },
+  "test_metrics": {
+    "hindi": {
+      "reconstruction_loss": 2.9325995071938165,
+      "snr_db": -18.93936884619271,
+      "log_spectral_distance": 3.376096520925823,
+      "envelope_correlation": -0.06211410156208905,
+      "clips": 380
+    },
+    "english": {
+      "reconstruction_loss": 3.7606391408290083,
+      "snr_db": -15.191613052014468,
+      "log_spectral_distance": 4.576022443715592,
+      "envelope_correlation": 0.006032782469260675,
+      "clips": 171
+    },
+    "combined_unweighted_language_mean": {
+      "reconstruction_loss": 3.3466193240114124,
+      "snr_db": -17.06549094910359,
+      "log_spectral_distance": 3.9760594823207076,
+      "envelope_correlation": -0.028040659546414187
+    }
+  },
+  "test_used_for_selection": false,
+  "objective_metrics_are_listening": false,
+  "pesq": {
+    "status": "not_applicable",
+    "reason": "The PESQ reference input is 8 kHz or 16 kHz. These reconstructions are 24 kHz."
+  },
+  "stoi": {
+    "status": "not_measured",
+    "proxy": "envelope_correlation",
+    "note": "The envelope correlation is not a STOI score."
+  },
+  "timing": {
+    "host": "desktop CPU, not a phone",
+    "algorithmic_frame_seconds": 0.08,
+    "encode_seconds": 0.12233516600099392,
+    "decode_seconds": 0.1869045420025941,
+    "stream_seconds": 1.5365701249975245,
+    "samples": 7680,
+    "encode_samples_per_second": 62778.35107476458,
+    "decode_samples_per_second": 41090.49420475511
+  },
+  "exported_checkpoint_bytes": 50061842,
+  "export_path": "reports/md003b3_c3.int8.pt",
+  "checkpoints": {
+    "best": "checkpoints/md003b3/c3/best.pt",
+    "last": "checkpoints/md003b3/c3/last.pt"
+  },
+  "logs": {
+    "train": "reports/md003b3/c3_train.jsonl",
+    "validation": "reports/md003b3/c3_val.jsonl"
+  },
+  "hinglish_evaluated": false,
+  "full_duplex_evaluated": false,
+  "host": "desktop CPU, not a phone",
+  "peak_rss_bytes": 1539522560,
+  "audio_source": "fleurs_accepted_24khz",
+  "gates": {
+    "passed": false,
+    "failed_gates": [
+      "decoder_streaming",
+      "languages",
+      "human_listening",
+      "content"
+    ],
+    "loss_decrease_is_sufficient": false,
+    "rejected_because_loss_only": true
+  }
+}

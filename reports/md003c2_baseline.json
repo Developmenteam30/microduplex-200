@@ -1,0 +1,94 @@
+{
+  "experiment": "c3-baseline",
+  "trained_in_this_milestone": false,
+  "checkpoint": "checkpoints/md003b3/c3/best.pt",
+  "checkpoint_sha256": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+  "evaluation_configuration": "same validation windows and metrics as C3-D",
+  "validation": {
+    "hindi": {
+      "reconstruction_loss": 6.235632938497207,
+      "snr_db": -0.9371860427112952,
+      "stoi": 0.07138219978682565,
+      "estoi": 0.007507014306557772,
+      "spectral_convergence": 3.780728433646408,
+      "log_spectral_distance": 5.645676009795245,
+      "waveform_l1": 0.02556803917062936,
+      "correlation": -0.002730121810704935,
+      "stoi_clips": 194,
+      "clips": 204
+    },
+    "english": {
+      "reconstruction_loss": 7.637972761083533,
+      "snr_db": -1.7441770896329079,
+      "stoi": 0.1504824378377829,
+      "estoi": 0.03192070154298935,
+      "spectral_convergence": 6.061323867903815,
+      "log_spectral_distance": 6.254323210981157,
+      "waveform_l1": 0.03313429610353456,
+      "correlation": 0.000759615327934524,
+      "stoi_clips": 99,
+      "clips": 108
+    }
+  },
+  "codebooks": [
+    {
+      "codebook": 0,
+      "active_entries": 1,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.9990234375,
+      "perplexity": 1.0,
+      "assignment_histogram": {
+        "83": 4992
+      }
+    },
+    {
+      "codebook": 1,
+      "active_entries": 3,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.9970703125,
+      "perplexity": 1.8251174485039805,
+      "assignment_histogram": {
+        "613": 4056,
+        "975": 626,
+        "609": 310
+      }
+    },
+    {
+      "codebook": 2,
+      "active_entries": 4,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.99609375,
+      "perplexity": 1.9908613201724465,
+      "assignment_histogram": {
+        "459": 4056,
+        "162": 312,
+        "132": 312,
+        "216": 312
+      }
+    },
+    {
+      "codebook": 3,
+      "active_entries": 4,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.99609375,
+      "perplexity": 1.5950332816248196,
+      "assignment_histogram": {
+        "255": 4366,
+        "686": 312,
+        "187": 312,
+        "387": 2
+      }
+    }
+  ],
+  "streaming": {
+    "samples": 30720,
+    "encode_seconds": 0.34004383397405036,
+    "decode_seconds": 0.8092097500048112,
+    "offline_vs_streaming_max_abs": 0.0005739228799939156,
+    "host": "desktop CPU, not a phone",
+    "full_duplex": false
+  },
+  "package_bytes": 50064854,
+  "codec_frozen": false,
+  "test_split_used": false
+}

@@ -1,0 +1,33 @@
+estimate_kind: theoretical
+precision: int8
+bytes_per_parameter: 1
+limit_bytes: 200000000
+shipment_note: "Design cap only. No checkpoint has been built or measured."
+allocations:
+  - id: audio_encoder
+    params: 15000000
+    bytes: 15000000
+  - id: audio_decoder
+    params: 15000000
+    bytes: 15000000
+  - id: quantizer_tables
+    params: 2000000
+    bytes: 2000000
+  - id: temporal_transformer
+    params: 36000000
+    bytes: 36000000
+  - id: depth_transformer
+    params: 6000000
+    bytes: 6000000
+  - id: embeddings
+    params: 6000000
+    bytes: 6000000
+  - id: output_heads
+    params: 6000000
+    bytes: 6000000
+  - id: language_conditioning
+    params: 1000000
+    bytes: 1000000
+  - id: reserve
+    params: 0
+    bytes: 20000000

@@ -1,0 +1,16 @@
+{
+  "stamp_utc": "2026-12-07T07:11:22Z",
+  "roundtrip": true,
+  "source_weights_unchanged": true,
+  "trained": false,
+  "state": "candidate_c_random_baseline",
+  "optimizer_steps": 0,
+  "file_bytes": 15959850,
+  "left_in_repo": false,
+  "refused": {
+    "trained_without_provenance": true,
+    "in_progress_without_run": true,
+    "ready_while_gates_blocked": true
+  },
+  "format": "md013-candidate-c-1"
+}

@@ -1,0 +1,30 @@
+host_role: lightweight_research_and_inspection
+training_on_this_machine: false
+weight_downloads: false
+measured_on: "2026-12-02"
+hardware:
+  model: "MacBook Air M1"
+  os_product_version: "26.5.2"
+  os_build: 25F84
+  kernel: arm64
+  cpu_brand: "Apple M1"
+  logical_cpus: 8
+  gpu: "Apple M1, 7 cores, Metal 4"
+  unified_memory_bytes: 8589934592
+  data_volume_available_reported_by_df: "36Gi"
+python:
+  version: 3.14.7
+  executable_format: "Mach-O 64-bit executable x86_64"
+  process_translated: true
+  host_machine: arm64
+  note: "The Mac is arm64. The default python3 process is translated through Rosetta."
+optional_stacks:
+  pytorch: not_installed
+  mlx: not_installed
+  cuda: not_applicable
+  mps: not_queried_because_pytorch_is_absent
+  llama_cpp_on_path: not_found
+preserved_caches:
+  - "~/.cache/huggingface/hub/models--Qwen--Qwen2.5-Omni-3B"
+  - "~/.cache/huggingface/hub/models--ggml-org--Qwen2.5-Omni-3B-GGUF"
+live_report_command: "PYTHONPATH=. python3 scripts/inspect_environment.py"

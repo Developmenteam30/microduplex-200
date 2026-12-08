@@ -1,0 +1,79 @@
+{
+  "stamp_utc": "2026-12-07T07:11:22Z",
+  "source": "synthetic",
+  "shapes_match": true,
+  "shapes": {
+    "hidden": [
+      1,
+      4,
+      256
+    ],
+    "code_logits": [
+      1,
+      4,
+      8,
+      1024
+    ],
+    "user_activity": [
+      1,
+      4,
+      2
+    ],
+    "companion_activity": [
+      1,
+      4,
+      2
+    ],
+    "turn_mode": [
+      1,
+      4,
+      4
+    ]
+  },
+  "teacher_force_book0_unchanged": true,
+  "teacher_force_book1_changes": true,
+  "labeled_loss_finite": true,
+  "per_book_counts": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "backward_parameters_changed": 0,
+  "parameters_with_grad": 67,
+  "parameter_count": 3982720,
+  "optimizer_step": false,
+  "empty_mask_supervised_terms": 0,
+  "empty_mask_loss": 0.0,
+  "empty_mask_does_not_require_grad": true,
+  "variable_length_finite": true,
+  "variable_length_code_count": 48,
+  "invalid_activity_rejected": true,
+  "mimi_ids_rejected": true,
+  "encodec_hard_targets_accepted": true,
+  "distill_default_weight": 0.0,
+  "distill_width_mismatch_rejected": true,
+  "term_weights": {
+    "codes": 1.0,
+    "user_activity": 0.2,
+    "companion_activity": 0.2,
+    "turn": 0.2,
+    "distill": 0.0
+  },
+  "codebook_weights_unnormalized": [
+    8.0,
+    7.0,
+    6.0,
+    5.0,
+    4.0,
+    3.0,
+    2.0,
+    1.0
+  ],
+  "weights_are_readiness_defaults": true,
+  "loss_coefficients_tuned": false
+}

@@ -1,0 +1,41 @@
+{
+  "experiment": "c3-baseline",
+  "trained_in_this_milestone": false,
+  "checkpoint": "checkpoints/md003b3/c3/best.pt",
+  "checkpoint_sha256": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+  "last_checkpoint": "checkpoints/md003b3/c3/last.pt",
+  "last_checkpoint_sha256": "15a6a69dd4d0038b9da2ffb068656f5354f9ef70c4853a71515bb4121cfdcc6a",
+  "checkpoint_overwritten": false,
+  "int8_bytes": 50061842,
+  "int8_sha256": "2fa0ff93fbbdceee084a0d210ca56ed6cfd83792ff32d101d3e4c083ae781f76",
+  "validation_source": "reports/md003b4_c3.json",
+  "validation": {
+    "hindi": {
+      "snr_db": -0.9371860427112952,
+      "stoi": 0.07138219978682565,
+      "estoi": 0.007507014306668399,
+      "log_spectral_distance": 5.645676009795245,
+      "spectral_convergence": 1.3356043243525075,
+      "waveform_l1": 0.02556803917062936,
+      "stoi_valid_clips": 194,
+      "clips": 204
+    },
+    "english": {
+      "snr_db": -1.7441770896329079,
+      "stoi": 0.1504824378377829,
+      "estoi": 0.031920701542971684,
+      "log_spectral_distance": 6.254323210981157,
+      "spectral_convergence": 2.155714801616139,
+      "waveform_l1": 0.03313429610353456,
+      "stoi_valid_clips": 99,
+      "clips": 108
+    }
+  },
+  "diagnosis": "reports/md003c1_diagnosis.json",
+  "codebook_0_perplexity": 1.0,
+  "codebook_0_dead_code_fraction": 0.9990234375,
+  "human_listening_scored": false,
+  "codec_frozen": false,
+  "caps_changed": false,
+  "teacher_used": false
+}

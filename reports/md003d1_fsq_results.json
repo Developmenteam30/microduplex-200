@@ -1,0 +1,103 @@
+{
+  "experiment": "fsq",
+  "smoke": false,
+  "steps": 500,
+  "selected_step": 300,
+  "selection_score": 10.194289460778236,
+  "seed": 20261202,
+  "batch_size": 1,
+  "frames_per_step": 16,
+  "learning_rate": 0.0001,
+  "hardware": "macOS-26.5.2-x86_64-i386-64bit",
+  "training_seconds": 104.77959349999992,
+  "peak_rss_bytes": 643805184,
+  "architecture": {
+    "sample_rate": 24000,
+    "strides": [
+      4,
+      5,
+      6,
+      4
+    ],
+    "hop_samples": 480,
+    "frame_seconds": 0.02,
+    "frame_rate_hz": 50.0,
+    "latent_dimensions": 16,
+    "levels": [
+      7,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "bits_per_frame": 37.63627634536804,
+    "scalar_tokens_per_second": 800.0,
+    "receptive_field_samples": 3230,
+    "algorithmic_latency_seconds": 0.02,
+    "quantizer_parameters": 0,
+    "parameters": 3454609,
+    "quantizer": "finite_scalar_quantization",
+    "embedding_table": false,
+    "output_activation": "tanh"
+  },
+  "checkpoint": "checkpoints/md003d1/fsq/best.pt",
+  "checkpoint_sha256": "7767a299b9ec5173362b25c14f5af013bab9485bda8123fdbdb818884921254d",
+  "checkpoint_reloaded": true,
+  "quantized_matches_dequantized": true,
+  "offline_vs_streaming_max_abs": 0.008164587430655956,
+  "protected_hashes": {
+    "c3": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+    "c3d": "47fd9a5cc4a650a1f3ed66c694c59fcdb76922a0343e47f96b6f78762a70750a"
+  },
+  "protected_unchanged": true,
+  "codec_frozen": false,
+  "test_split_used": false,
+  "quantization_loss": 0.0,
+  "validation": {
+    "hindi": {
+      "validation_loss": 0.025193392004653373,
+      "snr_db": -0.8139205679753982,
+      "stoi": 0.10669624695801225,
+      "estoi": -0.009575038579377347,
+      "correlation": -0.0030520778464416254,
+      "waveform_l1": 0.025193391925408794,
+      "spectral_convergence": 1.181940301084051,
+      "stoi_clips": 194,
+      "clips": 204
+    },
+    "english": {
+      "validation_loss": 0.03268427813546387,
+      "snr_db": -1.5985454490626898,
+      "stoi": 0.21829056803835264,
+      "estoi": 0.0008611375955488085,
+      "correlation": -1.683309018022054e-05,
+      "waveform_l1": 0.03268427773949622,
+      "spectral_convergence": 1.7094218703331772,
+      "stoi_clips": 99,
+      "clips": 108
+    }
+  },
+  "streaming": {
+    "samples": 30720,
+    "encode_seconds": 0.06800783299991053,
+    "decode_seconds": 0.13256283300006544,
+    "offline_vs_streaming_max_abs": 0.008489148691296577,
+    "host": "desktop CPU, not a phone",
+    "full_duplex": false
+  },
+  "package_bytes": 3506889,
+  "int8_bytes": 3506278,
+  "config_bytes": 611,
+  "human_listening_scored": false
+}

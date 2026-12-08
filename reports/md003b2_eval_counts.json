@@ -1,0 +1,48 @@
+{
+  "milestone": "MD-003B2",
+  "training_started": false,
+  "configs": [
+    {
+      "config": "hi_in",
+      "rows": 239,
+      "passed": 204,
+      "failed": 35,
+      "usable_seconds": 2198.511,
+      "container_sha256": "2c6286b884069103be9a8051b12dd9dfbfe1c0c3d4834ad7ecaab1a7689518c5",
+      "split": "validation",
+      "language": "hindi"
+    },
+    {
+      "config": "hi_in",
+      "rows": 418,
+      "passed": 380,
+      "failed": 38,
+      "usable_seconds": 4364.084,
+      "container_sha256": "8a0be26c5584c1478233a6f47fb90275c713f72565327ea1da76c9f1cd5dd38b",
+      "split": "test",
+      "language": "hindi"
+    },
+    {
+      "config": "en_us",
+      "rows": 394,
+      "passed": 108,
+      "failed": 286,
+      "usable_seconds": 1224.235,
+      "container_sha256": "7c3eeb11a9597bd52cdc1b0d637e85389fe094cfd8763913e7bf4fdf7a853959",
+      "split": "validation",
+      "language": "english"
+    },
+    {
+      "config": "en_us",
+      "rows": 647,
+      "passed": 171,
+      "failed": 476,
+      "usable_seconds": 1990.013,
+      "container_sha256": "6428a4d04d3aac29e16b45e039bb1470a8bd7aa334cf92f7984c9c520d1f234d",
+      "split": "test",
+      "language": "english"
+    }
+  ],
+  "manifest": "datasets/external/fleurs/eval_manifest.jsonl",
+  "manifest_rows": 1698
+}

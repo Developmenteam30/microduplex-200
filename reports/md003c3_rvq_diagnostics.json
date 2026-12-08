@@ -1,0 +1,437 @@
+{
+  "competition": {
+    "method": "A residual from one training clip is compared with the incumbent nearest code on another clip. No row is written.",
+    "checkpoints": {
+      "c3": [
+        {
+          "codebook": 0,
+          "copied_vector_equals_stage_residual": true,
+          "incumbent_norm_mean": 0.0959443524479866,
+          "copied_residual_norm": 0.13062800467014313,
+          "next_clip_frames": 4,
+          "frames_where_copy_is_closer": 3,
+          "mean_distance_to_incumbent": 0.13596796989440918,
+          "mean_distance_to_copied_residual": 0.1210285946726799
+        },
+        {
+          "codebook": 1,
+          "copied_vector_equals_stage_residual": true,
+          "incumbent_norm_mean": 0.052655890583992004,
+          "copied_residual_norm": 0.05146680027246475,
+          "next_clip_frames": 4,
+          "frames_where_copy_is_closer": 1,
+          "mean_distance_to_incumbent": 0.12204243987798691,
+          "mean_distance_to_copied_residual": 0.1210285946726799
+        },
+        {
+          "codebook": 2,
+          "copied_vector_equals_stage_residual": true,
+          "incumbent_norm_mean": 0.03845284506678581,
+          "copied_residual_norm": 0.0362137071788311,
+          "next_clip_frames": 4,
+          "frames_where_copy_is_closer": 1,
+          "mean_distance_to_incumbent": 0.09729112684726715,
+          "mean_distance_to_copied_residual": 0.11800430715084076
+        },
+        {
+          "codebook": 3,
+          "copied_vector_equals_stage_residual": true,
+          "incumbent_norm_mean": 0.03839729353785515,
+          "copied_residual_norm": 0.022552475333213806,
+          "next_clip_frames": 4,
+          "frames_where_copy_is_closer": 1,
+          "mean_distance_to_incumbent": 0.08322247862815857,
+          "mean_distance_to_copied_residual": 0.09561658650636673
+        }
+      ],
+      "c3d": [
+        {
+          "codebook": 0,
+          "copied_vector_equals_stage_residual": true,
+          "incumbent_norm_mean": 12.539295196533203,
+          "copied_residual_norm": 0.19438259303569794,
+          "next_clip_frames": 4,
+          "frames_where_copy_is_closer": 1,
+          "mean_distance_to_incumbent": 1.5277787446975708,
+          "mean_distance_to_copied_residual": 11.67623233795166
+        },
+        {
+          "codebook": 1,
+          "copied_vector_equals_stage_residual": true,
+          "incumbent_norm_mean": 1.1371705532073975,
+          "copied_residual_norm": 0.0027549942024052143,
+          "next_clip_frames": 4,
+          "frames_where_copy_is_closer": 1,
+          "mean_distance_to_incumbent": 1.3408379554748535,
+          "mean_distance_to_copied_residual": 1.5277998447418213
+        },
+        {
+          "codebook": 2,
+          "copied_vector_equals_stage_residual": true,
+          "incumbent_norm_mean": 0.6774557828903198,
+          "copied_residual_norm": 0.0025688339956104755,
+          "next_clip_frames": 4,
+          "frames_where_copy_is_closer": 1,
+          "mean_distance_to_incumbent": 1.275541067123413,
+          "mean_distance_to_copied_residual": 1.340618371963501
+        },
+        {
+          "codebook": 3,
+          "copied_vector_equals_stage_residual": true,
+          "incumbent_norm_mean": 0.13619698584079742,
+          "copied_residual_norm": 0.002584705827757716,
+          "next_clip_frames": 4,
+          "frames_where_copy_is_closer": 1,
+          "mean_distance_to_incumbent": 1.2595330476760864,
+          "mean_distance_to_copied_residual": 1.2752214670181274
+        }
+      ]
+    }
+  },
+  "checkpoints_unchanged": true,
+  "training_performed": false,
+  "hashes": {
+    "c3": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+    "c3d": "47fd9a5cc4a650a1f3ed66c694c59fcdb76922a0343e47f96b6f78762a70750a"
+  },
+  "precision": "float32",
+  "mixed_precision": false,
+  "gradient_clipping": null,
+  "optimizer": {
+    "name": "adam",
+    "learning_rate": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0.0
+  },
+  "quantizer": {
+    "type": "residual vector quantization",
+    "embedding_update": "gradient",
+    "ema": null,
+    "codebooks": 4,
+    "entries_per_codebook": 1024,
+    "embedding_dimension": 128,
+    "encoder_output": "[batch, 128, frames]",
+    "initialization": "uniform(-1/1024, 1/1024)",
+    "distance": "squared Euclidean, argmin",
+    "straight_through": "latent + (quantized - latent).detach()",
+    "codebook_loss": "mse(chosen, residual.detach())",
+    "commitment_loss": "0.25 * mse(residual, chosen.detach())"
+  },
+  "models": {
+    "c3": {
+      "codebooks": [
+        {
+          "codebook": 0,
+          "tokens": 1248,
+          "active_entries": 1,
+          "dead_entries": 1023,
+          "dead_code_fraction": 0.9990234375,
+          "perplexity": 1.0,
+          "token_entropy_nats": -0.0,
+          "most_used_percentage": 1.0,
+          "least_used_active_percentage": 1.0,
+          "assignment_histogram": {
+            "83": 1248
+          }
+        },
+        {
+          "codebook": 1,
+          "tokens": 1248,
+          "active_entries": 3,
+          "dead_entries": 1021,
+          "dead_code_fraction": 0.9970703125,
+          "perplexity": 2.825265224991697,
+          "token_entropy_nats": 1.038602245144301,
+          "most_used_percentage": 0.5016025641025641,
+          "least_used_active_percentage": 0.2483974358974359,
+          "assignment_histogram": {
+            "975": 626,
+            "613": 312,
+            "609": 310
+          }
+        },
+        {
+          "codebook": 2,
+          "tokens": 1248,
+          "active_entries": 4,
+          "dead_entries": 1020,
+          "dead_code_fraction": 0.99609375,
+          "perplexity": 4.0,
+          "token_entropy_nats": 1.3862943611198906,
+          "most_used_percentage": 0.25,
+          "least_used_active_percentage": 0.25,
+          "assignment_histogram": {
+            "162": 312,
+            "132": 312,
+            "216": 312,
+            "459": 312
+          }
+        },
+        {
+          "codebook": 3,
+          "tokens": 1248,
+          "active_entries": 4,
+          "dead_entries": 1020,
+          "dead_code_fraction": 0.99609375,
+          "perplexity": 2.859149762322295,
+          "token_entropy_nats": 1.0505242947322524,
+          "most_used_percentage": 0.4983974358974359,
+          "least_used_active_percentage": 0.0016025641025641025,
+          "assignment_histogram": {
+            "255": 622,
+            "686": 312,
+            "187": 312,
+            "387": 2
+          }
+        }
+      ],
+      "embeddings": {
+        "initialization": "uniform(-1/1024, 1/1024)",
+        "codebooks": [
+          {
+            "codebook": 0,
+            "norm_min": 0.005554984323680401,
+            "norm_median": 0.0063712103292346,
+            "norm_mean": 0.006544278468936682,
+            "norm_max": 0.0959443524479866,
+            "used_norm_median": 0.0959443524479866,
+            "dead_norm_median": 0.0063712103292346,
+            "entries_with_norm_above_0_05": 1,
+            "entries_with_norm_below_0_01": 1017,
+            "sample_nearest_other_median": 0.007758756168186665
+          },
+          {
+            "codebook": 1,
+            "norm_min": 0.00545246247202158,
+            "norm_median": 0.006382621359080076,
+            "norm_mean": 0.006746714934706688,
+            "norm_max": 0.08989620208740234,
+            "used_norm_median": 0.05944390594959259,
+            "dead_norm_median": 0.00638142554089427,
+            "entries_with_norm_above_0_05": 4,
+            "entries_with_norm_below_0_01": 1013,
+            "sample_nearest_other_median": 0.007747449912130833
+          },
+          {
+            "codebook": 2,
+            "norm_min": 0.0053590745665133,
+            "norm_median": 0.006371526513248682,
+            "norm_mean": 0.007225416600704193,
+            "norm_max": 0.09080540388822556,
+            "used_norm_median": 0.03556836023926735,
+            "dead_norm_median": 0.006370658986270428,
+            "entries_with_norm_above_0_05": 11,
+            "entries_with_norm_below_0_01": 1003,
+            "sample_nearest_other_median": 0.007756438106298447
+          },
+          {
+            "codebook": 3,
+            "norm_min": 0.00542838778346777,
+            "norm_median": 0.006390999536961317,
+            "norm_mean": 0.007433585822582245,
+            "norm_max": 0.07623213529586792,
+            "used_norm_median": 0.046957019716501236,
+            "dead_norm_median": 0.006390741560608149,
+            "entries_with_norm_above_0_05": 11,
+            "entries_with_norm_below_0_01": 995,
+            "sample_nearest_other_median": 0.00776765076443553
+          }
+        ]
+      },
+      "reconstruction": {
+        "hindi": {
+          "reference_std": 0.014112728134847987,
+          "reconstruction_std": 0.006072422738333105,
+          "reconstruction_peak": 0.06992809474468231,
+          "waveform_l1": 0.012614628580837128,
+          "correlation": -0.03170029044921131,
+          "vq_loss": 0.0005793312622129224,
+          "clips": 204
+        },
+        "english": {
+          "reference_std": 0.014843915892284983,
+          "reconstruction_std": 0.006072171963751316,
+          "reconstruction_peak": 0.06992809474468231,
+          "waveform_l1": 0.011128862155601382,
+          "correlation": 0.00942488287863078,
+          "vq_loss": 0.0005803830437664012,
+          "clips": 108
+        }
+      },
+      "adam_rows_with_moment": {
+        "quantizer.codebooks.0.weight": {
+          "rows_with_nonzero_adam_moment": 7,
+          "moment_norm": 0.0009885558392852545
+        },
+        "quantizer.codebooks.1.weight": {
+          "rows_with_nonzero_adam_moment": 11,
+          "moment_norm": 0.0005390833830460906
+        },
+        "quantizer.codebooks.2.weight": {
+          "rows_with_nonzero_adam_moment": 21,
+          "moment_norm": 0.00047160903341136873
+        },
+        "quantizer.codebooks.3.weight": {
+          "rows_with_nonzero_adam_moment": 29,
+          "moment_norm": 0.0003907057107426226
+        }
+      }
+    },
+    "c3d": {
+      "codebooks": [
+        {
+          "codebook": 0,
+          "tokens": 1248,
+          "active_entries": 4,
+          "dead_entries": 1020,
+          "dead_code_fraction": 0.99609375,
+          "perplexity": 4.0,
+          "token_entropy_nats": 1.3862943611198906,
+          "most_used_percentage": 0.25,
+          "least_used_active_percentage": 0.25,
+          "assignment_histogram": {
+            "226": 312,
+            "227": 312,
+            "228": 312,
+            "229": 312
+          }
+        },
+        {
+          "codebook": 1,
+          "tokens": 1248,
+          "active_entries": 6,
+          "dead_entries": 1018,
+          "dead_code_fraction": 0.994140625,
+          "perplexity": 4.089479951160801,
+          "token_entropy_nats": 1.4084178106648702,
+          "most_used_percentage": 0.2588141025641026,
+          "least_used_active_percentage": 0.0008012820512820513,
+          "assignment_histogram": {
+            "6": 323,
+            "97": 312,
+            "176": 311,
+            "8": 297,
+            "106": 4,
+            "14": 1
+          }
+        },
+        {
+          "codebook": 2,
+          "tokens": 1248,
+          "active_entries": 7,
+          "dead_entries": 1017,
+          "dead_code_fraction": 0.9931640625,
+          "perplexity": 2.9170877369579338,
+          "token_entropy_nats": 1.070585768238513,
+          "most_used_percentage": 0.4983974358974359,
+          "least_used_active_percentage": 0.0008012820512820513,
+          "assignment_histogram": {
+            "179": 622,
+            "17": 312,
+            "143": 308,
+            "588": 3,
+            "880": 1,
+            "99": 1,
+            "804": 1
+          }
+        },
+        {
+          "codebook": 3,
+          "tokens": 1248,
+          "active_entries": 6,
+          "dead_entries": 1018,
+          "dead_code_fraction": 0.994140625,
+          "perplexity": 4.0940975323168844,
+          "token_entropy_nats": 1.409546310188569,
+          "most_used_percentage": 0.25,
+          "least_used_active_percentage": 0.0016025641025641025,
+          "assignment_histogram": {
+            "100": 312,
+            "353": 311,
+            "85": 310,
+            "135": 310,
+            "675": 3,
+            "17": 2
+          }
+        }
+      ],
+      "embeddings": {
+        "initialization": "uniform(-1/1024, 1/1024)",
+        "codebooks": [
+          {
+            "codebook": 0,
+            "norm_min": 0.00564580736681819,
+            "norm_median": 0.006477258168160915,
+            "norm_mean": 1.950516939163208,
+            "norm_max": 35.98947525024414,
+            "used_norm_median": 8.54854679107666,
+            "dead_norm_median": 0.00647406792268157,
+            "entries_with_norm_above_0_05": 251,
+            "entries_with_norm_below_0_01": 770,
+            "sample_nearest_other_median": 0.2826840579509735
+          },
+          {
+            "codebook": 1,
+            "norm_min": 7.88476099842228e-05,
+            "norm_median": 0.006482924334704876,
+            "norm_mean": 0.9519798755645752,
+            "norm_max": 34.16683578491211,
+            "used_norm_median": 0.32446718215942383,
+            "dead_norm_median": 0.0064818765968084335,
+            "entries_with_norm_above_0_05": 199,
+            "entries_with_norm_below_0_01": 784,
+            "sample_nearest_other_median": 0.2282295674085617
+          },
+          {
+            "codebook": 2,
+            "norm_min": 0.0007879143231548369,
+            "norm_median": 0.006478486116975546,
+            "norm_mean": 0.9533974528312683,
+            "norm_max": 33.207698822021484,
+            "used_norm_median": 0.11732102930545807,
+            "dead_norm_median": 0.00647601205855608,
+            "entries_with_norm_above_0_05": 206,
+            "entries_with_norm_below_0_01": 767,
+            "sample_nearest_other_median": 0.22944815456867218
+          },
+          {
+            "codebook": 3,
+            "norm_min": 0.0028807504568248987,
+            "norm_median": 0.006508682854473591,
+            "norm_mean": 0.8929893970489502,
+            "norm_max": 32.863067626953125,
+            "used_norm_median": 0.04695219546556473,
+            "dead_norm_median": 0.006504263263195753,
+            "entries_with_norm_above_0_05": 198,
+            "entries_with_norm_below_0_01": 747,
+            "sample_nearest_other_median": 0.2055566906929016
+          }
+        ]
+      },
+      "reconstruction": {
+        "hindi": {
+          "reference_std": 0.014112728134847987,
+          "reconstruction_std": 0.3576858601003301,
+          "reconstruction_peak": 0.9905036500855988,
+          "waveform_l1": 0.26650040019668786,
+          "correlation": 0.029096927612749377,
+          "vq_loss": 0.12429842451477752,
+          "clips": 204
+        },
+        "english": {
+          "reference_std": 0.014843915892284983,
+          "reconstruction_std": 0.3611927112495458,
+          "reconstruction_peak": 0.9956945125703458,
+          "waveform_l1": 0.2680026786746802,
+          "correlation": -0.006815376352514485,
+          "vq_loss": 0.12289174197724571,
+          "clips": 108
+        }
+      },
+      "adam_rows_with_moment": null
+    }
+  }
+}

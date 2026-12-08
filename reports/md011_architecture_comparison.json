@@ -1,0 +1,271 @@
+{
+  "generated_at": "2026-12-07T12:11:55+05:30",
+  "shapes": [
+    {
+      "name": "d1",
+      "temporal_layers": 8,
+      "temporal_width": 512,
+      "temporal_heads": 8,
+      "temporal_kv": 4,
+      "temporal_ff": 1408,
+      "depth_layers": 2,
+      "depth_width": 256,
+      "depth_heads": 4,
+      "depth_kv": 2,
+      "depth_ff": 768,
+      "codebooks": 8,
+      "parallel_codebooks": false,
+      "parameters": 26114816,
+      "fp32_weight_bytes": 104459264,
+      "fp32_package": {
+        "codec_bytes": 93171529,
+        "dialogue_bytes": 104459264,
+        "extra_bytes": 0,
+        "total_bytes": 197630793,
+        "remaining_bytes": 2369207,
+        "within_limit": true
+      },
+      "fp16_package_arithmetic": {
+        "codec_bytes": 93171529,
+        "dialogue_bytes": 52229632,
+        "extra_bytes": 0,
+        "total_bytes": 145401161,
+        "remaining_bytes": 54598839,
+        "within_limit": true
+      },
+      "int8_package": "measured only if a quantized file is written",
+      "macs": {
+        "150": {
+          "convention": "1 MAC = one multiply-accumulate. Not FLOPs. Embeddings are excluded.",
+          "temporal_linear": 23728128,
+          "temporal_attention": 1228800,
+          "depth_linear": 12582912,
+          "depth_attention": 65536,
+          "frame": 37605376,
+          "per_second_at_75hz": 2820403200,
+          "codebooks": 8
+        },
+        "600": {
+          "convention": "1 MAC = one multiply-accumulate. Not FLOPs. Embeddings are excluded.",
+          "temporal_linear": 23728128,
+          "temporal_attention": 4915200,
+          "depth_linear": 12582912,
+          "depth_attention": 65536,
+          "frame": 41291776,
+          "per_second_at_75hz": 3096883200,
+          "codebooks": 8
+        },
+        "1200": {
+          "convention": "1 MAC = one multiply-accumulate. Not FLOPs. Embeddings are excluded.",
+          "temporal_linear": 23728128,
+          "temporal_attention": 9830400,
+          "depth_linear": 12582912,
+          "depth_attention": 65536,
+          "frame": 46206976,
+          "per_second_at_75hz": 3465523200,
+          "codebooks": 8
+        }
+      },
+      "kv_bytes_fp32": {
+        "150": {
+          "temporal": 2457600,
+          "depth_frame": 16384,
+          "total": 2473984
+        },
+        "600": {
+          "temporal": 9830400,
+          "depth_frame": 16384,
+          "total": 9846784
+        },
+        "1200": {
+          "temporal": 19660800,
+          "depth_frame": 16384,
+          "total": 19677184
+        }
+      },
+      "head_dim": 64
+    },
+    {
+      "name": "b_reduced_temporal",
+      "temporal_layers": 4,
+      "temporal_width": 384,
+      "temporal_heads": 6,
+      "temporal_kv": 2,
+      "temporal_ff": 1024,
+      "depth_layers": 2,
+      "depth_width": 256,
+      "depth_heads": 4,
+      "depth_kv": 2,
+      "depth_ff": 768,
+      "codebooks": 8,
+      "parallel_codebooks": false,
+      "parameters": 8641408,
+      "fp32_weight_bytes": 34565632,
+      "fp32_package": {
+        "codec_bytes": 93171529,
+        "dialogue_bytes": 34565632,
+        "extra_bytes": 0,
+        "total_bytes": 127737161,
+        "remaining_bytes": 72262839,
+        "within_limit": true
+      },
+      "fp16_package_arithmetic": {
+        "codec_bytes": 93171529,
+        "dialogue_bytes": 17282816,
+        "extra_bytes": 0,
+        "total_bytes": 110454345,
+        "remaining_bytes": 89545655,
+        "within_limit": true
+      },
+      "int8_package": "measured only if a quantized file is written",
+      "macs": {
+        "150": {
+          "convention": "1 MAC = one multiply-accumulate. Not FLOPs. Embeddings are excluded.",
+          "temporal_linear": 6392832,
+          "temporal_attention": 460800,
+          "depth_linear": 12582912,
+          "depth_attention": 65536,
+          "frame": 19502080,
+          "per_second_at_75hz": 1462656000,
+          "codebooks": 8
+        },
+        "600": {
+          "convention": "1 MAC = one multiply-accumulate. Not FLOPs. Embeddings are excluded.",
+          "temporal_linear": 6392832,
+          "temporal_attention": 1843200,
+          "depth_linear": 12582912,
+          "depth_attention": 65536,
+          "frame": 20884480,
+          "per_second_at_75hz": 1566336000,
+          "codebooks": 8
+        },
+        "1200": {
+          "convention": "1 MAC = one multiply-accumulate. Not FLOPs. Embeddings are excluded.",
+          "temporal_linear": 6392832,
+          "temporal_attention": 3686400,
+          "depth_linear": 12582912,
+          "depth_attention": 65536,
+          "frame": 22727680,
+          "per_second_at_75hz": 1704576000,
+          "codebooks": 8
+        }
+      },
+      "kv_bytes_fp32": {
+        "150": {
+          "temporal": 614400,
+          "depth_frame": 16384,
+          "total": 630784
+        },
+        "600": {
+          "temporal": 2457600,
+          "depth_frame": 16384,
+          "total": 2473984
+        },
+        "1200": {
+          "temporal": 4915200,
+          "depth_frame": 16384,
+          "total": 4931584
+        }
+      },
+      "head_dim": 64
+    },
+    {
+      "name": "c_compact",
+      "temporal_layers": 4,
+      "temporal_width": 256,
+      "temporal_heads": 4,
+      "temporal_kv": 2,
+      "temporal_ff": 768,
+      "depth_layers": 2,
+      "depth_width": 128,
+      "depth_heads": 2,
+      "depth_kv": 1,
+      "depth_ff": 384,
+      "codebooks": 8,
+      "parallel_codebooks": false,
+      "parameters": 3982720,
+      "fp32_weight_bytes": 15930880,
+      "fp32_package": {
+        "codec_bytes": 93171529,
+        "dialogue_bytes": 15930880,
+        "extra_bytes": 0,
+        "total_bytes": 109102409,
+        "remaining_bytes": 90897591,
+        "within_limit": true
+      },
+      "fp16_package_arithmetic": {
+        "codec_bytes": 93171529,
+        "dialogue_bytes": 7965440,
+        "extra_bytes": 0,
+        "total_bytes": 101136969,
+        "remaining_bytes": 98863031,
+        "within_limit": true
+      },
+      "int8_package": "measured only if a quantized file is written",
+      "macs": {
+        "150": {
+          "convention": "1 MAC = one multiply-accumulate. Not FLOPs. Embeddings are excluded.",
+          "temporal_linear": 3180544,
+          "temporal_attention": 307200,
+          "depth_linear": 3145728,
+          "depth_attention": 32768,
+          "frame": 6666240,
+          "per_second_at_75hz": 499968000,
+          "codebooks": 8
+        },
+        "600": {
+          "convention": "1 MAC = one multiply-accumulate. Not FLOPs. Embeddings are excluded.",
+          "temporal_linear": 3180544,
+          "temporal_attention": 1228800,
+          "depth_linear": 3145728,
+          "depth_attention": 32768,
+          "frame": 7587840,
+          "per_second_at_75hz": 569088000,
+          "codebooks": 8
+        },
+        "1200": {
+          "convention": "1 MAC = one multiply-accumulate. Not FLOPs. Embeddings are excluded.",
+          "temporal_linear": 3180544,
+          "temporal_attention": 2457600,
+          "depth_linear": 3145728,
+          "depth_attention": 32768,
+          "frame": 8816640,
+          "per_second_at_75hz": 661248000,
+          "codebooks": 8
+        }
+      },
+      "kv_bytes_fp32": {
+        "150": {
+          "temporal": 614400,
+          "depth_frame": 8192,
+          "total": 622592
+        },
+        "600": {
+          "temporal": 2457600,
+          "depth_frame": 8192,
+          "total": 2465792
+        },
+        "1200": {
+          "temporal": 4915200,
+          "depth_frame": 8192,
+          "total": 4923392
+        }
+      },
+      "head_dim": 64
+    }
+  ],
+  "int8_artifact": {
+    "status": "written_then_deleted",
+    "bytes": 28847398,
+    "sha256": "a588949dc40eec8e98fd0367cf79426874c2a1c5d1a3f598c50848b3b59ae2fd",
+    "retained": false,
+    "package": {
+      "codec_bytes": 93171529,
+      "dialogue_bytes": 28847398,
+      "extra_bytes": 0,
+      "total_bytes": 122018927,
+      "remaining_bytes": 77981073,
+      "within_limit": true
+    }
+  }
+}

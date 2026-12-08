@@ -1,0 +1,33 @@
+{
+  "teachers": [
+    {
+      "id": "moshiko-pytorch-bf16",
+      "download_approved": false,
+      "local_present": false,
+      "listed_bytes": null,
+      "action": "blocked_pending_approval"
+    },
+    {
+      "id": "moshiko-mlx-q4",
+      "download_approved": false,
+      "local_present": false,
+      "listed_bytes": null,
+      "action": "blocked_pending_approval"
+    },
+    {
+      "id": "human-1",
+      "download_approved": false,
+      "local_present": false,
+      "listed_bytes": null,
+      "action": "blocked_pending_approval"
+    },
+    {
+      "id": "mimi-hub",
+      "download_approved": false,
+      "local_present": false,
+      "listed_bytes": null,
+      "action": "blocked_pending_approval"
+    }
+  ],
+  "downloads_performed": false
+}

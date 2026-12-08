@@ -1,0 +1,43 @@
+# Candidate C training configuration. MD-012 selected this shape.
+# Loading this file does not authorize training and does not replace d1.
+model_id: c_compact
+architecture_version: md012-selected-1
+replaces_d1: false
+temporal:
+  layers: 4
+  hidden: 256
+  heads: 4
+  kv_heads: 2
+  head_dim: 64
+  feedforward: 768
+depth:
+  layers: 2
+  hidden: 128
+  heads: 2
+  kv_heads: 1
+  head_dim: 64
+  feedforward: 384
+  codebook_steps: 8
+  parallel_codebooks: false
+context_limit: 1200
+codebooks: 8
+codebook_vocab: 1024
+sample_rate: 24000
+frame_rate_hz: 75
+frame_samples: 320
+codec_id: encodec_24khz_6kbps
+parameter_count: 3982720
+initialization_seed: 20261203
+language_ids:
+  hindi: 0
+  english: 1
+  hinglish: 2
+  unspecified: 3
+turn_ids:
+  silence: 0
+  backchannel: 1
+  hold: 2
+  take_floor: 3
+activity_logits: 2
+pytorch_threads: 4
+configuration_sha256: f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220

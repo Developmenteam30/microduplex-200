@@ -1,0 +1,194 @@
+{
+  "dimensions": [
+    {
+      "dimension": 0,
+      "levels": 7,
+      "levels_used": 5,
+      "dead_level_fraction": 0.2857142857142857,
+      "perplexity": 1.436201616869389,
+      "entropy_nats": 0.3620018624902636,
+      "histogram": {
+        "1": 312,
+        "2": 654,
+        "3": 18378,
+        "4": 623,
+        "5": 1
+      }
+    },
+    {
+      "dimension": 1,
+      "levels": 5,
+      "levels_used": 1,
+      "dead_level_fraction": 0.8,
+      "perplexity": 1.0,
+      "entropy_nats": -0.0,
+      "histogram": {
+        "2": 19968
+      }
+    },
+    {
+      "dimension": 2,
+      "levels": 5,
+      "levels_used": 1,
+      "dead_level_fraction": 0.8,
+      "perplexity": 1.0,
+      "entropy_nats": -0.0,
+      "histogram": {
+        "2": 19968
+      }
+    },
+    {
+      "dimension": 3,
+      "levels": 5,
+      "levels_used": 1,
+      "dead_level_fraction": 0.8,
+      "perplexity": 1.0,
+      "entropy_nats": -0.0,
+      "histogram": {
+        "2": 19968
+      }
+    },
+    {
+      "dimension": 4,
+      "levels": 5,
+      "levels_used": 3,
+      "dead_level_fraction": 0.4,
+      "perplexity": 1.2492104094302252,
+      "entropy_nats": 0.22251167926928989,
+      "histogram": {
+        "1": 648,
+        "2": 19011,
+        "3": 309
+      }
+    },
+    {
+      "dimension": 5,
+      "levels": 5,
+      "levels_used": 2,
+      "dead_level_fraction": 0.6,
+      "perplexity": 1.2635525740212643,
+      "entropy_nats": 0.23392725681128534,
+      "histogram": {
+        "1": 18719,
+        "2": 1249
+      }
+    },
+    {
+      "dimension": 6,
+      "levels": 5,
+      "levels_used": 1,
+      "dead_level_fraction": 0.8,
+      "perplexity": 1.0,
+      "entropy_nats": -0.0,
+      "histogram": {
+        "2": 19968
+      }
+    },
+    {
+      "dimension": 7,
+      "levels": 5,
+      "levels_used": 1,
+      "dead_level_fraction": 0.8,
+      "perplexity": 1.0,
+      "entropy_nats": -0.0,
+      "histogram": {
+        "2": 19968
+      }
+    },
+    {
+      "dimension": 8,
+      "levels": 5,
+      "levels_used": 2,
+      "dead_level_fraction": 0.6,
+      "perplexity": 1.208293435912422,
+      "entropy_nats": 0.18920898053816695,
+      "histogram": {
+        "2": 936,
+        "3": 19032
+      }
+    },
+    {
+      "dimension": 9,
+      "levels": 5,
+      "levels_used": 3,
+      "dead_level_fraction": 0.4,
+      "perplexity": 1.5748882124569683,
+      "entropy_nats": 0.4541842935408675,
+      "histogram": {
+        "1": 2486,
+        "2": 17170,
+        "3": 312
+      }
+    },
+    {
+      "dimension": 10,
+      "levels": 5,
+      "levels_used": 2,
+      "dead_level_fraction": 0.6,
+      "perplexity": 1.0801973817831483,
+      "entropy_nats": 0.07714378534771019,
+      "histogram": {
+        "2": 19672,
+        "3": 296
+      }
+    },
+    {
+      "dimension": 11,
+      "levels": 5,
+      "levels_used": 2,
+      "dead_level_fraction": 0.6,
+      "perplexity": 1.0831371888262102,
+      "entropy_nats": 0.07986163481272186,
+      "histogram": {
+        "1": 309,
+        "2": 19659
+      }
+    },
+    {
+      "dimension": 12,
+      "levels": 5,
+      "levels_used": 1,
+      "dead_level_fraction": 0.8,
+      "perplexity": 1.0,
+      "entropy_nats": -0.0,
+      "histogram": {
+        "2": 19968
+      }
+    },
+    {
+      "dimension": 13,
+      "levels": 5,
+      "levels_used": 1,
+      "dead_level_fraction": 0.8,
+      "perplexity": 1.0,
+      "entropy_nats": -0.0,
+      "histogram": {
+        "2": 19968
+      }
+    },
+    {
+      "dimension": 14,
+      "levels": 5,
+      "levels_used": 1,
+      "dead_level_fraction": 0.8,
+      "perplexity": 1.0,
+      "entropy_nats": -0.0,
+      "histogram": {
+        "2": 19968
+      }
+    },
+    {
+      "dimension": 15,
+      "levels": 5,
+      "levels_used": 2,
+      "dead_level_fraction": 0.6,
+      "perplexity": 1.7668799336959133,
+      "entropy_nats": 0.5692152417905992,
+      "histogram": {
+        "2": 5119,
+        "3": 14849
+      }
+    }
+  ],
+  "mean_level_fraction_used": 0.34464285714285714
+}

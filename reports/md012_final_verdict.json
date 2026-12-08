@@ -1,0 +1,119 @@
+{
+  "verdict": "C_SELECTED_FOR_TRAINING_REVIEW",
+  "reason": "With 4 PyTorch threads, candidate C complete-frame p99 is 9.75 ms, 9.73 ms, and 10.55 ms at contexts 150, 600, and 1200. The maxima are 10.20 ms, 10.81 ms, and 11.87 ms. Codes match the 1-thread and 8-thread runs. Candidate B at 4 threads and context 1200 has p99 19.79 ms. The 0.70 real-time factor holds at context 150 (0.699) and is 0.706 at context 600 and 0.728 at context 1200. Eight-thread runs still miss p99. The EnCodec remainder stays pending. Android and iOS were not measured. This names C for a later training-readiness review. It does not authorize training or replace d1.",
+  "generated_at": "2026-12-07T12:25:28+05:30",
+  "training_authorized": false,
+  "android_ios_measured": false,
+  "tail_resolved": false,
+  "tail": {
+    "adapter_modified": false,
+    "priming_samples": 2240,
+    "hop": 320,
+    "rows": [
+      {
+        "samples": 2240,
+        "official_length": 2240,
+        "stream_length": 2240,
+        "pending": 0,
+        "expected_pending_after_prime": 0,
+        "prefix": {
+          "compared": 2240,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "length_matches_official": true,
+        "input_samples": 2240,
+        "pending_matches_remainder": true
+      },
+      {
+        "samples": 2560,
+        "official_length": 2560,
+        "stream_length": 2560,
+        "pending": 0,
+        "expected_pending_after_prime": 0,
+        "prefix": {
+          "compared": 2560,
+          "max_abs": 8.568167686462402e-08,
+          "rms": 1.5223909599305743e-08
+        },
+        "length_matches_official": true,
+        "input_samples": 2560,
+        "pending_matches_remainder": true
+      },
+      {
+        "samples": 2561,
+        "official_length": 2880,
+        "stream_length": 2560,
+        "pending": 1,
+        "expected_pending_after_prime": 1,
+        "prefix": {
+          "compared": 2560,
+          "max_abs": 8.568167686462402e-08,
+          "rms": 1.5223909599305743e-08
+        },
+        "length_matches_official": false,
+        "input_samples": 2561,
+        "pending_matches_remainder": true
+      },
+      {
+        "samples": 5000,
+        "official_length": 5120,
+        "stream_length": 4800,
+        "pending": 200,
+        "expected_pending_after_prime": 200,
+        "prefix": {
+          "compared": 4800,
+          "max_abs": 1.7508864402770996e-07,
+          "rms": 3.2756118207175064e-08
+        },
+        "length_matches_official": false,
+        "input_samples": 5000,
+        "pending_matches_remainder": true
+      },
+      {
+        "samples": 2340,
+        "official_length": 2560,
+        "stream_length": 2240,
+        "pending": 100,
+        "expected_pending_after_prime": 100,
+        "prefix": {
+          "compared": 2240,
+          "max_abs": 7.82310962677002e-08,
+          "rms": 1.2814474599933561e-08
+        },
+        "length_matches_official": false,
+        "input_samples": 2340,
+        "pending_matches_remainder": true
+      }
+    ],
+    "zero_pad_probe": {
+      "body_samples": 2340,
+      "zeros_appended": 220,
+      "official_length": 2560,
+      "padded_stream_length": 2560,
+      "against_official_body": {
+        "compared": 2560,
+        "max_abs": 0.0408433573320508,
+        "rms": 0.006469251547964525
+      },
+      "equivalent": false
+    },
+    "proposal": "Emitted streaming audio is the primed offline prefix only when the lengths match in the table. A remainder below one hop stays pending. Filling that remainder with zeros is a different waveform, so it is not the official tail. A verified finalization would encode the original remainder with real samples, which this adapter cannot see until they arrive."
+  },
+  "assets": {
+    "dialogue_sha256": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+    "adapter_sha256": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+    "checkpoint_sha256": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+    "checkpoint_bytes": 93171529,
+    "hashes_ok": true,
+    "unchanged_after_run": true,
+    "d1_parameters": 26114816,
+    "d1_parameters_ok": true,
+    "trained": false,
+    "optimizer_step": false
+  },
+  "thread_schedule": {
+    "pytorch_threads": 4,
+    "codes_match_other_thread_counts": true
+  }
+}

@@ -1,0 +1,2783 @@
+{
+  "experiment": "fsq-d3",
+  "optimizer_step_applied_during_measurement": false,
+  "path_used_for_coefficients": "decoder(tanh(encoder output)), rounding removed",
+  "baseline_validation": {
+    "continuous": {
+      "hindi": {
+        "snr_db": -0.5873624724896126,
+        "stoi": 0.08517917170639706,
+        "estoi": -0.00279520425319205,
+        "correlation": -0.0015329700302373981,
+        "waveform_l1": 0.024513156582500636,
+        "spectral_convergence": 1.0861632362300275,
+        "rms_ratio": 0.3075682691847894,
+        "stoi_clips": 194,
+        "clips": 204,
+        "length_mismatches": 0
+      },
+      "english": {
+        "snr_db": -1.3131238728395662,
+        "stoi": 0.18074713197191983,
+        "estoi": 0.005512938335907254,
+        "correlation": 3.483578373246031e-05,
+        "waveform_l1": 0.03182382245670438,
+        "spectral_convergence": 1.3132221047525052,
+        "rms_ratio": 0.6816638678934743,
+        "stoi_clips": 99,
+        "clips": 108,
+        "length_mismatches": 0
+      }
+    },
+    "quantized": {
+      "hindi": {
+        "snr_db": -0.8139205679753982,
+        "stoi": 0.10669624695801225,
+        "estoi": -0.009575053635457098,
+        "correlation": -0.0030520778464416254,
+        "waveform_l1": 0.025193391925408794,
+        "spectral_convergence": 1.181940301084051,
+        "rms_ratio": 0.42686060068453985,
+        "stoi_clips": 194,
+        "clips": 204,
+        "length_mismatches": 0
+      },
+      "english": {
+        "snr_db": -1.5985454490626898,
+        "stoi": 0.21829056803835264,
+        "estoi": 0.0008611555536310355,
+        "correlation": -1.683309018022054e-05,
+        "waveform_l1": 0.03268427773949622,
+        "spectral_convergence": 1.7094218703331772,
+        "rms_ratio": 0.9424869127178488,
+        "stoi_clips": 99,
+        "clips": 108,
+        "length_mismatches": 0
+      }
+    }
+  },
+  "gradient_study": {
+    "fixed_training_batches": [
+      {
+        "language": "hindi",
+        "path": "datasets/processed/fleurs/hi_in/00000.wav"
+      },
+      {
+        "language": "hindi",
+        "path": "datasets/processed/fleurs/hi_in/00001.wav"
+      },
+      {
+        "language": "hindi",
+        "path": "datasets/processed/fleurs/hi_in/00002.wav"
+      },
+      {
+        "language": "hindi",
+        "path": "datasets/processed/fleurs/hi_in/00003.wav"
+      },
+      {
+        "language": "english",
+        "path": "datasets/processed/fleurs/en_us/00000.wav"
+      },
+      {
+        "language": "english",
+        "path": "datasets/processed/fleurs/en_us/00001.wav"
+      },
+      {
+        "language": "english",
+        "path": "datasets/processed/fleurs/en_us/00003.wav"
+      },
+      {
+        "language": "english",
+        "path": "datasets/processed/fleurs/en_us/00006.wav"
+      }
+    ],
+    "quantized_path": {
+      "summary": {
+        "waveform_l1": {
+          "loss_value": 0.005770851101260632,
+          "encoder_grad_norm": 0.033799201861114146,
+          "decoder_grad_norm": 3.1290206876232083
+        },
+        "log_magnitude": {
+          "loss_value": 9.345773100852966,
+          "encoder_grad_norm": 3.429224718065175,
+          "decoder_grad_norm": 21.827445096541624
+        },
+        "spectral_convergence": {
+          "loss_value": 50.25858926773071,
+          "encoder_grad_norm": 351.237808095044,
+          "decoder_grad_norm": 34356.327319749515
+        },
+        "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9966655969619751,
+        "finite": true
+      },
+      "batches": [
+        {
+          "language": "hindi",
+          "silent_frames": 1,
+          "active_frames": 107,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9975102543830872,
+          "components": {
+            "waveform_l1": {
+              "value": 0.005231649614870548,
+              "encoder": {
+                "grad_norm": 0.038227151660517766
+              },
+              "decoder": {
+                "grad_norm": 3.538213006042466
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 6.598998069763184,
+              "encoder": {
+                "grad_norm": 2.2719306248500897
+              },
+              "decoder": {
+                "grad_norm": 20.018343064845677
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 29.885080337524414,
+              "encoder": {
+                "grad_norm": 110.27218859403645
+              },
+              "decoder": {
+                "grad_norm": 9643.242605231882
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "hindi",
+          "silent_frames": 0,
+          "active_frames": 108,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9985213279724121,
+          "components": {
+            "waveform_l1": {
+              "value": 0.006713246461004019,
+              "encoder": {
+                "grad_norm": 0.023889629341250496
+              },
+              "decoder": {
+                "grad_norm": 2.2665260083264607
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 8.239177703857422,
+              "encoder": {
+                "grad_norm": 3.131906793360138
+              },
+              "decoder": {
+                "grad_norm": 15.604192755361792
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 5.263637542724609,
+              "encoder": {
+                "grad_norm": 13.982438022684157
+              },
+              "decoder": {
+                "grad_norm": 1200.1477512248916
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "hindi",
+          "silent_frames": 74,
+          "active_frames": 34,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9891856908798218,
+          "components": {
+            "waveform_l1": {
+              "value": 0.005178255494683981,
+              "encoder": {
+                "grad_norm": 0.03919920251989058
+              },
+              "decoder": {
+                "grad_norm": 3.6078479853251544
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 17.878482818603516,
+              "encoder": {
+                "grad_norm": 4.183162631012857
+              },
+              "decoder": {
+                "grad_norm": 26.3988631474662
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 11.8353853225708,
+              "encoder": {
+                "grad_norm": 175.1026534131877
+              },
+              "decoder": {
+                "grad_norm": 15782.372071047015
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "hindi",
+          "silent_frames": 0,
+          "active_frames": 108,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9985385537147522,
+          "components": {
+            "waveform_l1": {
+              "value": 0.008587698452174664,
+              "encoder": {
+                "grad_norm": 0.013629868842010392
+              },
+              "decoder": {
+                "grad_norm": 1.2654962704923964
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 6.590624809265137,
+              "encoder": {
+                "grad_norm": 2.796628192915326
+              },
+              "decoder": {
+                "grad_norm": 17.27724396223799
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 4.183337211608887,
+              "encoder": {
+                "grad_norm": 7.419309366561587
+              },
+              "decoder": {
+                "grad_norm": 629.1843893183233
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "english",
+          "silent_frames": 32,
+          "active_frames": 76,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9982479810714722,
+          "components": {
+            "waveform_l1": {
+              "value": 0.00518796406686306,
+              "encoder": {
+                "grad_norm": 0.03905345358170657
+              },
+              "decoder": {
+                "grad_norm": 3.596062289305562
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 11.32241439819336,
+              "encoder": {
+                "grad_norm": 3.1078668563540446
+              },
+              "decoder": {
+                "grad_norm": 26.01179150970613
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 28.33769989013672,
+              "encoder": {
+                "grad_norm": 365.5032151316274
+              },
+              "decoder": {
+                "grad_norm": 32949.97285697502
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "english",
+          "silent_frames": 14,
+          "active_frames": 94,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9965187907218933,
+          "components": {
+            "waveform_l1": {
+              "value": 0.0051867226138710976,
+              "encoder": {
+                "grad_norm": 0.039293118547451426
+              },
+              "decoder": {
+                "grad_norm": 3.616419395847469
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 9.646963119506836,
+              "encoder": {
+                "grad_norm": 4.5826205984399735
+              },
+              "decoder": {
+                "grad_norm": 26.727646096887163
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 278.3687744140625,
+              "encoder": {
+                "grad_norm": 1980.516646179978
+              },
+              "decoder": {
+                "grad_norm": 201283.90730756396
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "english",
+          "silent_frames": 0,
+          "active_frames": 108,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9982929229736328,
+          "components": {
+            "waveform_l1": {
+              "value": 0.005013948772102594,
+              "encoder": {
+                "grad_norm": 0.03821546108103385
+              },
+              "decoder": {
+                "grad_norm": 3.5151291987619797
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 7.772439002990723,
+              "encoder": {
+                "grad_norm": 4.120917918485054
+              },
+              "decoder": {
+                "grad_norm": 24.669727339848485
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 26.154651641845703,
+              "encoder": {
+                "grad_norm": 93.89422155218975
+              },
+              "decoder": {
+                "grad_norm": 7956.938793116198
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "english",
+          "silent_frames": 0,
+          "active_frames": 108,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9965092539787292,
+          "components": {
+            "waveform_l1": {
+              "value": 0.005067323334515095,
+              "encoder": {
+                "grad_norm": 0.0388857293150521
+              },
+              "decoder": {
+                "grad_norm": 3.626471346884179
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 6.717084884643555,
+              "encoder": {
+                "grad_norm": 3.238764129103916
+              },
+              "decoder": {
+                "grad_norm": 17.911752895979564
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 18.04014778137207,
+              "encoder": {
+                "grad_norm": 63.211792500086716
+              },
+              "decoder": {
+                "grad_norm": 5404.852783518829
+              },
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    "continuous_path": {
+      "summary": {
+        "waveform_l1": {
+          "loss_value": 0.004722050885902718,
+          "encoder_grad_norm": 0.03451498279988535,
+          "decoder_grad_norm": 2.642759679473412
+        },
+        "log_magnitude": {
+          "loss_value": 9.472015857696533,
+          "encoder_grad_norm": 9.859248186835874,
+          "decoder_grad_norm": 22.84624014886053
+        },
+        "spectral_convergence": {
+          "loss_value": 39.44671222567558,
+          "encoder_grad_norm": 312.0127188703267,
+          "decoder_grad_norm": 26649.909938631874
+        },
+        "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9924979135394096,
+        "finite": true
+      },
+      "batches": [
+        {
+          "language": "hindi",
+          "silent_frames": 1,
+          "active_frames": 107,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9912248849868774,
+          "components": {
+            "waveform_l1": {
+              "value": 0.0040085273794829845,
+              "encoder": {
+                "grad_norm": 0.04148588749170551
+              },
+              "decoder": {
+                "grad_norm": 3.163747991664218
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 6.733097553253174,
+              "encoder": {
+                "grad_norm": 3.8761415681319242
+              },
+              "decoder": {
+                "grad_norm": 14.716796696320541
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 26.67414093017578,
+              "encoder": {
+                "grad_norm": 83.09437651500558
+              },
+              "decoder": {
+                "grad_norm": 5718.5522482352035
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "hindi",
+          "silent_frames": 0,
+          "active_frames": 108,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9965755939483643,
+          "components": {
+            "waveform_l1": {
+              "value": 0.005960067734122276,
+              "encoder": {
+                "grad_norm": 0.015377068798306174
+              },
+              "decoder": {
+                "grad_norm": 1.224073505136057
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 8.164641380310059,
+              "encoder": {
+                "grad_norm": 21.19971549915226
+              },
+              "decoder": {
+                "grad_norm": 14.544200975301692
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 4.7995100021362305,
+              "encoder": {
+                "grad_norm": 9.260006304101863
+              },
+              "decoder": {
+                "grad_norm": 598.943343196431
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "hindi",
+          "silent_frames": 74,
+          "active_frames": 34,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9893064498901367,
+          "components": {
+            "waveform_l1": {
+              "value": 0.003994099795818329,
+              "encoder": {
+                "grad_norm": 0.04027419380120391
+              },
+              "decoder": {
+                "grad_norm": 3.078488979379821
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 17.977615356445312,
+              "encoder": {
+                "grad_norm": 4.747046406330025
+              },
+              "decoder": {
+                "grad_norm": 36.587529133684946
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 6.216297149658203,
+              "encoder": {
+                "grad_norm": 178.5078844808774
+              },
+              "decoder": {
+                "grad_norm": 12134.446809926465
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "hindi",
+          "silent_frames": 0,
+          "active_frames": 108,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9959084391593933,
+          "components": {
+            "waveform_l1": {
+              "value": 0.00818015355616808,
+              "encoder": {
+                "grad_norm": 0.010270843100593426
+              },
+              "decoder": {
+                "grad_norm": 0.8069986255458155
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 7.412865161895752,
+              "encoder": {
+                "grad_norm": 19.25083085378793
+              },
+              "decoder": {
+                "grad_norm": 12.802250433460264
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 3.9826533794403076,
+              "encoder": {
+                "grad_norm": 4.856955878992643
+              },
+              "decoder": {
+                "grad_norm": 314.65914956875696
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "english",
+          "silent_frames": 32,
+          "active_frames": 76,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9986223578453064,
+          "components": {
+            "waveform_l1": {
+              "value": 0.003972440958023071,
+              "encoder": {
+                "grad_norm": 0.04306071643254282
+              },
+              "decoder": {
+                "grad_norm": 3.2708612015601535
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 11.46672534942627,
+              "encoder": {
+                "grad_norm": 5.425243299866468
+              },
+              "decoder": {
+                "grad_norm": 36.135901981318284
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 18.315731048583984,
+              "encoder": {
+                "grad_norm": 367.61334400539175
+              },
+              "decoder": {
+                "grad_norm": 27633.511020680635
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "english",
+          "silent_frames": 14,
+          "active_frames": 94,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9890964031219482,
+          "components": {
+            "waveform_l1": {
+              "value": 0.003970818128436804,
+              "encoder": {
+                "grad_norm": 0.04369247334747946
+              },
+              "decoder": {
+                "grad_norm": 3.312856087170082
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 9.549904823303223,
+              "encoder": {
+                "grad_norm": 5.004186907980146
+              },
+              "decoder": {
+                "grad_norm": 36.401454457921005
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 215.81689453125,
+              "encoder": {
+                "grad_norm": 1742.8987247823302
+              },
+              "decoder": {
+                "grad_norm": 159663.63522359278
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "english",
+          "silent_frames": 0,
+          "active_frames": 108,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9922977685928345,
+          "components": {
+            "waveform_l1": {
+              "value": 0.003793858690187335,
+              "encoder": {
+                "grad_norm": 0.042811644694805764
+              },
+              "decoder": {
+                "grad_norm": 3.2290400806430233
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 7.841857433319092,
+              "encoder": {
+                "grad_norm": 4.384946181778941
+              },
+              "decoder": {
+                "grad_norm": 17.88824308479728
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 23.498611450195312,
+              "encoder": {
+                "grad_norm": 67.27507591369442
+              },
+              "decoder": {
+                "grad_norm": 4330.052886377379
+              },
+              "finite": true
+            }
+          }
+        },
+        {
+          "language": "english",
+          "silent_frames": 0,
+          "active_frames": 108,
+          "encoder_grad_cosine_waveform_vs_spectral_convergence": 0.9869514107704163,
+          "components": {
+            "waveform_l1": {
+              "value": 0.0038964408449828625,
+              "encoder": {
+                "grad_norm": 0.039147034732445754
+              },
+              "decoder": {
+                "grad_norm": 3.056010964688126
+              },
+              "finite": true
+            },
+            "log_magnitude": {
+              "value": 6.629419803619385,
+              "encoder": {
+                "grad_norm": 14.985874777659294
+              },
+              "decoder": {
+                "grad_norm": 13.693544428080234
+              },
+              "finite": true
+            },
+            "spectral_convergence": {
+              "value": 16.269859313964844,
+              "encoder": {
+                "grad_norm": 42.59538308221985
+              },
+              "decoder": {
+                "grad_norm": 2805.4788274773427
+              },
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    "weights": {
+      "rule": "weight = geometric_mean(encoder gradient norms) / component encoder gradient norm",
+      "schedule": "constant_after_initial_measurement",
+      "target_encoder_grad_norm": 4.735231901385234,
+      "gradient_norm_floor": 1e-08,
+      "weight_cap": 10000.0,
+      "raw_weights": {
+        "waveform_l1": 137.19351763376693,
+        "log_magnitude": 0.4802832641648826,
+        "spectral_convergence": 0.015176406649477673
+      },
+      "weights": {
+        "waveform_l1": 137.19351763376693,
+        "log_magnitude": 0.4802832641648826,
+        "spectral_convergence": 0.015176406649477673
+      },
+      "weight_capped": {
+        "waveform_l1": false,
+        "log_magnitude": false,
+        "spectral_convergence": false
+      },
+      "loss_values_used": false
+    },
+    "weighted": {
+      "summary": {
+        "waveform_l1": {
+          "loss_value": 0.004722050885902718,
+          "weighted_loss_value": 0.6478347405791283,
+          "encoder_grad_norm": 4.735232413685838,
+          "decoder_grad_norm": 362.5695391293904
+        },
+        "log_magnitude": {
+          "loss_value": 9.472015857696533,
+          "weighted_loss_value": 4.54925063252449,
+          "encoder_grad_norm": 4.735216654034251,
+          "decoder_grad_norm": 10.97251990167481
+        },
+        "spectral_convergence": {
+          "loss_value": 39.44671222567558,
+          "weighted_loss_value": 0.5986593603156507,
+          "encoder_grad_norm": 4.735232255323217,
+          "decoder_grad_norm": 404.44991832550954
+        },
+        "combined_encoder_grad_norm": 12.091640478616966,
+        "combined_decoder_grad_norm": 775.0205672521448,
+        "encoder_cancellation_ratio": 1.000083913147355,
+        "encoder_effective_norm_ratio_max_over_min": 1.0000033281796248,
+        "finite": true
+      },
+      "batches": [
+        {
+          "language": "hindi",
+          "individual": {
+            "waveform_l1": {
+              "loss_value": 0.0040085273794829845,
+              "weight": 137.19351763376693,
+              "weighted_loss_value": 0.5499439239501953,
+              "encoder_grad_norm": 5.691595524337053,
+              "decoder_grad_norm": 434.0455216343729,
+              "finite": true
+            },
+            "log_magnitude": {
+              "loss_value": 6.733097553253174,
+              "weight": 0.4802832641648826,
+              "weighted_loss_value": 3.2337939739227295,
+              "encoder_grad_norm": 1.8616481415340995,
+              "decoder_grad_norm": 7.069595838936514,
+              "finite": true
+            },
+            "spectral_convergence": {
+              "loss_value": 26.67414093017578,
+              "weight": 0.015176406649477673,
+              "weighted_loss_value": 0.4048176109790802,
+              "encoder_grad_norm": 1.2610741743241736,
+              "decoder_grad_norm": 86.78707718546504,
+              "finite": true
+            }
+          },
+          "combined_encoder_grad_norm": 7.328870021585965,
+          "combined_decoder_grad_norm": 524.3704192701462,
+          "sum_of_separate_encoder_grad_vectors_norm": 7.328533172607422,
+          "encoder_cancellation_ratio": 1.0000459640381791,
+          "finite": true
+        },
+        {
+          "language": "hindi",
+          "individual": {
+            "waveform_l1": {
+              "loss_value": 0.005960067734122276,
+              "weight": 137.19351763376693,
+              "weighted_loss_value": 0.8176826238632202,
+              "encoder_grad_norm": 2.109634156650039,
+              "decoder_grad_norm": 167.93497447537902,
+              "finite": true
+            },
+            "log_magnitude": {
+              "loss_value": 8.164641380310059,
+              "weight": 0.4802832641648826,
+              "weighted_loss_value": 3.9213404655456543,
+              "encoder_grad_norm": 10.181881787727633,
+              "decoder_grad_norm": 6.9853990252515725,
+              "finite": true
+            },
+            "spectral_convergence": {
+              "loss_value": 4.7995100021362305,
+              "weight": 0.015176406649477673,
+              "weighted_loss_value": 0.07283931970596313,
+              "encoder_grad_norm": 0.1405336310775472,
+              "decoder_grad_norm": 9.089808139913904,
+              "finite": true
+            }
+          },
+          "combined_encoder_grad_norm": 10.460674302653596,
+          "combined_decoder_grad_norm": 180.07940630169392,
+          "sum_of_separate_encoder_grad_vectors_norm": 10.459440231323242,
+          "encoder_cancellation_ratio": 1.0001179863647633,
+          "finite": true
+        },
+        {
+          "language": "hindi",
+          "individual": {
+            "waveform_l1": {
+              "loss_value": 0.003994099795818329,
+              "weight": 137.19351763376693,
+              "weighted_loss_value": 0.5479645729064941,
+              "encoder_grad_norm": 5.525358364830945,
+              "decoder_grad_norm": 422.34879183002,
+              "finite": true
+            },
+            "log_magnitude": {
+              "loss_value": 17.977615356445312,
+              "weight": 0.4802832641648826,
+              "weighted_loss_value": 8.634347915649414,
+              "encoder_grad_norm": 2.2798723111535386,
+              "decoder_grad_norm": 17.571417364101954,
+              "finite": true
+            },
+            "spectral_convergence": {
+              "loss_value": 6.216297149658203,
+              "weight": 0.015176406649477673,
+              "weighted_loss_value": 0.09434105455875397,
+              "encoder_grad_norm": 2.709108594101439,
+              "decoder_grad_norm": 184.15730175678925,
+              "finite": true
+            }
+          },
+          "combined_encoder_grad_norm": 8.651034017454366,
+          "combined_decoder_grad_norm": 622.7764323642226,
+          "sum_of_separate_encoder_grad_vectors_norm": 8.650442123413086,
+          "encoder_cancellation_ratio": 1.0000684235594939,
+          "finite": true
+        },
+        {
+          "language": "hindi",
+          "individual": {
+            "waveform_l1": {
+              "loss_value": 0.00818015355616808,
+              "weight": 137.19351763376693,
+              "weighted_loss_value": 1.12226402759552,
+              "encoder_grad_norm": 1.4090931072322868,
+              "decoder_grad_norm": 110.71496863587438,
+              "finite": true
+            },
+            "log_magnitude": {
+              "loss_value": 7.412865161895752,
+              "weight": 0.4802832641648826,
+              "weighted_loss_value": 3.560275077819824,
+              "encoder_grad_norm": 9.245839042926482,
+              "decoder_grad_norm": 6.1480933009207765,
+              "finite": true
+            },
+            "spectral_convergence": {
+              "loss_value": 3.9826533794403076,
+              "weight": 0.015176406649477673,
+              "weighted_loss_value": 0.06044236943125725,
+              "encoder_grad_norm": 0.07371113482193074,
+              "decoder_grad_norm": 4.775395175364512,
+              "finite": true
+            }
+          },
+          "combined_encoder_grad_norm": 9.315874686561234,
+          "combined_decoder_grad_norm": 117.89994654227812,
+          "sum_of_separate_encoder_grad_vectors_norm": 9.314139366149902,
+          "encoder_cancellation_ratio": 1.000186310333474,
+          "finite": true
+        },
+        {
+          "language": "english",
+          "individual": {
+            "waveform_l1": {
+              "loss_value": 0.003972440958023071,
+              "weight": 137.19351763376693,
+              "weighted_loss_value": 0.5449931025505066,
+              "encoder_grad_norm": 5.907652027933361,
+              "decoder_grad_norm": 448.7409332546892,
+              "finite": true
+            },
+            "log_magnitude": {
+              "loss_value": 11.46672534942627,
+              "weight": 0.4802832641648826,
+              "weighted_loss_value": 5.5072760581970215,
+              "encoder_grad_norm": 2.6056978802859363,
+              "decoder_grad_norm": 17.35283760797443,
+              "finite": true
+            },
+            "spectral_convergence": {
+              "loss_value": 18.315731048583984,
+              "weight": 0.015176406649477673,
+              "weighted_loss_value": 0.2779669761657715,
+              "encoder_grad_norm": 5.579049710796954,
+              "decoder_grad_norm": 419.377445097275,
+              "finite": true
+            }
+          },
+          "combined_encoder_grad_norm": 11.881144279238384,
+          "combined_decoder_grad_norm": 884.5375577501255,
+          "sum_of_separate_encoder_grad_vectors_norm": 11.880851745605469,
+          "encoder_cancellation_ratio": 1.000024622277862,
+          "finite": true
+        },
+        {
+          "language": "english",
+          "individual": {
+            "waveform_l1": {
+              "loss_value": 0.003970818128436804,
+              "weight": 137.19351763376693,
+              "weighted_loss_value": 0.5447704792022705,
+              "encoder_grad_norm": 5.994325151928943,
+              "decoder_grad_norm": 454.50266568238345,
+              "finite": true
+            },
+            "log_magnitude": {
+              "loss_value": 9.549904823303223,
+              "weight": 0.4802832641648826,
+              "weighted_loss_value": 4.5866594314575195,
+              "encoder_grad_norm": 2.403403843194765,
+              "decoder_grad_norm": 17.483441651722956,
+              "finite": true
+            },
+            "spectral_convergence": {
+              "loss_value": 215.81689453125,
+              "weight": 0.015176406649477673,
+              "weighted_loss_value": 3.275325059890747,
+              "encoder_grad_norm": 26.450942007454444,
+              "decoder_grad_norm": 2423.120588169603,
+              "finite": true
+            }
+          },
+          "combined_encoder_grad_norm": 32.58337283118756,
+          "combined_decoder_grad_norm": 2892.4764280131894,
+          "sum_of_separate_encoder_grad_vectors_norm": 32.581417083740234,
+          "encoder_cancellation_ratio": 1.0000600264697603,
+          "finite": true
+        },
+        {
+          "language": "english",
+          "individual": {
+            "waveform_l1": {
+              "loss_value": 0.003793858690187335,
+              "weight": 137.19351763376693,
+              "weighted_loss_value": 0.5204927921295166,
+              "encoder_grad_norm": 5.87348069023746,
+              "decoder_grad_norm": 443.0034391835338,
+              "finite": true
+            },
+            "log_magnitude": {
+              "loss_value": 7.841857433319092,
+              "weight": 0.4802832641648826,
+              "weighted_loss_value": 3.766312837600708,
+              "encoder_grad_norm": 2.1059720457350197,
+              "decoder_grad_norm": 8.592152800225888,
+              "finite": true
+            },
+            "spectral_convergence": {
+              "loss_value": 23.498611450195312,
+              "weight": 0.015176406649477673,
+              "weighted_loss_value": 0.3566244840621948,
+              "encoder_grad_norm": 1.0209939283420078,
+              "decoder_grad_norm": 65.71464591743968,
+              "finite": true
+            }
+          },
+          "combined_encoder_grad_norm": 7.319587060666341,
+          "combined_decoder_grad_norm": 513.1302896375673,
+          "sum_of_separate_encoder_grad_vectors_norm": 7.319194316864014,
+          "encoder_cancellation_ratio": 1.000053659430987,
+          "finite": true
+        },
+        {
+          "language": "english",
+          "individual": {
+            "waveform_l1": {
+              "loss_value": 0.0038964408449828625,
+              "weight": 137.19351763376693,
+              "weighted_loss_value": 0.5345664024353027,
+              "encoder_grad_norm": 5.3707202863366215,
+              "decoder_grad_norm": 419.2650183388707,
+              "finite": true
+            },
+            "log_magnitude": {
+              "loss_value": 6.629419803619385,
+              "weight": 0.4802832641648826,
+              "weighted_loss_value": 3.1839993000030518,
+              "encoder_grad_norm": 7.197418179716531,
+              "decoder_grad_norm": 6.577221624264382,
+              "finite": true
+            },
+            "spectral_convergence": {
+              "loss_value": 16.269859313964844,
+              "weight": 0.015176406649477673,
+              "weighted_loss_value": 0.24691800773143768,
+              "encoder_grad_norm": 0.6464448616672404,
+              "decoder_grad_norm": 42.57708516222625,
+              "finite": true
+            }
+          },
+          "combined_encoder_grad_norm": 9.192566629588288,
+          "combined_decoder_grad_norm": 464.8940581379352,
+          "sum_of_separate_encoder_grad_vectors_norm": 9.191515922546387,
+          "encoder_cancellation_ratio": 1.0001143127043195,
+          "finite": true
+        }
+      ]
+    },
+    "original_objective_effective_encoder_grad_norms": {
+      "waveform_l1": 0.03451498279988535,
+      "log_magnitude_divided_by_3": 3.2864160622786245,
+      "spectral_convergence_divided_by_3": 104.00423962344223,
+      "note": "The MD-003D1 total is waveform plus one third of log-magnitude plus one third of spectral convergence."
+    }
+  },
+  "decoder_responsiveness_before_training": {
+    "perturbation": "add a constant to one raw encoder channel, then pass tanh of that tensor to the decoder",
+    "languages": {
+      "hindi": {
+        "reference": {
+          "mean": -3.459354241689046e-05,
+          "std": 0.013005710664139258,
+          "rms": 0.01300575667127763,
+          "min": -0.047760009765625,
+          "max": 0.071746826171875
+        },
+        "decoder_output": {
+          "mean": -0.001727941315884133,
+          "std": 0.0028818549316960798,
+          "rms": 0.0033601888397053535,
+          "min": -0.01131619792431593,
+          "max": 0.05639283359050751
+        },
+        "correlation_with_reference": 6.47266146056445e-05,
+        "max_output_change_at_latent_delta_0_5": 0.006211830768734217,
+        "activations": {
+          "input": {
+            "std": 0.11510466039180756,
+            "rms": 0.11510680615901947,
+            "peak": 0.48659151792526245,
+            "min": -0.38387203216552734,
+            "max": 0.48659151792526245
+          },
+          "block0_smooth": {
+            "std": 0.0938907042145729,
+            "rms": 0.09406562894582748,
+            "peak": 0.391162246465683,
+            "min": -0.391162246465683,
+            "max": 0.3666061758995056
+          },
+          "block0_res0": {
+            "std": 0.10646423697471619,
+            "rms": 0.10666794329881668,
+            "peak": 0.4466482698917389,
+            "min": -0.3884876072406769,
+            "max": 0.4466482698917389
+          },
+          "block0_res1": {
+            "std": 0.11402139067649841,
+            "rms": 0.11458846926689148,
+            "peak": 0.48486533761024475,
+            "min": -0.4059427082538605,
+            "max": 0.48486533761024475
+          },
+          "block1_smooth": {
+            "std": 0.14123988151550293,
+            "rms": 0.14124643802642822,
+            "peak": 0.44769486784935,
+            "min": -0.44769486784935,
+            "max": 0.42170450091362
+          },
+          "block1_res0": {
+            "std": 0.1760568618774414,
+            "rms": 0.17619125545024872,
+            "peak": 0.5754897594451904,
+            "min": -0.5754897594451904,
+            "max": 0.5167267918586731
+          },
+          "block1_res1": {
+            "std": 0.20017977058887482,
+            "rms": 0.20018772780895233,
+            "peak": 0.6254383325576782,
+            "min": -0.6254383325576782,
+            "max": 0.544726550579071
+          },
+          "block2_smooth": {
+            "std": 0.20943626761436462,
+            "rms": 0.20966528356075287,
+            "peak": 0.5942376255989075,
+            "min": -0.5942376255989075,
+            "max": 0.4961085319519043
+          },
+          "block2_res0": {
+            "std": 0.21626479923725128,
+            "rms": 0.21628093719482422,
+            "peak": 0.6255832314491272,
+            "min": -0.6255832314491272,
+            "max": 0.49537697434425354
+          },
+          "block2_res1": {
+            "std": 0.2055046558380127,
+            "rms": 0.2058904767036438,
+            "peak": 0.5622349977493286,
+            "min": -0.5622349977493286,
+            "max": 0.5514359474182129
+          },
+          "block3_smooth": {
+            "std": 0.16587568819522858,
+            "rms": 0.18856869637966156,
+            "peak": 0.5549706220626831,
+            "min": -0.5549706220626831,
+            "max": 0.2981945872306824
+          },
+          "block3_res0": {
+            "std": 0.21753224730491638,
+            "rms": 0.23785558342933655,
+            "peak": 0.7416679263114929,
+            "min": -0.7416679263114929,
+            "max": 0.27565428614616394
+          },
+          "block3_res1": {
+            "std": 0.2470558136701584,
+            "rms": 0.26390859484672546,
+            "peak": 0.6401969194412231,
+            "min": -0.6401969194412231,
+            "max": 0.38263919949531555
+          },
+          "pretanh": {
+            "std": 0.0028823327738791704,
+            "rms": 0.003360540373250842,
+            "peak": 0.05645272880792618,
+            "min": -0.011316681280732155,
+            "max": 0.05645272880792618
+          }
+        },
+        "pretanh_saturated_fraction": 0.0,
+        "channel_count": 16,
+        "largest_channel_at_delta_0_5": {
+          "dimension": 10,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0032311277464032173,
+              "output_correlation_with_unperturbed": 0.996145507224055
+            },
+            "0.5": {
+              "max_abs_output_change": 0.006211830768734217,
+              "output_correlation_with_unperturbed": 0.984897030547696
+            },
+            "1.0": {
+              "max_abs_output_change": 0.01038449164479971,
+              "output_correlation_with_unperturbed": 0.9535709083678838
+            }
+          }
+        }
+      },
+      "english": {
+        "reference": {
+          "mean": 5.454818407694499e-06,
+          "std": 0.03644935680077464,
+          "rms": 0.036449357208944315,
+          "min": -0.207672119140625,
+          "max": 0.148956298828125
+        },
+        "decoder_output": {
+          "mean": -0.001732429768724349,
+          "std": 0.002883576409860101,
+          "rms": 0.003363974704878734,
+          "min": -0.011316060088574886,
+          "max": 0.05639283359050751
+        },
+        "correlation_with_reference": 0.0006029176465152582,
+        "max_output_change_at_latent_delta_0_5": 0.0062119425274431705,
+        "activations": {
+          "input": {
+            "std": 0.11509793251752853,
+            "rms": 0.11510000377893448,
+            "peak": 0.4865751266479492,
+            "min": -0.3838973045349121,
+            "max": 0.4865751266479492
+          },
+          "block0_smooth": {
+            "std": 0.0938829556107521,
+            "rms": 0.09405764192342758,
+            "peak": 0.3911508619785309,
+            "min": -0.3911508619785309,
+            "max": 0.36661139130592346
+          },
+          "block0_res0": {
+            "std": 0.10645419359207153,
+            "rms": 0.10665751993656158,
+            "peak": 0.44665828347206116,
+            "min": -0.3884879946708679,
+            "max": 0.44665828347206116
+          },
+          "block0_res1": {
+            "std": 0.11401627212762833,
+            "rms": 0.1145823523402214,
+            "peak": 0.48487499356269836,
+            "min": -0.40601256489753723,
+            "max": 0.48487499356269836
+          },
+          "block1_smooth": {
+            "std": 0.14119385182857513,
+            "rms": 0.14120042324066162,
+            "peak": 0.4476594626903534,
+            "min": -0.4476594626903534,
+            "max": 0.4217156171798706
+          },
+          "block1_res0": {
+            "std": 0.17600828409194946,
+            "rms": 0.1761426478624344,
+            "peak": 0.5754908919334412,
+            "min": -0.5754908919334412,
+            "max": 0.5167073011398315
+          },
+          "block1_res1": {
+            "std": 0.20012597739696503,
+            "rms": 0.20013399422168732,
+            "peak": 0.6254739761352539,
+            "min": -0.6254739761352539,
+            "max": 0.5447755455970764
+          },
+          "block2_smooth": {
+            "std": 0.20936648547649384,
+            "rms": 0.2095957249403,
+            "peak": 0.5942366123199463,
+            "min": -0.5942366123199463,
+            "max": 0.4961298704147339
+          },
+          "block2_res0": {
+            "std": 0.21619637310504913,
+            "rms": 0.21621252596378326,
+            "peak": 0.6255809664726257,
+            "min": -0.6255809664726257,
+            "max": 0.4953663647174835
+          },
+          "block2_res1": {
+            "std": 0.20542898774147034,
+            "rms": 0.20581455528736115,
+            "peak": 0.562231719493866,
+            "min": -0.562231719493866,
+            "max": 0.5514777898788452
+          },
+          "block3_smooth": {
+            "std": 0.16581954061985016,
+            "rms": 0.18849781155586243,
+            "peak": 0.5549731254577637,
+            "min": -0.5549731254577637,
+            "max": 0.29818516969680786
+          },
+          "block3_res0": {
+            "std": 0.21747666597366333,
+            "rms": 0.23778586089611053,
+            "peak": 0.7416701912879944,
+            "min": -0.7416701912879944,
+            "max": 0.27563542127609253
+          },
+          "block3_res1": {
+            "std": 0.2470017373561859,
+            "rms": 0.2638424038887024,
+            "peak": 0.6402018070220947,
+            "min": -0.6402018070220947,
+            "max": 0.3826462924480438
+          },
+          "pretanh": {
+            "std": 0.0028840540908277035,
+            "rms": 0.0033643257338553667,
+            "peak": 0.05645272880792618,
+            "min": -0.011316543444991112,
+            "max": 0.05645272880792618
+          }
+        },
+        "pretanh_saturated_fraction": 0.0,
+        "channel_count": 16,
+        "largest_channel_at_delta_0_5": {
+          "dimension": 10,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0032311445102095604,
+              "output_correlation_with_unperturbed": 0.9961473592340389
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0062119425274431705,
+              "output_correlation_with_unperturbed": 0.9849059858370183
+            },
+            "1.0": {
+              "max_abs_output_change": 0.010384528897702694,
+              "output_correlation_with_unperturbed": 0.9536102503342391
+            }
+          }
+        }
+      }
+    },
+    "channel_details": {
+      "hindi": [
+        {
+          "dimension": 0,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.000736867543309927,
+              "output_correlation_with_unperturbed": 0.9996970211025125
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0013144374825060368,
+              "output_correlation_with_unperturbed": 0.9989737617743176
+            },
+            "1.0": {
+              "max_abs_output_change": 0.002455256413668394,
+              "output_correlation_with_unperturbed": 0.9961037695576755
+            }
+          }
+        },
+        {
+          "dimension": 1,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.001476977951824665,
+              "output_correlation_with_unperturbed": 0.9968410781781979
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0029034363105893135,
+              "output_correlation_with_unperturbed": 0.9886025330517212
+            },
+            "1.0": {
+              "max_abs_output_change": 0.004958027042448521,
+              "output_correlation_with_unperturbed": 0.9690219148468993
+            }
+          }
+        },
+        {
+          "dimension": 2,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.001259614247828722,
+              "output_correlation_with_unperturbed": 0.9996030463533212
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0022581941448152065,
+              "output_correlation_with_unperturbed": 0.9987449492775072
+            },
+            "1.0": {
+              "max_abs_output_change": 0.003501253668218851,
+              "output_correlation_with_unperturbed": 0.9970226267724752
+            }
+          }
+        },
+        {
+          "dimension": 3,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0013847439549863338,
+              "output_correlation_with_unperturbed": 0.999238442810094
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0024911300279200077,
+              "output_correlation_with_unperturbed": 0.9976313753726898
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0038438946940004826,
+              "output_correlation_with_unperturbed": 0.9945525790142538
+            }
+          }
+        },
+        {
+          "dimension": 4,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0010556243360042572,
+              "output_correlation_with_unperturbed": 0.9998835539707513
+            },
+            "0.5": {
+              "max_abs_output_change": 0.002050303388386965,
+              "output_correlation_with_unperturbed": 0.9994963051873734
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0035582021810114384,
+              "output_correlation_with_unperturbed": 0.9978351661165372
+            }
+          }
+        },
+        {
+          "dimension": 5,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0017007924616336823,
+              "output_correlation_with_unperturbed": 0.9987703755755716
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0031674159690737724,
+              "output_correlation_with_unperturbed": 0.9950042046671989
+            },
+            "1.0": {
+              "max_abs_output_change": 0.004976673983037472,
+              "output_correlation_with_unperturbed": 0.9879049650139012
+            }
+          }
+        },
+        {
+          "dimension": 6,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.001203971914947033,
+              "output_correlation_with_unperturbed": 0.9987955388113131
+            },
+            "0.5": {
+              "max_abs_output_change": 0.002197223249822855,
+              "output_correlation_with_unperturbed": 0.9956163232139753
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0034773959778249264,
+              "output_correlation_with_unperturbed": 0.9880125770199043
+            }
+          }
+        },
+        {
+          "dimension": 7,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0009425943717360497,
+              "output_correlation_with_unperturbed": 0.9996525915294049
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0016428986564278603,
+              "output_correlation_with_unperturbed": 0.9989007400743423
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0025147623382508755,
+              "output_correlation_with_unperturbed": 0.9975158104768655
+            }
+          }
+        },
+        {
+          "dimension": 8,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0007290528155863285,
+              "output_correlation_with_unperturbed": 0.9997944595913787
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0014195539988577366,
+              "output_correlation_with_unperturbed": 0.9993406894839469
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0024268589913845062,
+              "output_correlation_with_unperturbed": 0.998358189445525
+            }
+          }
+        },
+        {
+          "dimension": 9,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.002940092235803604,
+              "output_correlation_with_unperturbed": 0.9960925235049697
+            },
+            "0.5": {
+              "max_abs_output_change": 0.00548507459461689,
+              "output_correlation_with_unperturbed": 0.9867254653421328
+            },
+            "1.0": {
+              "max_abs_output_change": 0.008947603404521942,
+              "output_correlation_with_unperturbed": 0.966060276185519
+            }
+          }
+        },
+        {
+          "dimension": 10,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0032311277464032173,
+              "output_correlation_with_unperturbed": 0.996145507224055
+            },
+            "0.5": {
+              "max_abs_output_change": 0.006211830768734217,
+              "output_correlation_with_unperturbed": 0.984897030547696
+            },
+            "1.0": {
+              "max_abs_output_change": 0.01038449164479971,
+              "output_correlation_with_unperturbed": 0.9535709083678838
+            }
+          }
+        },
+        {
+          "dimension": 11,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0013631833717226982,
+              "output_correlation_with_unperturbed": 0.9995860907463336
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0026447195559740067,
+              "output_correlation_with_unperturbed": 0.9980339361993976
+            },
+            "1.0": {
+              "max_abs_output_change": 0.004580847918987274,
+              "output_correlation_with_unperturbed": 0.9916397358435517
+            }
+          }
+        },
+        {
+          "dimension": 12,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0010147369466722012,
+              "output_correlation_with_unperturbed": 0.9984071712409474
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0019583655521273613,
+              "output_correlation_with_unperturbed": 0.9943920603031797
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0033218739554286003,
+              "output_correlation_with_unperturbed": 0.9849334555977813
+            }
+          }
+        },
+        {
+          "dimension": 13,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0009864545427262783,
+              "output_correlation_with_unperturbed": 0.9983782250410445
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0017698355950415134,
+              "output_correlation_with_unperturbed": 0.9945238293667463
+            },
+            "1.0": {
+              "max_abs_output_change": 0.002735865768045187,
+              "output_correlation_with_unperturbed": 0.9860585661058163
+            }
+          }
+        },
+        {
+          "dimension": 14,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0013296115212142467,
+              "output_correlation_with_unperturbed": 0.9992172498409114
+            },
+            "0.5": {
+              "max_abs_output_change": 0.002562965266406536,
+              "output_correlation_with_unperturbed": 0.9969276467922006
+            },
+            "1.0": {
+              "max_abs_output_change": 0.004295524675399065,
+              "output_correlation_with_unperturbed": 0.990405723661414
+            }
+          }
+        },
+        {
+          "dimension": 15,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0012418236583471298,
+              "output_correlation_with_unperturbed": 0.9995892568388054
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0022541675716638565,
+              "output_correlation_with_unperturbed": 0.9986156085938719
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0035173860378563404,
+              "output_correlation_with_unperturbed": 0.9964802712432883
+            }
+          }
+        }
+      ],
+      "english": [
+        {
+          "dimension": 0,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.000736867543309927,
+              "output_correlation_with_unperturbed": 0.9996969990665872
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0013144374825060368,
+              "output_correlation_with_unperturbed": 0.9989672036621836
+            },
+            "1.0": {
+              "max_abs_output_change": 0.002455394249409437,
+              "output_correlation_with_unperturbed": 0.9960152153671986
+            }
+          }
+        },
+        {
+          "dimension": 1,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0014770077541470528,
+              "output_correlation_with_unperturbed": 0.9968434489249827
+            },
+            "0.5": {
+              "max_abs_output_change": 0.002903400920331478,
+              "output_correlation_with_unperturbed": 0.9886124652513557
+            },
+            "1.0": {
+              "max_abs_output_change": 0.004958079196512699,
+              "output_correlation_with_unperturbed": 0.9690480522065789
+            }
+          }
+        },
+        {
+          "dimension": 2,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0012596496380865574,
+              "output_correlation_with_unperturbed": 0.9996028471830816
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0022581699304282665,
+              "output_correlation_with_unperturbed": 0.9987440082605918
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0035012313164770603,
+              "output_correlation_with_unperturbed": 0.997019582214822
+            }
+          }
+        },
+        {
+          "dimension": 3,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0013847588561475277,
+              "output_correlation_with_unperturbed": 0.999237354555181
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0024911486543715,
+              "output_correlation_with_unperturbed": 0.9976273125138758
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0038438276387751102,
+              "output_correlation_with_unperturbed": 0.9945421120241379
+            }
+          }
+        },
+        {
+          "dimension": 4,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0010556243360042572,
+              "output_correlation_with_unperturbed": 0.9998833697981955
+            },
+            "0.5": {
+              "max_abs_output_change": 0.002050303388386965,
+              "output_correlation_with_unperturbed": 0.9994963195235278
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0035580885596573353,
+              "output_correlation_with_unperturbed": 0.9978232873451082
+            }
+          }
+        },
+        {
+          "dimension": 5,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0017007924616336823,
+              "output_correlation_with_unperturbed": 0.9987677089283028
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0031674159690737724,
+              "output_correlation_with_unperturbed": 0.9949977971246574
+            },
+            "1.0": {
+              "max_abs_output_change": 0.004976673983037472,
+              "output_correlation_with_unperturbed": 0.9878685801539697
+            }
+          }
+        },
+        {
+          "dimension": 6,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.001203971914947033,
+              "output_correlation_with_unperturbed": 0.9987973709371062
+            },
+            "0.5": {
+              "max_abs_output_change": 0.002197223249822855,
+              "output_correlation_with_unperturbed": 0.9956246339632524
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0034773959778249264,
+              "output_correlation_with_unperturbed": 0.9880368790078159
+            }
+          }
+        },
+        {
+          "dimension": 7,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0009425180032849312,
+              "output_correlation_with_unperturbed": 0.9996471470799984
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0016428986564278603,
+              "output_correlation_with_unperturbed": 0.9988845090385607
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0025147623382508755,
+              "output_correlation_with_unperturbed": 0.9974783072738611
+            }
+          }
+        },
+        {
+          "dimension": 8,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.00072907330468297,
+              "output_correlation_with_unperturbed": 0.9997942010787121
+            },
+            "0.5": {
+              "max_abs_output_change": 0.001419565174728632,
+              "output_correlation_with_unperturbed": 0.9993400219589939
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0024268068373203278,
+              "output_correlation_with_unperturbed": 0.9983571075994916
+            }
+          }
+        },
+        {
+          "dimension": 9,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.002940058708190918,
+              "output_correlation_with_unperturbed": 0.996090702129285
+            },
+            "0.5": {
+              "max_abs_output_change": 0.00548517145216465,
+              "output_correlation_with_unperturbed": 0.9867239245007178
+            },
+            "1.0": {
+              "max_abs_output_change": 0.008947547525167465,
+              "output_correlation_with_unperturbed": 0.9660694224631774
+            }
+          }
+        },
+        {
+          "dimension": 10,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0032311445102095604,
+              "output_correlation_with_unperturbed": 0.9961473592340389
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0062119425274431705,
+              "output_correlation_with_unperturbed": 0.9849059858370183
+            },
+            "1.0": {
+              "max_abs_output_change": 0.010384528897702694,
+              "output_correlation_with_unperturbed": 0.9536102503342391
+            }
+          }
+        },
+        {
+          "dimension": 11,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0013631833717226982,
+              "output_correlation_with_unperturbed": 0.9995848554758815
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0026447195559740067,
+              "output_correlation_with_unperturbed": 0.9980302505188458
+            },
+            "1.0": {
+              "max_abs_output_change": 0.00458097830414772,
+              "output_correlation_with_unperturbed": 0.9916294031167393
+            }
+          }
+        },
+        {
+          "dimension": 12,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0010147648863494396,
+              "output_correlation_with_unperturbed": 0.9984086529246039
+            },
+            "0.5": {
+              "max_abs_output_change": 0.001958266831934452,
+              "output_correlation_with_unperturbed": 0.9943968320952814
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0033218851312994957,
+              "output_correlation_with_unperturbed": 0.984945322019965
+            }
+          }
+        },
+        {
+          "dimension": 13,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0009863930754363537,
+              "output_correlation_with_unperturbed": 0.9983774928823472
+            },
+            "0.5": {
+              "max_abs_output_change": 0.001769783440977335,
+              "output_correlation_with_unperturbed": 0.9945197090170377
+            },
+            "1.0": {
+              "max_abs_output_change": 0.002735783811658621,
+              "output_correlation_with_unperturbed": 0.9860447278388723
+            }
+          }
+        },
+        {
+          "dimension": 14,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0013296115212142467,
+              "output_correlation_with_unperturbed": 0.9992161915086342
+            },
+            "0.5": {
+              "max_abs_output_change": 0.002562965266406536,
+              "output_correlation_with_unperturbed": 0.9969231856320252
+            },
+            "1.0": {
+              "max_abs_output_change": 0.004295524675399065,
+              "output_correlation_with_unperturbed": 0.9903966706851047
+            }
+          }
+        },
+        {
+          "dimension": 15,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0012419316917657852,
+              "output_correlation_with_unperturbed": 0.9995873886846465
+            },
+            "0.5": {
+              "max_abs_output_change": 0.002254186198115349,
+              "output_correlation_with_unperturbed": 0.9986089076586238
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0035175164230167866,
+              "output_correlation_with_unperturbed": 0.99646230484383
+            }
+          }
+        }
+      ]
+    },
+    "hindi_vs_english_output_correlation": 0.9994189711918277,
+    "max_output_change_at_latent_delta_0_5": 0.0062119425274431705,
+    "pretanh_saturated_fraction": 0.0,
+    "decoder_output_conv_weight_norm": 0.5413086414337158,
+    "decoder_input_conv_weight_norm": 9.237228393554688,
+    "interpretation": "the trained decoder emits a small unsaturated waveform, so latent shifts barely move it; this is a collapsed set of weights, not a saturated output"
+  },
+  "training_allowed": true,
+  "training_allowed_reason": "coefficients equalize the measured encoder gradients and the output tanh is not saturated",
+  "hashes": {
+    "fsq": "7767a299b9ec5173362b25c14f5af013bab9485bda8123fdbdb818884921254d",
+    "c3": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+    "c3d": "47fd9a5cc4a650a1f3ed66c694c59fcdb76922a0343e47f96b6f78762a70750a",
+    "train_manifest": "dbcb3f271f021870c8622e99a0a4b0c4c6680f97012634fd05ab32618831dca2",
+    "eval_manifest": "6b1246bd3f69b972f637eda803bc7fba30fc55a768e034267afff59271e75486"
+  },
+  "gradient_balance_after_training": {
+    "waveform_l1": {
+      "loss_value": 0.0026043847465189174,
+      "weighted_loss_value": 0.35730469040572643,
+      "encoder_grad_norm": 1.806350051296424,
+      "decoder_grad_norm": 27.903480533327702
+    },
+    "log_magnitude": {
+      "loss_value": 7.44950208067894,
+      "weighted_loss_value": 3.5778710693120956,
+      "encoder_grad_norm": 8.166344201254729,
+      "decoder_grad_norm": 33.061186032835025
+    },
+    "spectral_convergence": {
+      "loss_value": 16.404317528009415,
+      "weighted_loss_value": 0.24895859835669398,
+      "encoder_grad_norm": 3.2622392123437374,
+      "decoder_grad_norm": 9.270871996197103
+    },
+    "combined_encoder_grad_norm": 12.859097155555517,
+    "combined_decoder_grad_norm": 55.27237670016515,
+    "encoder_cancellation_ratio": 1.00031078635236,
+    "encoder_effective_norm_ratio_max_over_min": 4.520908998448952,
+    "finite": true
+  },
+  "decoder_responsiveness_after_training": {
+    "perturbation": "add a constant to one raw encoder channel, then pass tanh of that tensor to the decoder",
+    "languages": {
+      "hindi": {
+        "reference": {
+          "mean": -3.459354241689046e-05,
+          "std": 0.013005710664139258,
+          "rms": 0.01300575667127763,
+          "min": -0.047760009765625,
+          "max": 0.071746826171875
+        },
+        "decoder_output": {
+          "mean": -9.873469432951273e-05,
+          "std": 0.0030993797426415027,
+          "rms": 0.0031009520036532085,
+          "min": -0.02094937302172184,
+          "max": 0.049999598413705826
+        },
+        "correlation_with_reference": 0.007629498048784358,
+        "max_output_change_at_latent_delta_0_5": 0.0026414962485432625,
+        "activations": {
+          "input": {
+            "std": 0.10847817361354828,
+            "rms": 0.10849674046039581,
+            "peak": 0.601124107837677,
+            "min": -0.40004944801330566,
+            "max": 0.601124107837677
+          },
+          "block0_smooth": {
+            "std": 0.06967554241418839,
+            "rms": 0.06973366439342499,
+            "peak": 0.4303131401538849,
+            "min": -0.4303131401538849,
+            "max": 0.4251909852027893
+          },
+          "block0_res0": {
+            "std": 0.06979504972696304,
+            "rms": 0.06980003416538239,
+            "peak": 0.41435563564300537,
+            "min": -0.40177276730537415,
+            "max": 0.41435563564300537
+          },
+          "block0_res1": {
+            "std": 0.06993038207292557,
+            "rms": 0.0699475109577179,
+            "peak": 0.4491399824619293,
+            "min": -0.4491399824619293,
+            "max": 0.4267692565917969
+          },
+          "block1_smooth": {
+            "std": 0.0504479743540287,
+            "rms": 0.05050143599510193,
+            "peak": 0.3023627996444702,
+            "min": -0.3000943958759308,
+            "max": 0.3023627996444702
+          },
+          "block1_res0": {
+            "std": 0.07378818094730377,
+            "rms": 0.07439666241407394,
+            "peak": 0.3813837468624115,
+            "min": -0.3813837468624115,
+            "max": 0.34736183285713196
+          },
+          "block1_res1": {
+            "std": 0.08267292380332947,
+            "rms": 0.08269476145505905,
+            "peak": 0.37859100103378296,
+            "min": -0.37859100103378296,
+            "max": 0.34714943170547485
+          },
+          "block2_smooth": {
+            "std": 0.07388372719287872,
+            "rms": 0.07485989481210709,
+            "peak": 0.34906643629074097,
+            "min": -0.2954908311367035,
+            "max": 0.34906643629074097
+          },
+          "block2_res0": {
+            "std": 0.07943203300237656,
+            "rms": 0.0794883742928505,
+            "peak": 0.3755388855934143,
+            "min": -0.3190431296825409,
+            "max": 0.3755388855934143
+          },
+          "block2_res1": {
+            "std": 0.05529456585645676,
+            "rms": 0.055298008024692535,
+            "peak": 0.3110600709915161,
+            "min": -0.3110600709915161,
+            "max": 0.30635857582092285
+          },
+          "block3_smooth": {
+            "std": 0.04338753968477249,
+            "rms": 0.0455656498670578,
+            "peak": 0.21915625035762787,
+            "min": -0.18717212975025177,
+            "max": 0.21915625035762787
+          },
+          "block3_res0": {
+            "std": 0.11669447273015976,
+            "rms": 0.11809618026018143,
+            "peak": 0.3085222840309143,
+            "min": -0.3085222840309143,
+            "max": 0.2537330985069275
+          },
+          "block3_res1": {
+            "std": 0.16347941756248474,
+            "rms": 0.1643403023481369,
+            "peak": 0.38553187251091003,
+            "min": -0.38553187251091003,
+            "max": 0.38403454422950745
+          },
+          "pretanh": {
+            "std": 0.003099535359069705,
+            "rms": 0.0031010571401566267,
+            "peak": 0.0500413253903389,
+            "min": -0.020952438935637474,
+            "max": 0.0500413253903389
+          }
+        },
+        "pretanh_saturated_fraction": 0.0,
+        "channel_count": 16,
+        "largest_channel_at_delta_0_5": {
+          "dimension": 0,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0011425798293203115,
+              "output_correlation_with_unperturbed": 0.9987193604167012
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0026414962485432625,
+              "output_correlation_with_unperturbed": 0.9949389409747544
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0069490885362029076,
+              "output_correlation_with_unperturbed": 0.9773805848462437
+            }
+          }
+        }
+      },
+      "english": {
+        "reference": {
+          "mean": 5.454818407694499e-06,
+          "std": 0.03644935680077464,
+          "rms": 0.036449357208944315,
+          "min": -0.207672119140625,
+          "max": 0.148956298828125
+        },
+        "decoder_output": {
+          "mean": -4.654752295228566e-05,
+          "std": 0.003264470990139629,
+          "rms": 0.003264802829782559,
+          "min": -0.02893642522394657,
+          "max": 0.049999598413705826
+        },
+        "correlation_with_reference": -0.004292000565904884,
+        "max_output_change_at_latent_delta_0_5": 0.0029194531962275505,
+        "activations": {
+          "input": {
+            "std": 0.113264299929142,
+            "rms": 0.11327733099460602,
+            "peak": 0.7965025901794434,
+            "min": -0.5338303446769714,
+            "max": 0.7965025901794434
+          },
+          "block0_smooth": {
+            "std": 0.07269164174795151,
+            "rms": 0.07274746149778366,
+            "peak": 0.5683953166007996,
+            "min": -0.5235322713851929,
+            "max": 0.5683953166007996
+          },
+          "block0_res0": {
+            "std": 0.07289587706327438,
+            "rms": 0.07290059328079224,
+            "peak": 0.6022283434867859,
+            "min": -0.5319599509239197,
+            "max": 0.6022283434867859
+          },
+          "block0_res1": {
+            "std": 0.07270272821187973,
+            "rms": 0.07271895557641983,
+            "peak": 0.6345988512039185,
+            "min": -0.6107882261276245,
+            "max": 0.6345988512039185
+          },
+          "block1_smooth": {
+            "std": 0.05183553323149681,
+            "rms": 0.051889173686504364,
+            "peak": 0.4207853376865387,
+            "min": -0.41499966382980347,
+            "max": 0.4207853376865387
+          },
+          "block1_res0": {
+            "std": 0.07474260032176971,
+            "rms": 0.07534588873386383,
+            "peak": 0.4471684396266937,
+            "min": -0.438890278339386,
+            "max": 0.4471684396266937
+          },
+          "block1_res1": {
+            "std": 0.08401662856340408,
+            "rms": 0.0840386301279068,
+            "peak": 0.503960371017456,
+            "min": -0.502127468585968,
+            "max": 0.503960371017456
+          },
+          "block2_smooth": {
+            "std": 0.07444462925195694,
+            "rms": 0.07540979981422424,
+            "peak": 0.4244614839553833,
+            "min": -0.4244614839553833,
+            "max": 0.40495213866233826
+          },
+          "block2_res0": {
+            "std": 0.0800798162817955,
+            "rms": 0.08013653010129929,
+            "peak": 0.43300682306289673,
+            "min": -0.3396901488304138,
+            "max": 0.43300682306289673
+          },
+          "block2_res1": {
+            "std": 0.05637523904442787,
+            "rms": 0.05637886002659798,
+            "peak": 0.448290079832077,
+            "min": -0.448290079832077,
+            "max": 0.3689972162246704
+          },
+          "block3_smooth": {
+            "std": 0.04359817132353783,
+            "rms": 0.045780520886182785,
+            "peak": 0.2366059571504593,
+            "min": -0.2366059571504593,
+            "max": 0.21307846903800964
+          },
+          "block3_res0": {
+            "std": 0.11681239306926727,
+            "rms": 0.11821872740983963,
+            "peak": 0.3679998815059662,
+            "min": -0.3679998815059662,
+            "max": 0.27668213844299316
+          },
+          "block3_res1": {
+            "std": 0.16343940794467926,
+            "rms": 0.16430476307868958,
+            "peak": 0.4121229648590088,
+            "min": -0.4075281620025635,
+            "max": 0.4121229648590088
+          },
+          "pretanh": {
+            "std": 0.003264723578467965,
+            "rms": 0.003265002043917775,
+            "peak": 0.0500413253903389,
+            "min": -0.028944505378603935,
+            "max": 0.0500413253903389
+          }
+        },
+        "pretanh_saturated_fraction": 0.0,
+        "channel_count": 16,
+        "largest_channel_at_delta_0_5": {
+          "dimension": 0,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0013331789523363113,
+              "output_correlation_with_unperturbed": 0.999128611238562
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0029194531962275505,
+              "output_correlation_with_unperturbed": 0.9958589885965343
+            },
+            "1.0": {
+              "max_abs_output_change": 0.006218350492417812,
+              "output_correlation_with_unperturbed": 0.9756352877865947
+            }
+          }
+        }
+      }
+    },
+    "channel_details": {
+      "hindi": [
+        {
+          "dimension": 0,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0011425798293203115,
+              "output_correlation_with_unperturbed": 0.9987193604167012
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0026414962485432625,
+              "output_correlation_with_unperturbed": 0.9949389409747544
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0069490885362029076,
+              "output_correlation_with_unperturbed": 0.9773805848462437
+            }
+          }
+        },
+        {
+          "dimension": 1,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0005792230367660522,
+              "output_correlation_with_unperturbed": 0.999835872789296
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0011077391682192683,
+              "output_correlation_with_unperturbed": 0.9993495608612668
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0018455785466358066,
+              "output_correlation_with_unperturbed": 0.9978027516402416
+            }
+          }
+        },
+        {
+          "dimension": 2,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0004257740220054984,
+              "output_correlation_with_unperturbed": 0.9999049394759068
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0007928352570161223,
+              "output_correlation_with_unperturbed": 0.9996545035294913
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0012856890680268407,
+              "output_correlation_with_unperturbed": 0.999021207186732
+            }
+          }
+        },
+        {
+          "dimension": 3,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0007213717326521873,
+              "output_correlation_with_unperturbed": 0.9995466174323046
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0013986051781103015,
+              "output_correlation_with_unperturbed": 0.9983254478753729
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0023974296636879444,
+              "output_correlation_with_unperturbed": 0.9952309728653868
+            }
+          }
+        },
+        {
+          "dimension": 4,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0007339360890910029,
+              "output_correlation_with_unperturbed": 0.9997365312804982
+            },
+            "0.5": {
+              "max_abs_output_change": 0.00138619146309793,
+              "output_correlation_with_unperturbed": 0.9989070460087335
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0031174765899777412,
+              "output_correlation_with_unperturbed": 0.9953406542898615
+            }
+          }
+        },
+        {
+          "dimension": 5,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0006746380822733045,
+              "output_correlation_with_unperturbed": 0.9997791813089107
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0012559773167595267,
+              "output_correlation_with_unperturbed": 0.9992052069064359
+            },
+            "1.0": {
+              "max_abs_output_change": 0.002037095371633768,
+              "output_correlation_with_unperturbed": 0.9976417091071005
+            }
+          }
+        },
+        {
+          "dimension": 6,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0007838807068765163,
+              "output_correlation_with_unperturbed": 0.9996915188797789
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0014800985809415579,
+              "output_correlation_with_unperturbed": 0.9989284058506268
+            },
+            "1.0": {
+              "max_abs_output_change": 0.002426691586151719,
+              "output_correlation_with_unperturbed": 0.9971613782812682
+            }
+          }
+        },
+        {
+          "dimension": 7,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0004865620285272598,
+              "output_correlation_with_unperturbed": 0.9998232943701743
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0009293535840697587,
+              "output_correlation_with_unperturbed": 0.9993804013024882
+            },
+            "1.0": {
+              "max_abs_output_change": 0.001553538255393505,
+              "output_correlation_with_unperturbed": 0.9983275815537425
+            }
+          }
+        },
+        {
+          "dimension": 8,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0005773453740403056,
+              "output_correlation_with_unperturbed": 0.9997171563964562
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0010870600817725062,
+              "output_correlation_with_unperturbed": 0.9989700814288698
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0017816809704527259,
+              "output_correlation_with_unperturbed": 0.9970540069664268
+            }
+          }
+        },
+        {
+          "dimension": 9,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0006903177127242088,
+              "output_correlation_with_unperturbed": 0.999778490427865
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0012827669270336628,
+              "output_correlation_with_unperturbed": 0.9990894596418427
+            },
+            "1.0": {
+              "max_abs_output_change": 0.002063808962702751,
+              "output_correlation_with_unperturbed": 0.9960498630469774
+            }
+          }
+        },
+        {
+          "dimension": 10,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0009193589212372899,
+              "output_correlation_with_unperturbed": 0.9993696818225682
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0017088819295167923,
+              "output_correlation_with_unperturbed": 0.9977899107755283
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0028001172468066216,
+              "output_correlation_with_unperturbed": 0.9940692797122344
+            }
+          }
+        },
+        {
+          "dimension": 11,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0005093113286420703,
+              "output_correlation_with_unperturbed": 0.9997561151931978
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0009573205607011914,
+              "output_correlation_with_unperturbed": 0.9991327457583535
+            },
+            "1.0": {
+              "max_abs_output_change": 0.001562361721880734,
+              "output_correlation_with_unperturbed": 0.997583641462824
+            }
+          }
+        },
+        {
+          "dimension": 12,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0005351891741156578,
+              "output_correlation_with_unperturbed": 0.9996759853742125
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0010264813899993896,
+              "output_correlation_with_unperturbed": 0.998867347264131
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0016972400480881333,
+              "output_correlation_with_unperturbed": 0.9969883224250758
+            }
+          }
+        },
+        {
+          "dimension": 13,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0006808075122535229,
+              "output_correlation_with_unperturbed": 0.9997202795976311
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0013090921565890312,
+              "output_correlation_with_unperturbed": 0.9989953172905898
+            },
+            "1.0": {
+              "max_abs_output_change": 0.00219206465408206,
+              "output_correlation_with_unperturbed": 0.997205194117163
+            }
+          }
+        },
+        {
+          "dimension": 14,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0006313786143437028,
+              "output_correlation_with_unperturbed": 0.999843317251607
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0012065988266840577,
+              "output_correlation_with_unperturbed": 0.9993915080456036
+            },
+            "1.0": {
+              "max_abs_output_change": 0.002008899347856641,
+              "output_correlation_with_unperturbed": 0.9980930564279318
+            }
+          }
+        },
+        {
+          "dimension": 15,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.00048008421435952187,
+              "output_correlation_with_unperturbed": 0.9997774928431407
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0009041791781783104,
+              "output_correlation_with_unperturbed": 0.999256226217537
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0014773106668144464,
+              "output_correlation_with_unperturbed": 0.998127471295281
+            }
+          }
+        }
+      ],
+      "english": [
+        {
+          "dimension": 0,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0013331789523363113,
+              "output_correlation_with_unperturbed": 0.999128611238562
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0029194531962275505,
+              "output_correlation_with_unperturbed": 0.9958589885965343
+            },
+            "1.0": {
+              "max_abs_output_change": 0.006218350492417812,
+              "output_correlation_with_unperturbed": 0.9756352877865947
+            }
+          }
+        },
+        {
+          "dimension": 1,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0005792807787656784,
+              "output_correlation_with_unperturbed": 0.9998435556831319
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0011077577946707606,
+              "output_correlation_with_unperturbed": 0.9993680603012118
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0023050601594150066,
+              "output_correlation_with_unperturbed": 0.9977607383790147
+            }
+          }
+        },
+        {
+          "dimension": 2,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0004257740220054984,
+              "output_correlation_with_unperturbed": 0.9999061947431082
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0007928352570161223,
+              "output_correlation_with_unperturbed": 0.9996525725472764
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0012856890680268407,
+              "output_correlation_with_unperturbed": 0.9989790135828501
+            }
+          }
+        },
+        {
+          "dimension": 3,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0007214145734906197,
+              "output_correlation_with_unperturbed": 0.9996961222750455
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0013985902769491076,
+              "output_correlation_with_unperturbed": 0.9988763010095209
+            },
+            "1.0": {
+              "max_abs_output_change": 0.002397578675299883,
+              "output_correlation_with_unperturbed": 0.9967711419897196
+            }
+          }
+        },
+        {
+          "dimension": 4,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0007339360890910029,
+              "output_correlation_with_unperturbed": 0.9997730140491001
+            },
+            "0.5": {
+              "max_abs_output_change": 0.00138619146309793,
+              "output_correlation_with_unperturbed": 0.9990523679124497
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0025483116041868925,
+              "output_correlation_with_unperturbed": 0.9961023390920293
+            }
+          }
+        },
+        {
+          "dimension": 5,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0006746380822733045,
+              "output_correlation_with_unperturbed": 0.9997517226361605
+            },
+            "0.5": {
+              "max_abs_output_change": 0.00127109931781888,
+              "output_correlation_with_unperturbed": 0.9991179309426432
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0021579451858997345,
+              "output_correlation_with_unperturbed": 0.9974816070060001
+            }
+          }
+        },
+        {
+          "dimension": 6,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0007838807068765163,
+              "output_correlation_with_unperturbed": 0.9997011277587508
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0014800985809415579,
+              "output_correlation_with_unperturbed": 0.9989575735324543
+            },
+            "1.0": {
+              "max_abs_output_change": 0.002426691586151719,
+              "output_correlation_with_unperturbed": 0.9972324646412762
+            }
+          }
+        },
+        {
+          "dimension": 7,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0004865620285272598,
+              "output_correlation_with_unperturbed": 0.9998180694659762
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0009293535840697587,
+              "output_correlation_with_unperturbed": 0.9993638101002831
+            },
+            "1.0": {
+              "max_abs_output_change": 0.001553538255393505,
+              "output_correlation_with_unperturbed": 0.9983068032835576
+            }
+          }
+        },
+        {
+          "dimension": 8,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0005773453740403056,
+              "output_correlation_with_unperturbed": 0.9997927572247646
+            },
+            "0.5": {
+              "max_abs_output_change": 0.001095293089747429,
+              "output_correlation_with_unperturbed": 0.9992096500360493
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0021427124738693237,
+              "output_correlation_with_unperturbed": 0.9974753671413855
+            }
+          }
+        },
+        {
+          "dimension": 9,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0006903177127242088,
+              "output_correlation_with_unperturbed": 0.9997832940328337
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0012827669270336628,
+              "output_correlation_with_unperturbed": 0.9991701719238785
+            },
+            "1.0": {
+              "max_abs_output_change": 0.002405392937362194,
+              "output_correlation_with_unperturbed": 0.9966118371988583
+            }
+          }
+        },
+        {
+          "dimension": 10,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.001004811841994524,
+              "output_correlation_with_unperturbed": 0.9994252976827697
+            },
+            "0.5": {
+              "max_abs_output_change": 0.001922430470585823,
+              "output_correlation_with_unperturbed": 0.9979777482672822
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0032648304477334023,
+              "output_correlation_with_unperturbed": 0.9945317494880379
+            }
+          }
+        },
+        {
+          "dimension": 11,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0005093113286420703,
+              "output_correlation_with_unperturbed": 0.999797189590279
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0009573205607011914,
+              "output_correlation_with_unperturbed": 0.9992396010495342
+            },
+            "1.0": {
+              "max_abs_output_change": 0.001958434469997883,
+              "output_correlation_with_unperturbed": 0.9976158112245265
+            }
+          }
+        },
+        {
+          "dimension": 12,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0005415696650743484,
+              "output_correlation_with_unperturbed": 0.9996946070593387
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0010463185608386993,
+              "output_correlation_with_unperturbed": 0.9989251280150013
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0019288863986730576,
+              "output_correlation_with_unperturbed": 0.9971091246871965
+            }
+          }
+        },
+        {
+          "dimension": 13,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0006809900514781475,
+              "output_correlation_with_unperturbed": 0.9997332406669395
+            },
+            "0.5": {
+              "max_abs_output_change": 0.001309386920183897,
+              "output_correlation_with_unperturbed": 0.9990237992207854
+            },
+            "1.0": {
+              "max_abs_output_change": 0.0021927054040133953,
+              "output_correlation_with_unperturbed": 0.9972115070024112
+            }
+          }
+        },
+        {
+          "dimension": 14,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0006313786143437028,
+              "output_correlation_with_unperturbed": 0.9998339547650266
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0012065988266840577,
+              "output_correlation_with_unperturbed": 0.9993325450457231
+            },
+            "1.0": {
+              "max_abs_output_change": 0.002080680802464485,
+              "output_correlation_with_unperturbed": 0.9976126614414575
+            }
+          }
+        },
+        {
+          "dimension": 15,
+          "deltas": {
+            "0.25": {
+              "max_abs_output_change": 0.0004874517326243222,
+              "output_correlation_with_unperturbed": 0.9997519172929169
+            },
+            "0.5": {
+              "max_abs_output_change": 0.0010052749421447515,
+              "output_correlation_with_unperturbed": 0.999101500968915
+            },
+            "1.0": {
+              "max_abs_output_change": 0.00188471341971308,
+              "output_correlation_with_unperturbed": 0.9973938975920267
+            }
+          }
+        }
+      ]
+    },
+    "hindi_vs_english_output_correlation": 0.1234838892845924,
+    "max_output_change_at_latent_delta_0_5": 0.0029194531962275505,
+    "pretanh_saturated_fraction": 0.0,
+    "decoder_output_conv_weight_norm": 0.5407719612121582,
+    "decoder_input_conv_weight_norm": 9.233642578125,
+    "interpretation": "the trained decoder emits a small unsaturated waveform, so latent shifts barely move it; this is a collapsed set of weights, not a saturated output"
+  }
+}

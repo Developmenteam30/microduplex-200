@@ -1,0 +1,13 @@
+sample_id,language,role,path,listener_score
+hindi-00,hindi,source,reports/md003d3/listening/hindi-00-source.wav,
+hindi-00,hindi,unquantized,reports/md003d3/listening/hindi-00-unquantized.wav,
+hindi-00,hindi,quantized,reports/md003d3/listening/hindi-00-quantized.wav,
+hindi-01,hindi,source,reports/md003d3/listening/hindi-01-source.wav,
+hindi-01,hindi,unquantized,reports/md003d3/listening/hindi-01-unquantized.wav,
+hindi-01,hindi,quantized,reports/md003d3/listening/hindi-01-quantized.wav,
+english-00,english,source,reports/md003d3/listening/english-00-source.wav,
+english-00,english,unquantized,reports/md003d3/listening/english-00-unquantized.wav,
+english-00,english,quantized,reports/md003d3/listening/english-00-quantized.wav,
+english-01,english,source,reports/md003d3/listening/english-01-source.wav,
+english-01,english,unquantized,reports/md003d3/listening/english-01-unquantized.wav,
+english-01,english,quantized,reports/md003d3/listening/english-01-quantized.wav,

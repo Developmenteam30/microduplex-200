@@ -1,0 +1,16 @@
+{
+  "stamp_utc": "2026-12-07T07:29:01Z",
+  "package_version": "md015-review-1",
+  "project_status": "PROJECT_HOLD",
+  "hold_modified": false,
+  "training_status": "TRAINING_BLOCKED",
+  "training_authorized": false,
+  "recruitment_authorized": false,
+  "downloads_authorized": false,
+  "option_selected": null,
+  "stored_consent": "md003a2-draft-1",
+  "stored_consent_scope": "md003_codec_research",
+  "stored_consent_approved": false,
+  "proposed_consent": "md015-consent-draft-0",
+  "proposed_consent_approved": false
+}

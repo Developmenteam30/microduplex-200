@@ -1,0 +1,82 @@
+{
+  "checkpoint_bytes": 93171529,
+  "training_performed": false,
+  "desktop_only": true,
+  "adapter_modified": false,
+  "encoder_parameter_bytes": 29703168,
+  "decoder_parameter_bytes": 29704072,
+  "quantizer_parameter_bytes": 0,
+  "quantizer_buffer_bytes": 33685632,
+  "state_dict_bytes": 93092872,
+  "neural_package_bytes": 93171529,
+  "neural_package_limit_bytes": 200000000,
+  "remaining_dialogue_budget_bytes": 106828471,
+  "package_within_200mb": true,
+  "runtime_not_in_neural_budget": [
+    "torch",
+    "numpy",
+    "encodec"
+  ],
+  "smallest_baseline_realtime_chunk_ms": 40,
+  "optimization": {
+    "baseline_threads": 8,
+    "baseline": {
+      "rtf": 0.5738863073750053,
+      "correlation_vs_offline": 0.9999999999996995,
+      "max_abs_vs_offline": 4.773028194904327e-07,
+      "max_abs_vs_offline_worst": 6.277114152908325e-07,
+      "clips": 4
+    },
+    "thread_counts": {
+      "1": {
+        "rtf": 0.5094063907499731,
+        "correlation_vs_offline": 0.9999999999997031,
+        "max_abs_vs_offline": 4.5425258576869965e-07,
+        "max_abs_vs_offline_worst": 6.100162863731384e-07,
+        "clips": 4
+      },
+      "2": {
+        "rtf": 0.394411270874798,
+        "correlation_vs_offline": 0.9999999999996995,
+        "max_abs_vs_offline": 4.773028194904327e-07,
+        "max_abs_vs_offline_worst": 6.277114152908325e-07,
+        "clips": 4
+      },
+      "4": {
+        "rtf": 0.38653028662474753,
+        "correlation_vs_offline": 0.9999999999996995,
+        "max_abs_vs_offline": 4.773028194904327e-07,
+        "max_abs_vs_offline_worst": 6.277114152908325e-07,
+        "clips": 4
+      },
+      "8": {
+        "rtf": 0.5231578904999878,
+        "correlation_vs_offline": 0.9999999999996995,
+        "max_abs_vs_offline": 4.773028194904327e-07,
+        "max_abs_vs_offline_worst": 6.277114152908325e-07,
+        "clips": 4
+      }
+    },
+    "mkldnn": {
+      "available": true,
+      "disabled": {
+        "rtf": 0.4008853645000272,
+        "correlation_vs_offline": 0.9999999999998237,
+        "max_abs_vs_offline": 3.4086406230926514e-07,
+        "max_abs_vs_offline_worst": 5.364418029785156e-07,
+        "clips": 4
+      }
+    },
+    "dynamic_quantization": {
+      "ran": false,
+      "error": "RuntimeError: Only Tensors created explicitly by the user (graph leaves) support the deepcopy protocol at the moment.  If you were attempting to deepcopy a module, this may be because of a torch.nn.utils.weight_norm usage, see https://github.com/pytorch/pytorch/pull/103001",
+      "quality_measured": false
+    },
+    "adapter_allocations_not_rewritten": [
+      "pending numpy concatenate on each push",
+      "new session tensors for convolution and LSTM state",
+      "torch.from_numpy copy into a 1x1xT tensor per drained hop"
+    ]
+  },
+  "int8_quality": "not re-measured; MD-004B naive int8 file was not decoded"
+}

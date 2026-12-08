@@ -1,0 +1,32 @@
+{
+  "stamp_utc": "2026-12-07T08:51:27Z",
+  "verdict": "PROJECT_REACTIVATED_HOLD_REMOVED",
+  "project_status": "PROJECT_ACTIVE",
+  "project_hold": false,
+  "training_blocked": true,
+  "training_authorized": false,
+  "real_training_executed": false,
+  "candidate_c_optimizer_steps": 0,
+  "recruitment_enabled": false,
+  "external_dataset_downloads_enabled": false,
+  "synthetic_testing_enabled": true,
+  "engineering_work_enabled": true,
+  "legal_approval_verified": false,
+  "outstanding_gates": [
+    "G1",
+    "G2",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+  ],
+  "evidence": [
+    "reports/md019_project_status.json",
+    "microduplex/training_gate.py"
+  ],
+  "unknowns": [
+    "The legal approval file is still absent."
+  ]
+}

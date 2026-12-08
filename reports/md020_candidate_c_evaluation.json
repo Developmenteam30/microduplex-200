@@ -1,0 +1,57 @@
+{
+  "stamp_utc": "2026-12-07T09:09:40Z",
+  "trained": false,
+  "natural_speech": false,
+  "optimizer_steps": 0,
+  "timings_cpu": {
+    "150": {
+      "evidence": "MEASURED",
+      "includes_codec": false,
+      "frames": 150,
+      "repeats": 5,
+      "p50_ms": 15.937042000587098,
+      "p95_ms": 17.819041000620928,
+      "p99_ms": 17.819041000620928,
+      "max_ms": 17.819041000620928,
+      "real_time_factor": 0.00796852100029355,
+      "deadline_claim": false,
+      "note": "Dialogue forward only. The 13.333 ms complete-frame test includes EnCodec and was not repeated."
+    },
+    "600": {
+      "evidence": "MEASURED",
+      "includes_codec": false,
+      "frames": 600,
+      "repeats": 5,
+      "p50_ms": 45.27266700097243,
+      "p95_ms": 51.28362500181538,
+      "p99_ms": 51.28362500181538,
+      "max_ms": 51.28362500181538,
+      "real_time_factor": 0.005659083375121554,
+      "deadline_claim": false,
+      "note": "Dialogue forward only. The 13.333 ms complete-frame test includes EnCodec and was not repeated."
+    },
+    "1200": {
+      "evidence": "MEASURED",
+      "includes_codec": false,
+      "frames": 1200,
+      "repeats": 5,
+      "p50_ms": 105.94154100181186,
+      "p95_ms": 124.58804199923179,
+      "p99_ms": 124.58804199923179,
+      "max_ms": 124.58804199923179,
+      "real_time_factor": 0.006621346312613241,
+      "deadline_claim": false,
+      "note": "Dialogue forward only. The 13.333 ms complete-frame test includes EnCodec and was not repeated."
+    }
+  },
+  "peak_rss_bytes": 457949184,
+  "mps_utilization": "NOT_TESTED",
+  "cpu_percent": "NOT_TESTED",
+  "prior_complete_frame_source": "reports/md012_latency_comparison.json",
+  "evidence": "MEASURED",
+  "unknowns": [
+    "No listener scored speech.",
+    "Hindi, English, and Hinglish conversational quality were not tested.",
+    "No phone was measured."
+  ]
+}

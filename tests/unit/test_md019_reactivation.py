@@ -1,0 +1,97 @@
+"""MD-019: the blanket hold is removed. Training stays unauthorized."""
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from microduplex.candidate_c_config import configuration_hash  # noqa: E402
+from microduplex.project_gate import (  # noqa: E402
+    development_allowed,
+    external_downloads_enabled,
+    operation_allowed,
+    project_status,
+    real_dataset_processing_allowed,
+    synthetic_testing_enabled,
+)
+from microduplex.training_gate import TrainingDenied, evaluate, request_training  # noqa: E402
+
+CHECKPOINT = Path.home() / ".cache" / "torch" / "hub" / "checkpoints" / "encodec_24khz-d7cc33bc.th"
+CONFIG_HASH = "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220"
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class Md019ReactivationTests(unittest.TestCase):
+    def test_project_is_active_and_restricted_work_stays_closed(self):
+        os.environ["MD019_AUTHORIZE_TRAINING"] = "1"
+        os.environ["MD019_PROJECT_STATUS"] = "PROJECT_HOLD"
+        status = project_status()
+        self.assertEqual(status["status"], "PROJECT_ACTIVE")
+        self.assertFalse(status["project_hold"])
+        self.assertTrue(development_allowed())
+        self.assertTrue(synthetic_testing_enabled())
+        self.assertTrue(status["engineering_work_enabled"])
+        self.assertFalse(operation_allowed("recruitment"))
+        self.assertFalse(operation_allowed("recording_ingestion"))
+        self.assertFalse(operation_allowed("dataset_acceptance"))
+        self.assertFalse(operation_allowed("md003b_training"))
+        self.assertFalse(external_downloads_enabled())
+        self.assertFalse(real_dataset_processing_allowed())
+        self.assertFalse(status["training_allowed"])
+        self.assertTrue(all(item["complete"] is False for item in status["blockers"]))
+        report = evaluate(ROOT)
+        self.assertEqual(report["decision"], "DENY")
+        self.assertEqual(report["project_status"], "PROJECT_ACTIVE")
+        self.assertFalse(report["training_authorized"])
+        self.assertFalse(report["bypass_accepted"])
+        passed = {row["id"]: row["passed"] for row in report["gates"]}
+        self.assertEqual(passed["G3"], True)
+        for gate_id in ("G1", "G2", "G4", "G5", "G6", "G7", "G8", "G9"):
+            self.assertIs(passed[gate_id], False)
+        with self.assertRaises(TrainingDenied):
+            request_training(ROOT)
+        self.assertEqual(configuration_hash(), CONFIG_HASH)
+        self.assertEqual(_sha(ROOT / "microduplex" / "dialogue_d1.py"), "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa")
+        self.assertEqual(_sha(ROOT / "microduplex" / "encodec_stream.py"), "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953")
+        self.assertEqual(_sha(CHECKPOINT), "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf")
+        verdict = json.loads((ROOT / "reports" / "md019_final_verdict.json").read_text(encoding="utf-8"))
+        self.assertEqual(verdict["verdict"], "PROJECT_REACTIVATED_HOLD_REMOVED")
+        self.assertEqual(verdict["candidate_c_optimizer_steps"], 0)
+        self.assertNotIn("optimizer.step", (ROOT / "scripts" / "md019_status.py").read_text(encoding="utf-8"))
+
+    def test_development_commands_are_not_rejected_for_the_hold(self):
+        historical = _sha(ROOT / "reports" / "md003a5_project_status.json")
+        held = subprocess.run(
+            [sys.executable, "scripts/report_project_hold.py"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(held.returncode, 0, held.stderr)
+        self.assertIn("PROJECT_ACTIVE", held.stdout)
+        self.assertEqual(_sha(ROOT / "reports" / "md003a5_project_status.json"), historical)
+        refused = subprocess.run(
+            [sys.executable, "scripts/train_codec.py", "--data", "datasets", "--steps", "1", "--report", "reports/md019_not_a_run.json"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(refused.returncode, 2)
+        self.assertIn("not authorized", refused.stderr)
+        self.assertNotIn("PROJECT_HOLD", refused.stderr)
+        self.assertFalse((ROOT / "reports" / "md019_not_a_run.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

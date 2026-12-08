@@ -1,0 +1,6 @@
+LibriSpeech train-clean-100 was not downloaded.
+
+Licence line recorded from https://www.openslr.org/resources/12/info.txt :
+license: CC BY 4.0
+
+The same file lists train-clean-100.tar.gz, and also original LibriVox mp3 files and Project Gutenberg texts. None of those archives were fetched.

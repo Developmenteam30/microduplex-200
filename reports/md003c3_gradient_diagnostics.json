@@ -1,0 +1,740 @@
+{
+  "checkpoints_unchanged": true,
+  "training_performed": false,
+  "hashes": {
+    "c3": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+    "c3d": "47fd9a5cc4a650a1f3ed66c694c59fcdb76922a0343e47f96b6f78762a70750a"
+  },
+  "precision": "float32",
+  "mixed_precision": false,
+  "gradient_clipping": null,
+  "optimizer": {
+    "name": "adam",
+    "learning_rate": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0.0
+  },
+  "quantizer": {
+    "type": "residual vector quantization",
+    "embedding_update": "gradient",
+    "ema": null,
+    "codebooks": 4,
+    "entries_per_codebook": 1024,
+    "embedding_dimension": 128,
+    "encoder_output": "[batch, 128, frames]",
+    "initialization": "uniform(-1/1024, 1/1024)",
+    "distance": "squared Euclidean, argmin",
+    "straight_through": "latent + (quantized - latent).detach()",
+    "codebook_loss": "mse(chosen, residual.detach())",
+    "commitment_loss": "0.25 * mse(residual, chosen.detach())"
+  },
+  "models": {
+    "c3": {
+      "summary": {
+        "reconstruction_encoder_grad_norm": 0.00671288327091038,
+        "codebook_encoder_grad_norm": 0.0,
+        "commitment_encoder_grad_norm": 0.004529484446317052,
+        "reconstruction_codebook0_rows": 0.0,
+        "codebook_loss_codebook0_rows": 1.0,
+        "commitment_codebook0_rows": 0.0
+      },
+      "records": [
+        {
+          "language": "hindi",
+          "reconstruction_loss": 0.005250165704637766,
+          "codebook_loss": 0.0004642754211090505,
+          "commitment_loss": 0.00011606885527726263,
+          "reconstruction_gradients": {
+            "encoder_grad_norm": 0.007050751607854702,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          },
+          "codebook_gradients": {
+            "encoder_grad_norm": 0.0,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0015737178036943078,
+                "rows_with_gradient": 1,
+                "max_row_grad_norm": 0.0015737178036943078
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0010340571170672774,
+                "rows_with_gradient": 3,
+                "max_row_grad_norm": 0.000705002632457763
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0008431698079220951,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.000558779458515346
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0008042090339586139,
+                "rows_with_gradient": 3,
+                "max_row_grad_norm": 0.0007275248062796891
+              }
+            ]
+          },
+          "commitment_gradients": {
+            "encoder_grad_norm": 0.004530776966624263,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          }
+        },
+        {
+          "language": "hindi",
+          "reconstruction_loss": 0.006785877980291843,
+          "codebook_loss": 0.000463354866951704,
+          "commitment_loss": 0.00011583872401388362,
+          "reconstruction_gradients": {
+            "encoder_grad_norm": 0.005710734420758712,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          },
+          "codebook_gradients": {
+            "encoder_grad_norm": 0.0,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0015725403791293502,
+                "rows_with_gradient": 1,
+                "max_row_grad_norm": 0.0015725403791293502
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0010331979719921947,
+                "rows_with_gradient": 3,
+                "max_row_grad_norm": 0.0007039679330773652
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.000842271139845252,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.0005577689153142273
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0008019720553420484,
+                "rows_with_gradient": 3,
+                "max_row_grad_norm": 0.0007252136128954589
+              }
+            ]
+          },
+          "commitment_gradients": {
+            "encoder_grad_norm": 0.0045260781369805695,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          }
+        },
+        {
+          "language": "english",
+          "reconstruction_loss": 0.005202346481382847,
+          "codebook_loss": 0.00046430769725702703,
+          "commitment_loss": 0.00011607692431425676,
+          "reconstruction_gradients": {
+            "encoder_grad_norm": 0.007037700819049638,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          },
+          "codebook_gradients": {
+            "encoder_grad_norm": 0.0,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.001573643065057695,
+                "rows_with_gradient": 1,
+                "max_row_grad_norm": 0.001573643065057695
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0010340629378333688,
+                "rows_with_gradient": 3,
+                "max_row_grad_norm": 0.0007049193372949958
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0008431884925812483,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.000558718980755657
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0008043189300224185,
+                "rows_with_gradient": 3,
+                "max_row_grad_norm": 0.0007276199758052826
+              }
+            ]
+          },
+          "commitment_gradients": {
+            "encoder_grad_norm": 0.004530574093980472,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          }
+        },
+        {
+          "language": "english",
+          "reconstruction_loss": 0.005205169320106506,
+          "codebook_loss": 0.00046429518260993063,
+          "commitment_loss": 0.00011607380292844027,
+          "reconstruction_gradients": {
+            "encoder_grad_norm": 0.00705234623597847,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          },
+          "codebook_gradients": {
+            "encoder_grad_norm": 0.0,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.001573633519001305,
+                "rows_with_gradient": 1,
+                "max_row_grad_norm": 0.001573633519001305
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0010340505978092551,
+                "rows_with_gradient": 3,
+                "max_row_grad_norm": 0.00070493872044608
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0008431666647084057,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.0005587287596426904
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0008042960544116795,
+                "rows_with_gradient": 3,
+                "max_row_grad_norm": 0.0007275963434949517
+              }
+            ]
+          },
+          "commitment_gradients": {
+            "encoder_grad_norm": 0.004530508587682906,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "c3d": {
+      "summary": {
+        "reconstruction_encoder_grad_norm": 60.0475134636299,
+        "codebook_encoder_grad_norm": 0.0,
+        "commitment_encoder_grad_norm": 2.52319913076055,
+        "reconstruction_codebook0_rows": 0.0,
+        "codebook_loss_codebook0_rows": 4.0,
+        "commitment_codebook0_rows": 0.0
+      },
+      "records": [
+        {
+          "language": "hindi",
+          "reconstruction_loss": 0.2645464241504669,
+          "codebook_loss": 0.09850192815065384,
+          "commitment_loss": 0.02462548203766346,
+          "reconstruction_gradients": {
+            "encoder_grad_norm": 60.23946196830025,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          },
+          "codebook_gradients": {
+            "encoder_grad_norm": 0.0,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0156853087246418,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.013374398462474346
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.013718395493924618,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.011655502952635288
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.01636032573878765,
+                "rows_with_gradient": 3,
+                "max_row_grad_norm": 0.016183506697416306
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.012883331626653671,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.010952441021800041
+              }
+            ]
+          },
+          "commitment_gradients": {
+            "encoder_grad_norm": 2.523060249728888,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          }
+        },
+        {
+          "language": "hindi",
+          "reconstruction_loss": 0.26461508870124817,
+          "codebook_loss": 0.09854106605052948,
+          "commitment_loss": 0.02463526651263237,
+          "reconstruction_gradients": {
+            "encoder_grad_norm": 59.730375685348825,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          },
+          "codebook_gradients": {
+            "encoder_grad_norm": 0.0,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.015688564628362656,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.013377098366618156
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.013721422292292118,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.011657978408038616
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.01636357046663761,
+                "rows_with_gradient": 3,
+                "max_row_grad_norm": 0.016186654567718506
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.012885616160929203,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.01095452532172203
+              }
+            ]
+          },
+          "commitment_gradients": {
+            "encoder_grad_norm": 2.524184052938261,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          }
+        },
+        {
+          "language": "english",
+          "reconstruction_loss": 0.2645514905452728,
+          "codebook_loss": 0.09849105775356293,
+          "commitment_loss": 0.024622762575745583,
+          "reconstruction_gradients": {
+            "encoder_grad_norm": 60.08524472049702,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          },
+          "codebook_gradients": {
+            "encoder_grad_norm": 0.0,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.01568436622619629,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.013373610563576221
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.013717561960220337,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.011654832400381565
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.016359485685825348,
+                "rows_with_gradient": 3,
+                "max_row_grad_norm": 0.016182688996195793
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.012882709503173828,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.01095188595354557
+              }
+            ]
+          },
+          "commitment_gradients": {
+            "encoder_grad_norm": 2.522738160320867,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          }
+        },
+        {
+          "language": "english",
+          "reconstruction_loss": 0.26455000042915344,
+          "codebook_loss": 0.09849397838115692,
+          "commitment_loss": 0.02462349832057953,
+          "reconstruction_gradients": {
+            "encoder_grad_norm": 60.13497148037351,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          },
+          "codebook_gradients": {
+            "encoder_grad_norm": 0.0,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.015684662386775017,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.01337385457009077
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.013717768713831902,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.011654972098767757
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.016359666362404823,
+                "rows_with_gradient": 3,
+                "max_row_grad_norm": 0.01618286222219467
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.01288286130875349,
+                "rows_with_gradient": 4,
+                "max_row_grad_norm": 0.010952004231512547
+              }
+            ]
+          },
+          "commitment_gradients": {
+            "encoder_grad_norm": 2.5228140600541837,
+            "codebooks": [
+              {
+                "codebook": 0,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 1,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 2,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              },
+              {
+                "codebook": 3,
+                "grad_norm": 0.0,
+                "rows_with_gradient": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

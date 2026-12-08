@@ -1,0 +1,47 @@
+expected_sample_rate: 24000
+languages:
+  - hindi
+  - english
+  - hinglish
+splits:
+  - train
+  - validation
+  - test
+consent_required: approved
+full_duplex_rule: "Sequential ASR followed by TTS is not full-duplex."
+scenarios:
+  - id: A
+    name: simultaneous_input_and_output
+    metrics:
+      - streams_overlap_in_time
+  - id: B
+    name: user_interruption
+    metrics:
+      - detection_time_seconds
+      - time_to_yield_seconds
+      - response_appropriate
+  - id: C
+    name: backchannels
+    metrics:
+      - backchannel_present
+      - user_turn_continues
+  - id: D
+    name: overlapping_speech
+    metrics:
+      - overlap_duration_seconds
+  - id: E
+    name: turn_yielding
+    metrics:
+      - yield_time_seconds
+      - continued_over_user
+  - id: F
+    name: language_switching
+    conditions:
+      - hindi
+      - english
+      - hinglish
+      - hindi_to_english
+      - english_to_hindi
+      - mid_sentence_code_switch
+package_limit_bytes: 200000000
+metrics_default_status: not_measured

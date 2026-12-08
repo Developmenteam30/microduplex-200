@@ -1,0 +1,38 @@
+{
+  "stamp_utc": "2026-12-07T08:31:39Z",
+  "independently_verified": false,
+  "approval_reference": null,
+  "approval_date": null,
+  "approving_body": null,
+  "document_path": null,
+  "document_sha256": null,
+  "stored_consent_version": "md003a2-draft-1",
+  "stored_consent_approved": false,
+  "legal_review_completed": false,
+  "proposed_consent": "md015-consent-draft-0",
+  "proposed_consent_is_approval": false,
+  "coverage": {
+    "two_channel_recording": "not_in_evidence",
+    "hindi_english_hinglish": "not_in_evidence",
+    "commercial_companion_training": "not_in_evidence",
+    "transcription_and_diarization": "not_in_evidence",
+    "overlap_interruption_backchannel": "not_in_evidence",
+    "checkpoints": "not_in_evidence",
+    "evaluation": "not_in_evidence",
+    "commercial_distribution": "not_in_evidence",
+    "retention_and_deletion": "not_in_evidence",
+    "withdrawal": "not_in_evidence",
+    "derived_datasets_and_trained_models": "not_in_evidence",
+    "international_processing": "not_in_evidence"
+  },
+  "requested_location": "Place the approval document in the repository, or name its path. A statement that approval happened is not the document.",
+  "unknowns": [
+    "No legal-approval file, date, approving body, or signature is stored."
+  ],
+  "evidence": [
+    "datasets/collection/consent_review.json",
+    "docs/MD015_REVISED_CONSENT_DRAFT.md",
+    "docs/MD015_APPROVAL_MATRIX.md",
+    "reports/md003a4_approval_status.json"
+  ]
+}

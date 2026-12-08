@@ -1,0 +1,13 @@
+{
+  "stamp_utc": "2026-12-07T09:09:40Z",
+  "hindi": "NOT_TESTED",
+  "english": "NOT_TESTED",
+  "hinglish": "NOT_TESTED",
+  "reason": "Untrained weights and no labeled conversational set were used.",
+  "fleurs_used_for_training": false,
+  "evidence": "NOT_TESTED",
+  "unknowns": [
+    "No listener scored speech.",
+    "Hindi, English, and Hinglish conversational quality were not tested."
+  ]
+}

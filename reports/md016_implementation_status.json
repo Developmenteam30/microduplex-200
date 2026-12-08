@@ -1,0 +1,33 @@
+{
+  "stamp_utc": "2026-12-07T07:45:35Z",
+  "hyperparameters": {
+    "seed": 20261207,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "grad_accumulation_steps": 1,
+    "mixed_precision": false,
+    "mixed_precision_reason": "FP16 was not verified safe for this stack in MD-011.",
+    "scheduler": "constant",
+    "early_stopping_patience": null,
+    "device_preference": "cpu",
+    "mps_assumed_faster": false
+  },
+  "technical": {
+    "kind": "technical_interface",
+    "parameter_count": 3982720,
+    "package_bytes": 109102409,
+    "frame_deadline_ms": 13.333,
+    "deadline_weakened": false,
+    "latency_source": "MD-012 Mac measurements remain the inference reference; this milestone did not replace them"
+  },
+  "package_remaining_bytes": 90897591,
+  "separation": {
+    "pipeline_tests": "synthetic fixtures",
+    "model_inference_tests": "MD-012 timings, not repeated as a quality claim",
+    "audio_quality_tests": "not scored",
+    "conversational_quality_tests": "not scored",
+    "real_device_validation": "not measured"
+  },
+  "distillation_enabled": false
+}

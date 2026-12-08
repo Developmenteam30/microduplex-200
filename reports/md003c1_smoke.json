@@ -1,0 +1,19 @@
+{
+  "experiment": "c3c",
+  "smoke": true,
+  "steps": 2,
+  "objective": {
+    "objective": "spectral",
+    "balanced": true
+  },
+  "seed": 20261202,
+  "source_checkpoint": "checkpoints/md003b3/c3/best.pt",
+  "source_sha256": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+  "source_unchanged": true,
+  "saved_checkpoint": "checkpoints/md003c1/c3c/best.pt",
+  "saved_sha256": "583f4155ed37852099d106eef0e859c30867b5e5042681fdb63e9928dfcf3598",
+  "original_overwritten": false,
+  "codec_frozen": false,
+  "peak_rss_bytes": 1307865088,
+  "caps_changed": false
+}

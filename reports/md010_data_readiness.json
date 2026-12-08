@@ -1,0 +1,65 @@
+{
+  "verdict": "TRAINING_BLOCKED",
+  "fleurs_train": {
+    "present": true,
+    "rows": 4722,
+    "counts": {
+      "english|train|usable=False": 352,
+      "english|train|usable=True": 2250,
+      "hindi|train|usable=False": 285,
+      "hindi|train|usable=True": 1835
+    },
+    "duration_seconds": {
+      "english|train": 23255.866,
+      "hindi|train": 20608.244
+    },
+    "hinglish_rows": 0
+  },
+  "fleurs_eval": {
+    "present": true,
+    "rows": 1698,
+    "counts": {
+      "english|test|usable=False": 476,
+      "english|test|usable=True": 171,
+      "english|validation|usable=False": 286,
+      "english|validation|usable=True": 108,
+      "hindi|test|usable=False": 38,
+      "hindi|test|usable=True": 380,
+      "hindi|validation|usable=False": 35,
+      "hindi|validation|usable=True": 204
+    },
+    "duration_seconds": {
+      "english|test": 1990.013,
+      "english|validation": 1224.235,
+      "hindi|test": 4364.084,
+      "hindi|validation": 2198.511
+    },
+    "hinglish_rows": 0
+  },
+  "processed_wavs": 6420,
+  "licence_record_present": true,
+  "consent_approved": false,
+  "consent_version": "md003a2-draft-1",
+  "usable_minutes_record": {
+    "hindi": 0.0,
+    "english": 0.0,
+    "hinglish": 0.0
+  },
+  "usable_recordings": 0,
+  "recruitment_started": false,
+  "matrix": {
+    "fleurs_hindi_read_speech": "PARTIAL",
+    "fleurs_english_read_speech": "PARTIAL",
+    "hinglish_conversational": "BLOCKED",
+    "consented_recordings": "BLOCKED",
+    "two_channel_shared_clock": "BLOCKED",
+    "overlap_labels": "BLOCKED",
+    "interruption_labels": "BLOCKED",
+    "backchannel_labels": "BLOCKED",
+    "teacher_checkpoint": "BLOCKED",
+    "project_hold": "BLOCKED"
+  },
+  "joint_training_rows": 0,
+  "note": "FLEURS counts are read-speech rows already on disk. They are not duplex labels and were not downloaded by this run.",
+  "leak_probe_rejected_shared_speaker": true
+}

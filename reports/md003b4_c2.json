@@ -1,0 +1,183 @@
+{
+  "experiment_id": "MD-003B4",
+  "variant": "c2",
+  "checkpoint": "checkpoints/md003b3/c2/best.pt",
+  "checkpoint_step": 400,
+  "checkpoint_seed": 20261202,
+  "training_steps_completed": 500,
+  "checkpoint_modified": false,
+  "codec_frozen": false,
+  "training_run": false,
+  "dataset_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "manifests": {
+    "train": "datasets/external/fleurs/manifest.jsonl",
+    "train_sha256": "dbcb3f271f021870c8622e99a0a4b0c4c6680f97012634fd05ab32618831dca2",
+    "evaluation": "datasets/external/fleurs/eval_manifest.jsonl",
+    "evaluation_sha256": "6b1246bd3f69b972f637eda803bc7fba30fc55a768e034267afff59271e75486"
+  },
+  "accepted_counts": {
+    "train": 4085,
+    "validation": 312,
+    "test": 551
+  },
+  "evaluation_split": "validation",
+  "test_used": false,
+  "participant_status": "PROJECT_HOLD",
+  "participant_training_allowed": false,
+  "seed": 20261202,
+  "software": {
+    "python": "3.12.13",
+    "platform": "macOS-26.5.2-x86_64-i386-64bit",
+    "machine": "x86_64",
+    "torch": "2.2.2",
+    "numpy": "1.26.4",
+    "pystoi": "0.4.1",
+    "scipy": "1.13.1"
+  },
+  "hardware": {
+    "device": "cpu",
+    "note": "Desktop CPU measurement. Not Android or iOS."
+  },
+  "window": "up to 16 frames (30720 samples, 1.28 s) from the start of each accepted validation file",
+  "snr_definition": "10 log10 of reference energy over unscaled zero-lag error energy",
+  "pesq": {
+    "status": "not_used",
+    "reason": "No PESQ implementation checked here supports 24 kHz codec audio."
+  },
+  "metrics": {
+    "hindi": {
+      "clips": 204,
+      "snr_db": -9.640972344687107,
+      "log_spectral_distance": 5.671332830307531,
+      "spectral_convergence": 8.019465734853464,
+      "waveform_l1": 0.07550153388853918,
+      "duration_seconds": 1.28,
+      "alignment_mismatches": 0,
+      "median_abs_lag_samples": 110.5,
+      "stoi": 0.14692173670596656,
+      "estoi": 0.007841444780828183,
+      "stoi_valid_clips": 194,
+      "stoi_status": "valid"
+    },
+    "english": {
+      "clips": 108,
+      "snr_db": -8.307179224953067,
+      "log_spectral_distance": 6.251475148730808,
+      "spectral_convergence": 17.824354498474687,
+      "waveform_l1": 0.08076085322048095,
+      "duration_seconds": 1.28,
+      "alignment_mismatches": 0,
+      "median_abs_lag_samples": 88.0,
+      "stoi": 0.24136389596739422,
+      "estoi": 0.024237209021059067,
+      "stoi_valid_clips": 99,
+      "stoi_status": "valid"
+    }
+  },
+  "snr_audit": {
+    "hindi": {
+      "window_7680_snr_db": -26.997162467285737,
+      "reference_rms": 0.014164414180447194,
+      "reconstruction_rms": 0.0661248606909887,
+      "optimal_scale": -0.0027636655430361193,
+      "diagnostic_scaled_snr_db": 0.06204224619673076,
+      "reported_value_uses_scaling": false
+    },
+    "english": {
+      "window_7680_snr_db": -33.1708709081579,
+      "reference_rms": 0.014844323379397449,
+      "reconstruction_rms": 0.06612460975233476,
+      "optimal_scale": -7.114311332622605e-05,
+      "diagnostic_scaled_snr_db": 0.0034076314795791008,
+      "reported_value_uses_scaling": false
+    }
+  },
+  "language_signal_levels": {
+    "hindi": {
+      "reference_rms": 0.042205823369694674,
+      "reconstruction_rms": 0.0677752279374499,
+      "quiet_reference_fraction": 0.10294117647058823
+    },
+    "english": {
+      "reference_rms": 0.05671775309624399,
+      "reconstruction_rms": 0.06777605434039595,
+      "quiet_reference_fraction": 0.12037037037037036
+    }
+  },
+  "streaming": {
+    "clips": [
+      {
+        "language": "hindi",
+        "max_abs_difference": 0.00044687092304229736,
+        "mean_abs_difference": 0.00011923451529582962,
+        "first_frame_seconds": 0.2835459999914747,
+        "stream_seconds": 1.2571632500039414,
+        "audio_seconds": 0.32,
+        "real_time_factor": 3.9286351562623167,
+        "per_frame_seconds": 0.31429081250098534
+      },
+      {
+        "language": "hindi",
+        "max_abs_difference": 0.00044690072536468506,
+        "mean_abs_difference": 0.00011923474812647328,
+        "first_frame_seconds": 0.2506320410175249,
+        "stream_seconds": 1.2248858750099316,
+        "audio_seconds": 0.32,
+        "real_time_factor": 3.8277683594060363,
+        "per_frame_seconds": 0.3062214687524829
+      },
+      {
+        "language": "english",
+        "max_abs_difference": 0.00044690072536468506,
+        "mean_abs_difference": 0.00011923425336135551,
+        "first_frame_seconds": 0.27779233298497275,
+        "stream_seconds": 1.1960851670010015,
+        "audio_seconds": 0.32,
+        "real_time_factor": 3.73776614687813,
+        "per_frame_seconds": 0.2990212917502504
+      },
+      {
+        "language": "english",
+        "max_abs_difference": 0.0004467889666557312,
+        "mean_abs_difference": 0.00011923427518922836,
+        "first_frame_seconds": 0.25153304199920967,
+        "stream_seconds": 1.1790695000090636,
+        "audio_seconds": 0.32,
+        "real_time_factor": 3.684592187528324,
+        "per_frame_seconds": 0.2947673750022659
+      }
+    ],
+    "max_abs_difference": 0.00044690072536468506,
+    "mean_real_time_factor": 3.7946904625187017,
+    "mean_first_frame_seconds": 0.2658758539982955,
+    "host": "desktop CPU, not a phone",
+    "full_duplex": false
+  },
+  "runtime": {
+    "load_seconds": 0.4906566250137985,
+    "validation_wall_seconds": 278.7474162079743,
+    "cpu_seconds": 1818.153349,
+    "cpu_utilization": 6.522583684303894,
+    "peak_rss_bytes": 914690048,
+    "host": "desktop CPU, not a phone"
+  },
+  "package": {
+    "int8_path": "reports/md003b4_c2.int8.pt",
+    "int8_bytes": 39844050,
+    "int8_sha256": "625251d2707c4744a3384d0415a1131f01cf4648eee0b1a220ccb75a63faf5b8",
+    "previous_int8_sha256": "60569e0e595566ea3978f352de92b392c075f0c6c79c1f20239a535b0126fb87",
+    "matches_previous_export": false,
+    "encoder_params": 19627562,
+    "decoder_params": 19627435,
+    "quantizer_params": 524288,
+    "codebooks_included": true,
+    "separate_tokenizer": false,
+    "caps_changed": false,
+    "int8_tensor_values_match_previous_export": true,
+    "file_hash_differs_because_torch_save_is_not_byte_stable": true
+  },
+  "human_listening_scored": false,
+  "hinglish_evaluated": false,
+  "full_duplex_evaluated": false,
+  "mobile_evaluated": false
+}

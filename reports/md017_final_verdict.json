@@ -1,0 +1,13 @@
+{
+  "stamp_utc": "2026-12-07T08:09:39Z",
+  "verdict": "EXPERIMENT_DESIGN_READY_WITH_WARNINGS",
+  "project_status": "PROJECT_HOLD",
+  "training_status": "TRAINING_BLOCKED",
+  "training_authorized": false,
+  "real_training_executed": false,
+  "recruitment_enabled": false,
+  "external_dataset_downloads_enabled": false,
+  "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+  "yaml_modified": false,
+  "reason": "The first-run plan is written. Hyperparameters are unvalidated, the epoch time is extrapolated from one batch-1 backward, and the hour targets are planning assumptions. The authorization gate still denies training."
+}

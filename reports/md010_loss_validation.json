@@ -1,0 +1,31 @@
+{
+  "verdict": "TRAINING_BLOCKED",
+  "source": "synthetic",
+  "sequence_hidden_max_abs": 1.4901161193847656e-08,
+  "sequence_matches_cached_step": true,
+  "backward_parameters_changed": 0,
+  "optimizer_step": false,
+  "mimi_ids_rejected": true,
+  "teacher_frames_per_encodec_span": 6,
+  "distill_default_weight": 0.0,
+  "codebook_weights_unnormalized": [
+    8.0,
+    7.0,
+    6.0,
+    5.0,
+    4.0,
+    3.0,
+    2.0,
+    1.0
+  ],
+  "term_weights": {
+    "codes": 1.0,
+    "user_activity": 0.2,
+    "companion_activity": 0.2,
+    "turn": 0.2,
+    "distill": 0.0
+  },
+  "checkpoint_roundtrip": true,
+  "checkpoint_left_in_repo": false,
+  "parameter_count": 26114816
+}

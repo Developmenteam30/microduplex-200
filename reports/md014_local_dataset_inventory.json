@@ -1,0 +1,37 @@
+{
+  "stamp_utc": "2026-12-07T07:22:24Z",
+  "downloaded_this_milestone": false,
+  "datasets": [
+    {
+      "id": "fleurs-local",
+      "classification": "READ_SPEECH",
+      "rows_train": 4722,
+      "rows_eval": 1698,
+      "usable_seconds": 53640.953,
+      "usable_hours": 14.900264722222223,
+      "hinglish_rows": 0,
+      "processed_wavs": 6420,
+      "conversational_rows": 0,
+      "channels": 1,
+      "approved_for_conversational_training": false
+    },
+    {
+      "id": "librispeech-en",
+      "classification": "READ_SPEECH",
+      "present": false,
+      "marker": "datasets/external/librispeech/en/NOT_DOWNLOADED.txt",
+      "approved_for_conversational_training": false
+    },
+    {
+      "id": "collection-recordings",
+      "classification": "UNKNOWN",
+      "recordings": 0,
+      "approved_for_conversational_training": false
+    }
+  ],
+  "conversational_two_channel_seconds": 0,
+  "overlap_annotations": 0,
+  "interruption_annotations": 0,
+  "backchannel_annotations": 0,
+  "hinglish_conversational_rows": 0
+}

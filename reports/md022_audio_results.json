@@ -1,0 +1,325 @@
+{
+  "stamp_utc": "2026-12-07T11:28:02Z",
+  "machine": "MacBookAir10,1",
+  "cpu": "Apple M1",
+  "os": "macOS 26.5.2",
+  "audio_api": "AudioToolbox AudioQueue",
+  "tests": {
+    "stall": {
+      "main_thread_pause_ms": 120,
+      "main_thread_depth_before": 4,
+      "main_thread_underruns": 6,
+      "filler_thread_main_pause_ms": 200,
+      "filler_thread_underruns": 0
+    },
+    "A_baseline_5min": {
+      "mode": "main",
+      "buffer_ms": 13.333,
+      "elapsed_seconds": 300.03750379199846,
+      "input_chunks": 22508,
+      "input_drops": 0,
+      "input_overruns": 0,
+      "output_callbacks": 22502,
+      "output_underruns": 1,
+      "underrun_percent": 0.0044440494178295264,
+      "late_output_callbacks": 1,
+      "output_gap": {
+        "n": 22501,
+        "p50_ms": 10.6894580021617,
+        "p95_ms": 21.391999998741085,
+        "p99_ms": 21.465290999913123,
+        "max_ms": 44.16391699851374
+      },
+      "output_gap_max_ms": 44.16391699851374,
+      "output_callback": {
+        "n": 22502,
+        "p50_ms": 0.08958300168160349,
+        "p95_ms": 0.1634580003155861,
+        "p99_ms": 0.4791249994013924,
+        "max_ms": 9.908375002851244
+      },
+      "input_callback": {
+        "n": 22503,
+        "p50_ms": 0.1387920019624289,
+        "p95_ms": 0.49779199980548583,
+        "p99_ms": 0.604666998697212,
+        "max_ms": 12.70858399948338
+      },
+      "max_input_depth": 7,
+      "max_output_depth": 5,
+      "seconds_with_underruns": 1,
+      "max_underruns_in_one_second": 1,
+      "cpu_percent": {
+        "n": 300,
+        "p50": 5.5,
+        "p95": 9.2,
+        "max": 9.7
+      },
+      "rss_bytes": {
+        "start": 190496768,
+        "end": 195346432,
+        "max": 195346432
+      }
+    },
+    "buffer_sweep": [
+      {
+        "mode": "filler",
+        "buffer_ms": 5.0,
+        "elapsed_seconds": 45.03973491600118,
+        "input_chunks": 3383,
+        "input_drops": 0,
+        "input_overruns": 0,
+        "output_callbacks": 9007,
+        "output_underruns": 0,
+        "underrun_percent": 0.0,
+        "late_output_callbacks": 43,
+        "output_gap": {
+          "n": 9006,
+          "p50_ms": 0.17070800095098093,
+          "p95_ms": 10.627832998579834,
+          "p99_ms": 10.707665998779703,
+          "max_ms": 20.73450000170851
+        },
+        "output_gap_max_ms": 20.73450000170851,
+        "output_callback": {
+          "n": 9007,
+          "p50_ms": 0.045750002755085006,
+          "p95_ms": 0.11862500105053186,
+          "p99_ms": 0.17933300114236772,
+          "max_ms": 6.671874998573912
+        },
+        "input_callback": {
+          "n": 3378,
+          "p50_ms": 0.1296660011576023,
+          "p95_ms": 0.3104999996139668,
+          "p99_ms": 0.350792000972433,
+          "max_ms": 0.8147079970513005
+        },
+        "max_input_depth": 7,
+        "max_output_depth": 8,
+        "seconds_with_underruns": 0,
+        "max_underruns_in_one_second": 0,
+        "cpu_percent": {
+          "n": 45,
+          "p50": 7.2,
+          "p95": 11.1,
+          "max": 11.5
+        },
+        "rss_bytes": {
+          "start": 196149248,
+          "end": 196214784,
+          "max": 196214784
+        }
+      },
+      {
+        "mode": "filler",
+        "buffer_ms": 10.0,
+        "elapsed_seconds": 45.032730750001065,
+        "input_chunks": 3383,
+        "input_drops": 0,
+        "input_overruns": 0,
+        "output_callbacks": 4502,
+        "output_underruns": 0,
+        "underrun_percent": 0.0,
+        "late_output_callbacks": 0,
+        "output_gap": {
+          "n": 4501,
+          "p50_ms": 10.656624999683117,
+          "p95_ms": 10.761790999822551,
+          "p99_ms": 14.240332999179373,
+          "max_ms": 21.475875000760425
+        },
+        "output_gap_max_ms": 21.475875000760425,
+        "output_callback": {
+          "n": 4502,
+          "p50_ms": 0.08341699867742136,
+          "p95_ms": 0.14962500063120387,
+          "p99_ms": 0.43287500011501834,
+          "max_ms": 1.4434170007007197
+        },
+        "input_callback": {
+          "n": 3378,
+          "p50_ms": 0.1310419975197874,
+          "p95_ms": 0.3125420007563662,
+          "p99_ms": 0.3528749984980095,
+          "max_ms": 0.4444580008566845
+        },
+        "max_input_depth": 7,
+        "max_output_depth": 8,
+        "seconds_with_underruns": 0,
+        "max_underruns_in_one_second": 0,
+        "cpu_percent": {
+          "n": 45,
+          "p50": 6.3,
+          "p95": 10.5,
+          "max": 10.8
+        },
+        "rss_bytes": {
+          "start": 196313088,
+          "end": 196313088,
+          "max": 196313088
+        }
+      },
+      {
+        "mode": "filler",
+        "buffer_ms": 20.0,
+        "elapsed_seconds": 45.0452436250016,
+        "input_chunks": 3383,
+        "input_drops": 0,
+        "input_overruns": 0,
+        "output_callbacks": 2252,
+        "output_underruns": 0,
+        "underrun_percent": 0.0,
+        "late_output_callbacks": 0,
+        "output_gap": {
+          "n": 2251,
+          "p50_ms": 21.32704199902946,
+          "p95_ms": 21.441083001263905,
+          "p99_ms": 29.221541997685563,
+          "max_ms": 34.27774999727262
+        },
+        "output_gap_max_ms": 34.27774999727262,
+        "output_callback": {
+          "n": 2252,
+          "p50_ms": 0.09550000322633423,
+          "p95_ms": 0.20058299924130552,
+          "p99_ms": 0.713333000021521,
+          "max_ms": 1.3302500010468066
+        },
+        "input_callback": {
+          "n": 3378,
+          "p50_ms": 0.13166700227884576,
+          "p95_ms": 0.32058299984782934,
+          "p99_ms": 0.3729579984792508,
+          "max_ms": 0.5087919998914003
+        },
+        "max_input_depth": 7,
+        "max_output_depth": 8,
+        "seconds_with_underruns": 0,
+        "max_underruns_in_one_second": 0,
+        "cpu_percent": {
+          "n": 45,
+          "p50": 5.4,
+          "p95": 9.1,
+          "max": 9.5
+        },
+        "rss_bytes": {
+          "start": 196345856,
+          "end": 196362240,
+          "max": 196362240
+        }
+      },
+      {
+        "mode": "filler",
+        "buffer_ms": 40.0,
+        "elapsed_seconds": 45.03472020800109,
+        "input_chunks": 3381,
+        "input_drops": 0,
+        "input_overruns": 0,
+        "output_callbacks": 1125,
+        "output_underruns": 0,
+        "underrun_percent": 0.0,
+        "late_output_callbacks": 0,
+        "output_gap": {
+          "n": 1124,
+          "p50_ms": 42.64104199683061,
+          "p95_ms": 42.77041699970141,
+          "p99_ms": 47.53333299959195,
+          "max_ms": 49.67329200007953
+        },
+        "output_gap_max_ms": 49.67329200007953,
+        "output_callback": {
+          "n": 1125,
+          "p50_ms": 0.11187500058440492,
+          "p95_ms": 0.23529099780716933,
+          "p99_ms": 0.4899159976048395,
+          "max_ms": 0.8672080002725124
+        },
+        "input_callback": {
+          "n": 3376,
+          "p50_ms": 0.13299999773153104,
+          "p95_ms": 0.37916699875495397,
+          "p99_ms": 0.4778340007760562,
+          "max_ms": 12.864874999650056
+        },
+        "max_input_depth": 7,
+        "max_output_depth": 8,
+        "seconds_with_underruns": 0,
+        "max_underruns_in_one_second": 0,
+        "cpu_percent": {
+          "n": 45,
+          "p50": 4.6,
+          "p95": 5.1,
+          "max": 8.6
+        },
+        "rss_bytes": {
+          "start": 196427776,
+          "end": 196460544,
+          "max": 196460544
+        }
+      },
+      {
+        "mode": "filler",
+        "buffer_ms": 80.0,
+        "elapsed_seconds": 45.0416264580017,
+        "input_chunks": 3383,
+        "input_drops": 0,
+        "input_overruns": 0,
+        "output_callbacks": 563,
+        "output_underruns": 0,
+        "underrun_percent": 0.0,
+        "late_output_callbacks": 0,
+        "output_gap": {
+          "n": 562,
+          "p50_ms": 74.84770900191506,
+          "p95_ms": 85.39020800162689,
+          "p99_ms": 85.46587499949965,
+          "max_ms": 95.41433300182689
+        },
+        "output_gap_max_ms": 95.41433300182689,
+        "output_callback": {
+          "n": 563,
+          "p50_ms": 0.13054100054432638,
+          "p95_ms": 0.27208400206291117,
+          "p99_ms": 0.42841600225074217,
+          "max_ms": 12.188542001240421
+        },
+        "input_callback": {
+          "n": 3377,
+          "p50_ms": 0.13404199853539467,
+          "p95_ms": 0.405624999984866,
+          "p99_ms": 0.4822919981961604,
+          "max_ms": 13.432499999908032
+        },
+        "max_input_depth": 7,
+        "max_output_depth": 12,
+        "seconds_with_underruns": 0,
+        "max_underruns_in_one_second": 0,
+        "cpu_percent": {
+          "n": 45,
+          "p50": 4.2,
+          "p95": 7.9,
+          "max": 8.2
+        },
+        "rss_bytes": {
+          "start": 196509696,
+          "end": 196509696,
+          "max": 196509696
+        }
+      }
+    ]
+  },
+  "saved_audio_files": [],
+  "device_rate": 24000,
+  "rate_conversion": "none",
+  "calibration": {
+    "silence_samples": 38,
+    "tone_samples": 39,
+    "silence_energy": 0.002965056523680687,
+    "tone_energy": 0.01766424924135208,
+    "ratio": 5.957474705886713,
+    "reliable": true,
+    "method": "microphone correlation with the 440 Hz playback tone",
+    "uncertainty": "One input buffer is 13.3 ms. Speaker delay, air path, and room decay are inside the measured tail and are not separated."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "stamp_utc": "2026-12-07T08:31:39Z",
+  "downloaded": false,
+  "datasets_modified": false,
+  "fleurs": {
+    "location": "datasets/external/fleurs/manifest.jsonl and eval_manifest.jsonl",
+    "processed_wavs": 6420,
+    "train_rows": 4722,
+    "eval_rows": 1698,
+    "train_duration_seconds": {
+      "english|train": 23255.866,
+      "hindi|train": 20608.244
+    },
+    "eval_duration_seconds": {
+      "english|test": 1990.013,
+      "english|validation": 1224.235,
+      "hindi|test": 4364.084,
+      "hindi|validation": 2198.511
+    },
+    "usable_seconds": 53640.953,
+    "usable_hours": 14.900264722222223,
+    "hinglish_rows": 0,
+    "wav_probe": {
+      "sampled": 3,
+      "files": [
+        {
+          "path": "datasets/processed/fleurs/en_us/00000.wav",
+          "channels": 1,
+          "sample_rate": 24000,
+          "sample_width_bytes": 2,
+          "frames": 163199
+        },
+        {
+          "path": "datasets/processed/fleurs/en_us/00001.wav",
+          "channels": 1,
+          "sample_rate": 24000,
+          "sample_width_bytes": 2,
+          "frames": 184319
+        },
+        {
+          "path": "datasets/processed/fleurs/en_us/00002.wav",
+          "channels": 1,
+          "sample_rate": 24000,
+          "sample_width_bytes": 2,
+          "frames": 246239
+        }
+      ]
+    },
+    "speaker_count": null,
+    "licence_record": "datasets/external/fleurs/LICENCE_RECORD.txt",
+    "status": "LICENCE_REVIEW_REQUIRED",
+    "duplex_suitability": "NOT_SUITABLE",
+    "reason": "CC-BY-4.0 is recorded for the FLEURS card and has not been accepted by this project. The audio is read speech, one channel, with no conversational labels."
+  },
+  "hinglish_conversational": {
+    "status": "NOT_PRESENT",
+    "hours": 0
+  },
+  "two_channel_conversations": {
+    "status": "NOT_PRESENT",
+    "hours": 0,
+    "rows": 0
+  },
+  "event_labels": {
+    "overlap": 0,
+    "interruption": 0,
+    "backchannel": 0
+  },
+  "unknowns": [
+    "FLEURS speaker count is not in the local manifest.",
+    "Whether CC-BY-4.0 audio alone, without FLoRes text, is accepted for a token experiment is undecided."
+  ],
+  "evidence": [
+    "microduplex/train_manifest.py",
+    "datasets/external/fleurs/LICENCE_RECORD.txt"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "test_split_used": false,
+  "training_performed": false,
+  "hashes_unchanged": true,
+  "hashes": {
+    "fsq": "7767a299b9ec5173362b25c14f5af013bab9485bda8123fdbdb818884921254d",
+    "c3": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+    "c3d": "47fd9a5cc4a650a1f3ed66c694c59fcdb76922a0343e47f96b6f78762a70750a",
+    "train_manifest": "dbcb3f271f021870c8622e99a0a4b0c4c6680f97012634fd05ab32618831dca2",
+    "eval_manifest": "6b1246bd3f69b972f637eda803bc7fba30fc55a768e034267afff59271e75486",
+    "fsq_d3": "680a8279cf0f959a73b16537bc8d72e9c517d5e5662481be58032c237c856e44"
+  },
+  "window_samples": 48000,
+  "minimum_samples": 24000,
+  "sample_rate": 24000,
+  "candidates": {
+    "encodec_24khz_6kbps": {
+      "note": "EnCodec 0.1.1 encode() has no cache argument. Each chunk is a separate forward. SLSTM discards its hidden state.",
+      "state_carried": false,
+      "hop_samples": 320,
+      "samples": 48000,
+      "offline_seconds": 0.32216116700055863,
+      "first_chunk_seconds": 0.03635187500003667,
+      "first_chunk_audio_seconds": 0.013333333333333334,
+      "offline_real_time_factor": 0.16108058350027932,
+      "offline_vs_independent_chunks_max_abs": 0.07019288092851639,
+      "streaming_matches_offline": false,
+      "peak_rss_bytes": 874221568
+    },
+    "encodec_24khz_24kbps": {
+      "note": "EnCodec 0.1.1 encode() has no cache argument. Each chunk is a separate forward. SLSTM discards its hidden state.",
+      "state_carried": false,
+      "hop_samples": 320,
+      "samples": 48000,
+      "offline_seconds": 0.37529654199988727,
+      "first_chunk_seconds": 0.033270625000113796,
+      "first_chunk_audio_seconds": 0.013333333333333334,
+      "offline_real_time_factor": 0.18764827099994363,
+      "offline_vs_independent_chunks_max_abs": 0.06971194595098495,
+      "streaming_matches_offline": false,
+      "peak_rss_bytes": 874221568
+    },
+    "snac_24khz": {
+      "note": "SNAC convolutions use symmetric padding. The 24 kHz config sets attn_window_size to null. Decode adds NoiseBlock noise, so the seed is fixed.",
+      "state_carried": false,
+      "hop_samples": 512,
+      "samples": 47616,
+      "offline_seconds": 1.1367100420002316,
+      "first_chunk_seconds": 0.20704358399962075,
+      "first_chunk_audio_seconds": 0.021333333333333333,
+      "offline_real_time_factor": 0.5729385292339877,
+      "offline_vs_independent_chunks_max_abs": 0.12328134477138519,
+      "streaming_matches_offline": false,
+      "peak_rss_bytes": 1141293056
+    },
+    "mimi": {
+      "note": "transformers 4.46 MimiConv1d.forward left-pads each call from zeros and accepts no padding cache. encoder_past_key_values is not a convolution state.",
+      "state_carried": false,
+      "hop_samples": 1920,
+      "samples": 48000,
+      "offline_seconds": 0.4468585000004168,
+      "first_chunk_seconds": 0.15030120800020086,
+      "first_chunk_audio_seconds": 0.08,
+      "offline_real_time_factor": 0.2234292500002084,
+      "offline_vs_independent_chunks_max_abs": 0.040888480842113495,
+      "streaming_matches_offline": false,
+      "peak_rss_bytes": 1373913088
+    },
+    "dac_24khz": null
+  }
+}

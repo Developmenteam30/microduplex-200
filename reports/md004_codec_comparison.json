@@ -1,0 +1,88 @@
+{
+  "test_split_used": false,
+  "training_performed": false,
+  "hashes_unchanged": true,
+  "hashes": {
+    "fsq": "7767a299b9ec5173362b25c14f5af013bab9485bda8123fdbdb818884921254d",
+    "c3": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+    "c3d": "47fd9a5cc4a650a1f3ed66c694c59fcdb76922a0343e47f96b6f78762a70750a",
+    "train_manifest": "dbcb3f271f021870c8622e99a0a4b0c4c6680f97012634fd05ab32618831dca2",
+    "eval_manifest": "6b1246bd3f69b972f637eda803bc7fba30fc55a768e034267afff59271e75486",
+    "fsq_d3": "680a8279cf0f959a73b16537bc8d72e9c517d5e5662481be58032c237c856e44"
+  },
+  "window_samples": 48000,
+  "minimum_samples": 24000,
+  "sample_rate": 24000,
+  "candidates": {
+    "encodec_24khz_6kbps": {
+      "runnable": true,
+      "identity": {
+        "library": "encodec 0.1.1",
+        "checkpoint": "encodec_24khz-d7cc33bc.th",
+        "bandwidth_kbps": 6.0,
+        "frame_rate_hz": 75,
+        "hop_samples": 320,
+        "causal_flag": true,
+        "segment": null,
+        "streaming_api": false,
+        "load_seconds": 165.97364491699955,
+        "peak_rss_bytes": 874221568
+      }
+    },
+    "encodec_24khz_24kbps": {
+      "runnable": true,
+      "identity": {
+        "library": "encodec 0.1.1",
+        "checkpoint": "encodec_24khz-d7cc33bc.th",
+        "bandwidth_kbps": 24.0,
+        "frame_rate_hz": 75,
+        "hop_samples": 320,
+        "causal_flag": true,
+        "segment": null,
+        "streaming_api": false,
+        "load_seconds": 160.68360116699932,
+        "peak_rss_bytes": 874221568
+      }
+    },
+    "snac_24khz": {
+      "runnable": true,
+      "identity": {
+        "library": "snac",
+        "checkpoint": "hubertsiuzdak/snac_24khz",
+        "sampling_rate": 24000,
+        "hop_samples": 512,
+        "vq_strides": [
+          4,
+          2,
+          1
+        ],
+        "codebook_size": 4096,
+        "noise": true,
+        "attn_window_size": null,
+        "seed": 20261202,
+        "streaming_api": false,
+        "peak_rss_bytes": 1141293056
+      }
+    },
+    "mimi": {
+      "runnable": true,
+      "identity": {
+        "library": "transformers 4.46.3",
+        "checkpoint": "kyutai/mimi",
+        "config_num_quantizers": 32,
+        "quantizers_used": 8,
+        "quantizer_choice": "8 codebooks is the published 1.1 kbps point: 8 x 11 bits x 12.5 Hz",
+        "frame_rate_hz": 12.5,
+        "hop_samples": 1920,
+        "use_causal_conv": true,
+        "conv_cache_argument": false,
+        "streaming_api": "encoder_past_key_values covers the transformer cache only",
+        "peak_rss_bytes": 1385828352
+      }
+    },
+    "dac_24khz": {
+      "runnable": false,
+      "blocker": "uv pip install descript-audio-codec==1.0.0 failed while building llvmlite==0.50.0. descript-audiotools 0.7.2 depends on librosa 0.11.0, which depends on numba 0.68.1. The build called cmake and raised FileNotFoundError because cmake is not installed. The official DAC class was not replaced."
+    }
+  }
+}

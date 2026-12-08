@@ -1,0 +1,2 @@
+{"step": 1, "language": "hindi", "loss": 7.85611629486084, "quantization_loss": 0.0, "latent_abs_max": 0.08485580235719681, "waveform_l1": 0.021687062457203865, "log_magnitude": 19.00634002685547, "spectral_convergence": 4.496947288513184, "silent_frames": 0, "active_frames": 108}
+{"step": 2, "language": "english", "loss": 48.43663787841797, "quantization_loss": 0.0, "latent_abs_max": 0.16414907574653625, "waveform_l1": 0.11518017947673798, "log_magnitude": 16.74172019958496, "spectral_convergence": 128.22265625, "silent_frames": 0, "active_frames": 108}

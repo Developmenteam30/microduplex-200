@@ -1,0 +1,20 @@
+{
+  "stamp_utc": "2026-12-07T08:31:39Z",
+  "instruction_received": "2026-12-07T13:44:00+05:30",
+  "requested_decision": "reactivate",
+  "previous_state": "PROJECT_HOLD",
+  "requested_state": "PROJECT_ACTIVE",
+  "stored_status": "PROJECT_HOLD",
+  "stored_status_changed": false,
+  "signature": "pending",
+  "responsible_authority": null,
+  "reason": "The owner instruction is recorded. PROJECT_ACTIVE is not an allowed stored state. project_status() still derives PROJECT_HOLD because the blocker register has no evidence.",
+  "unknowns": [
+    "No legal-approval file, date, approving body, or signature is stored.",
+    "The project owner's name is not in the MD-018 instruction."
+  ],
+  "evidence": [
+    "docs/MD003A5_PROJECT_HOLD.md",
+    "docs/MD003A5_BLOCKER_REGISTER.md"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "stamp_utc": "2026-12-07T07:11:22Z",
+  "model_id": "c_compact",
+  "architecture_version": "md012-selected-1",
+  "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+  "configuration_matches_implementation": true,
+  "parameter_count": 3982720,
+  "temporal": {
+    "layers": 4,
+    "hidden": 256,
+    "heads": 4,
+    "kv_heads": 2,
+    "head_dim": 64,
+    "feedforward": 768
+  },
+  "depth": {
+    "layers": 2,
+    "hidden": 128,
+    "heads": 2,
+    "kv_heads": 1,
+    "head_dim": 64,
+    "feedforward": 384,
+    "codebook_steps": 8,
+    "parallel_codebooks": false
+  },
+  "context_limit": 1200,
+  "codebooks": 8,
+  "codebook_vocab": 1024,
+  "shapes": {
+    "hidden": [
+      1,
+      4,
+      256
+    ],
+    "code_logits": [
+      1,
+      4,
+      8,
+      1024
+    ],
+    "user_activity": [
+      1,
+      4,
+      2
+    ],
+    "companion_activity": [
+      1,
+      4,
+      2
+    ],
+    "turn_mode": [
+      1,
+      4,
+      4
+    ]
+  },
+  "package": {
+    "codec_bytes": 93171529,
+    "dialogue_bytes": 15930880,
+    "extra_bytes": 0,
+    "total_bytes": 109102409,
+    "remaining_bytes": 90897591,
+    "within_limit": true
+  },
+  "replaces_d1": false,
+  "d1_parameters": 26114816
+}

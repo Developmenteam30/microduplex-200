@@ -1,0 +1,30 @@
+{
+  "stamp_utc": "2026-12-07T08:31:39Z",
+  "selected_experiment": null,
+  "executed": false,
+  "candidate_c_optimizer_steps": 0,
+  "experiments": {
+    "A_audio_tokens": {
+      "eligible_now": false,
+      "blocker": "FLEURS is LICENCE_REVIEW_REQUIRED and dataset acceptance is off"
+    },
+    "B_speech_generation": {
+      "eligible_now": false,
+      "blocker": "No approved generation corpus and no accepted licence"
+    },
+    "C_conversational_duplex": {
+      "eligible_now": false,
+      "blocker": "Two-channel conversational hours are 0"
+    }
+  },
+  "compute_source": "reports/md017_compute_estimates.json",
+  "local_m1_production_training_claimed": false,
+  "gpu_launched": false,
+  "unknowns": [
+    "No new timing run was made. MD-017 remains an extrapolation from one batch-1 backward."
+  ],
+  "evidence": [
+    "docs/MD017_TRAINING_STRATEGY.md",
+    "reports/md017_compute_estimates.json"
+  ]
+}

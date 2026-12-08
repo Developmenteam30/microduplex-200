@@ -1,0 +1,12 @@
+{
+  "stamp_utc": "2026-12-07T07:22:24Z",
+  "verdict": "GOVERNANCE_BLOCKED",
+  "reason": "The project hold is PROJECT_HOLD, consent draft md003a2-draft-1 is unapproved, and recruitment has not started. The draft permits only md003_codec_research. Local conversational two-channel seconds are 0. No public dataset in this register is approved for training. This does not authorize collection or training.",
+  "training_authorized": false,
+  "recruitment_authorized": false,
+  "datasets_downloaded": false,
+  "frozen_assets_ok": true,
+  "candidate_c_configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+  "usable_read_speech_seconds": 53640.953,
+  "conversational_two_channel_seconds": 0
+}

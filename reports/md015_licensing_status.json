@@ -1,0 +1,56 @@
+{
+  "stamp_utc": "2026-12-07T07:29:01Z",
+  "letters_sent": false,
+  "statuses_upgraded": false,
+  "datasets": [
+    {
+      "dataset_id": "switchboard-1-release-2",
+      "md014_status": "LICENCE_REVIEW_REQUIRED",
+      "md015_status": "LICENCE_REVIEW_REQUIRED",
+      "approved_for_training": false,
+      "letter_sent": false
+    },
+    {
+      "dataset_id": "fisher-english-part-1",
+      "md014_status": "LICENCE_REVIEW_REQUIRED",
+      "md015_status": "LICENCE_REVIEW_REQUIRED",
+      "approved_for_training": false,
+      "letter_sent": false
+    },
+    {
+      "dataset_id": "ami-meeting-corpus",
+      "md014_status": "LICENCE_REVIEW_REQUIRED",
+      "md015_status": "LICENCE_REVIEW_REQUIRED",
+      "approved_for_training": false,
+      "letter_sent": false
+    },
+    {
+      "dataset_id": "openslr-118-gramvaani",
+      "md014_status": "RIGHTS_HOLDER_CLARIFICATION_REQUIRED",
+      "md015_status": "RIGHTS_HOLDER_CLARIFICATION_REQUIRED",
+      "approved_for_training": false,
+      "letter_sent": false
+    },
+    {
+      "dataset_id": "indicvoices",
+      "md014_status": "LICENCE_REVIEW_REQUIRED",
+      "md015_status": "LICENCE_REVIEW_REQUIRED",
+      "approved_for_training": false,
+      "letter_sent": false
+    },
+    {
+      "dataset_id": "mucs-2021-hindi-english",
+      "md014_status": "REJECTED",
+      "md015_status": "REJECTED",
+      "approved_for_training": false,
+      "letter_sent": false
+    },
+    {
+      "dataset_id": "project-vaani",
+      "md014_status": "REJECTED",
+      "md015_status": "REJECTED",
+      "approved_for_training": false,
+      "letter_sent": false
+    }
+  ]
+}

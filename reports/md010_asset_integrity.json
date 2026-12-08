@@ -1,0 +1,14 @@
+{
+  "verdict": "TRAINING_BLOCKED",
+  "parameter_count": 26114816,
+  "dialogue_sha256": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+  "adapter_sha256": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+  "checkpoint_sha256": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+  "hashes_ok": true,
+  "historical_unchanged": true,
+  "encodec_bytes": 93171529,
+  "package_limit_bytes": 200000000,
+  "package_within_limit": true,
+  "dialogue_checkpoint_written": false,
+  "trained": false
+}

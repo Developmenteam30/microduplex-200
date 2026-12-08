@@ -1,0 +1,22 @@
+{
+  "stamp_utc": "2026-12-07T07:45:35Z",
+  "before": {
+    "dialogue_sha256": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+    "adapter_sha256": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+    "encodec_sha256": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+    "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+    "prompt_configuration_sha256": "f42d1fda449a2da990a27c5a510c6951f30e0b56ebdc17561a35142047e34220",
+    "prompt_hash_matches_repository": false,
+    "configuration_file_modified": false
+  },
+  "after": {
+    "dialogue_sha256": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+    "adapter_sha256": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+    "encodec_sha256": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+    "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+    "prompt_configuration_sha256": "f42d1fda449a2da990a27c5a510c6951f30e0b56ebdc17561a35142047e34220",
+    "prompt_hash_matches_repository": false,
+    "configuration_file_modified": false
+  },
+  "unchanged": true
+}

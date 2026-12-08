@@ -1,0 +1,155 @@
+{
+  "test_split_used": false,
+  "training_performed": false,
+  "hashes_unchanged": true,
+  "hashes": {
+    "fsq": "7767a299b9ec5173362b25c14f5af013bab9485bda8123fdbdb818884921254d",
+    "c3": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+    "c3d": "47fd9a5cc4a650a1f3ed66c694c59fcdb76922a0343e47f96b6f78762a70750a",
+    "train_manifest": "dbcb3f271f021870c8622e99a0a4b0c4c6680f97012634fd05ab32618831dca2",
+    "eval_manifest": "6b1246bd3f69b972f637eda803bc7fba30fc55a768e034267afff59271e75486",
+    "fsq_d3": "680a8279cf0f959a73b16537bc8d72e9c517d5e5662481be58032c237c856e44"
+  },
+  "window_samples": 48000,
+  "minimum_samples": 24000,
+  "sample_rate": 24000,
+  "candidates": {
+    "encodec_24khz_6kbps": {
+      "hindi": {
+        "snr_db": 9.438002993648213,
+        "stoi": 0.8705849094819712,
+        "estoi": 0.7897643004288807,
+        "correlation": 0.9341988495635607,
+        "waveform_l1": 0.009332528295622833,
+        "spectral_convergence": 0.22428995779916353,
+        "rms_ratio": 0.9843096172764136,
+        "peak_amplitude": 0.3077444161160612,
+        "reference_seconds": 2.0,
+        "reconstruction_seconds": 2.0,
+        "real_time_factor": 0.16340931941914172,
+        "stoi_clips": 204,
+        "clips": 204,
+        "length_mismatches": 0
+      },
+      "english": {
+        "snr_db": 8.73914830405346,
+        "stoi": 0.9202287533524635,
+        "estoi": 0.8543670690116402,
+        "correlation": 0.9156710275296656,
+        "waveform_l1": 0.014338633398360131,
+        "spectral_convergence": 0.23970770346069778,
+        "rms_ratio": 0.9851818893132106,
+        "peak_amplitude": 0.4316992690674616,
+        "reference_seconds": 2.0,
+        "reconstruction_seconds": 2.0,
+        "real_time_factor": 0.16120851776855505,
+        "stoi_clips": 108,
+        "clips": 108,
+        "length_mismatches": 0
+      }
+    },
+    "encodec_24khz_24kbps": {
+      "hindi": {
+        "snr_db": 13.485326383469408,
+        "stoi": 0.9370859737578385,
+        "estoi": 0.8956235499590832,
+        "correlation": 0.9711031205063192,
+        "waveform_l1": 0.0055801836674399564,
+        "spectral_convergence": 0.14368979968861037,
+        "rms_ratio": 0.9978597339763761,
+        "peak_amplitude": 0.3026953859747771,
+        "reference_seconds": 2.0,
+        "reconstruction_seconds": 2.0,
+        "real_time_factor": 0.17997662891174487,
+        "stoi_clips": 204,
+        "clips": 204,
+        "length_mismatches": 0
+      },
+      "english": {
+        "snr_db": 12.407129622803291,
+        "stoi": 0.9631788043078584,
+        "estoi": 0.9332274027699784,
+        "correlation": 0.9612929737786674,
+        "waveform_l1": 0.00898170432600839,
+        "spectral_convergence": 0.15152960305136662,
+        "rms_ratio": 1.0037316024864846,
+        "peak_amplitude": 0.42590316777609083,
+        "reference_seconds": 2.0,
+        "reconstruction_seconds": 2.0,
+        "real_time_factor": 0.1796360488055505,
+        "stoi_clips": 108,
+        "clips": 108,
+        "length_mismatches": 0
+      }
+    },
+    "snac_24khz": {
+      "hindi": {
+        "snr_db": 2.198412881213431,
+        "stoi": 0.7584753546594318,
+        "estoi": 0.6174611800399594,
+        "correlation": 0.6680965911945735,
+        "waveform_l1": 0.021837288211378716,
+        "spectral_convergence": 0.3938992550852252,
+        "rms_ratio": 1.0326517731604057,
+        "peak_amplitude": 0.30739247811930803,
+        "reference_seconds": 2.0,
+        "reconstruction_seconds": 2.0,
+        "real_time_factor": 0.497573808921578,
+        "stoi_clips": 204,
+        "clips": 204,
+        "length_mismatches": 0
+      },
+      "english": {
+        "snr_db": 3.044479707080308,
+        "stoi": 0.8280339794788992,
+        "estoi": 0.6835643789148833,
+        "correlation": 0.6899764675276221,
+        "waveform_l1": 0.028353813352784026,
+        "spectral_convergence": 0.3869329236999706,
+        "rms_ratio": 1.020305682394646,
+        "peak_amplitude": 0.44055441282991387,
+        "reference_seconds": 2.0,
+        "reconstruction_seconds": 2.0,
+        "real_time_factor": 0.5658352399861281,
+        "stoi_clips": 108,
+        "clips": 108,
+        "length_mismatches": 0
+      }
+    },
+    "mimi": {
+      "hindi": {
+        "snr_db": 5.181595739004053,
+        "stoi": 0.7659530796557178,
+        "estoi": 0.6224242368246204,
+        "correlation": 0.8179371157272852,
+        "waveform_l1": 0.01566579087677374,
+        "spectral_convergence": 0.3247832777891673,
+        "rms_ratio": 0.9075595851826135,
+        "peak_amplitude": 0.26290443274375125,
+        "reference_seconds": 2.0,
+        "reconstruction_seconds": 2.0,
+        "real_time_factor": 0.21754898428431332,
+        "stoi_clips": 204,
+        "clips": 204,
+        "length_mismatches": 0
+      },
+      "english": {
+        "snr_db": 4.991515863185553,
+        "stoi": 0.843969880625553,
+        "estoi": 0.7027075980894923,
+        "correlation": 0.7806380688628806,
+        "waveform_l1": 0.022476680895527817,
+        "spectral_convergence": 0.3368916500497747,
+        "rms_ratio": 0.909736266745203,
+        "peak_amplitude": 0.35591998554041815,
+        "reference_seconds": 2.0,
+        "reconstruction_seconds": 2.0,
+        "real_time_factor": 0.2242674347870198,
+        "stoi_clips": 108,
+        "clips": 108,
+        "length_mismatches": 0
+      }
+    },
+    "dac_24khz": null
+  }
+}

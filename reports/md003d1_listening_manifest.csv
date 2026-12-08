@@ -1,0 +1,9 @@
+sample_id,language,role,path,listener_score
+hindi-00,hindi,source,reports/md003d1/listening/hindi-00-source.wav,
+hindi-00,hindi,reconstruction,reports/md003d1/listening/hindi-00-reconstruction.wav,
+hindi-01,hindi,source,reports/md003d1/listening/hindi-01-source.wav,
+hindi-01,hindi,reconstruction,reports/md003d1/listening/hindi-01-reconstruction.wav,
+english-00,english,source,reports/md003d1/listening/english-00-source.wav,
+english-00,english,reconstruction,reports/md003d1/listening/english-00-reconstruction.wav,
+english-01,english,source,reports/md003d1/listening/english-01-source.wav,
+english-01,english,reconstruction,reports/md003d1/listening/english-01-reconstruction.wav,

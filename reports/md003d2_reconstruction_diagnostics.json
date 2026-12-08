@@ -1,0 +1,350 @@
+{
+  "training_performed": false,
+  "optimizer_step_applied": false,
+  "test_split_used": false,
+  "hashes_unchanged": true,
+  "hashes": {
+    "fsq": "7767a299b9ec5173362b25c14f5af013bab9485bda8123fdbdb818884921254d",
+    "c3": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+    "c3d": "47fd9a5cc4a650a1f3ed66c694c59fcdb76922a0343e47f96b6f78762a70750a",
+    "train_manifest": "dbcb3f271f021870c8622e99a0a4b0c4c6680f97012634fd05ab32618831dca2",
+    "eval_manifest": "6b1246bd3f69b972f637eda803bc7fba30fc55a768e034267afff59271e75486"
+  },
+  "integrity": {
+    "checkpoint_step": 300,
+    "checkpoint_seed": 20261202,
+    "checkpoint_experiment": "fsq",
+    "configuration_matches_code": true,
+    "state_dict_matches_current_module": true,
+    "parameter_count": 3454609,
+    "quantizer_parameters": 0,
+    "sample_header": {
+      "rate": 24000,
+      "channels": 1,
+      "width_bytes": 2
+    },
+    "normalization": "int16 / 32768, no mu-law or other companding",
+    "comparison": "decoder tanh output is compared with the same float waveform, trimmed to an integer number of hops",
+    "weights_finite": true
+  },
+  "pipeline": {
+    "hindi": {
+      "frames": 64,
+      "length_match": true,
+      "dequantized_matches_quantized": true,
+      "input_waveform": {
+        "mean": -3.4593544114613906e-05,
+        "std": 0.013005922548472881,
+        "rms": 0.013005755841732025,
+        "peak": 0.071746826171875,
+        "min": -0.047760009765625,
+        "max": 0.071746826171875,
+        "nan": 0,
+        "inf": 0
+      },
+      "encoder_output": {
+        "mean": 0.017978236079216003,
+        "std": 0.19050177931785583,
+        "rms": 0.1912555992603302,
+        "peak": 0.9397275447845459,
+        "min": -0.9397275447845459,
+        "max": 0.56239914894104,
+        "nan": 0,
+        "inf": 0
+      },
+      "quantized_representation": {
+        "mean": 0.02262369729578495,
+        "std": 0.21205982565879822,
+        "rms": 0.21316023170948029,
+        "peak": 0.6666666865348816,
+        "min": -0.6666666865348816,
+        "max": 0.5,
+        "nan": 0,
+        "inf": 0
+      },
+      "dequantized_representation": {
+        "mean": 0.02262369729578495,
+        "std": 0.21205982565879822,
+        "rms": 0.21316023170948029,
+        "peak": 0.6666666865348816,
+        "min": -0.6666666865348816,
+        "max": 0.5,
+        "nan": 0,
+        "inf": 0
+      },
+      "decoder_input": {
+        "mean": 0.02262369729578495,
+        "std": 0.21205982565879822,
+        "rms": 0.21316023170948029,
+        "peak": 0.6666666865348816,
+        "min": -0.6666666865348816,
+        "max": 0.5,
+        "nan": 0,
+        "inf": 0
+      },
+      "decoder_output": {
+        "mean": -0.0034918298479169607,
+        "std": 0.0031615663319826126,
+        "rms": 0.004710419103503227,
+        "peak": 0.05640435591340065,
+        "min": -0.010758833959698677,
+        "max": 0.05640435591340065,
+        "nan": 0,
+        "inf": 0
+      }
+    },
+    "english": {
+      "frames": 64,
+      "length_match": true,
+      "dequantized_matches_quantized": true,
+      "input_waveform": {
+        "mean": 5.454818619909929e-06,
+        "std": 0.03644995018839836,
+        "rms": 0.036449357867240906,
+        "peak": 0.207672119140625,
+        "min": -0.207672119140625,
+        "max": 0.148956298828125,
+        "nan": 0,
+        "inf": 0
+      },
+      "encoder_output": {
+        "mean": 0.018032468855381012,
+        "std": 0.1904197335243225,
+        "rms": 0.1911790668964386,
+        "peak": 0.9397010207176208,
+        "min": -0.9397010207176208,
+        "max": 0.5623300671577454,
+        "nan": 0,
+        "inf": 0
+      },
+      "quantized_representation": {
+        "mean": 0.0205078125,
+        "std": 0.21450193226337433,
+        "rms": 0.21537576615810394,
+        "peak": 0.6666666865348816,
+        "min": -0.6666666865348816,
+        "max": 0.5,
+        "nan": 0,
+        "inf": 0
+      },
+      "dequantized_representation": {
+        "mean": 0.0205078125,
+        "std": 0.21450193226337433,
+        "rms": 0.21537576615810394,
+        "peak": 0.6666666865348816,
+        "min": -0.6666666865348816,
+        "max": 0.5,
+        "nan": 0,
+        "inf": 0
+      },
+      "decoder_input": {
+        "mean": 0.0205078125,
+        "std": 0.21450193226337433,
+        "rms": 0.21537576615810394,
+        "peak": 0.6666666865348816,
+        "min": -0.6666666865348816,
+        "max": 0.5,
+        "nan": 0,
+        "inf": 0
+      },
+      "decoder_output": {
+        "mean": -0.0032663822639733553,
+        "std": 0.0031629495788365602,
+        "rms": 0.0045467764139175415,
+        "peak": 0.05640435591340065,
+        "min": -0.010758833959698677,
+        "max": 0.05640435591340065,
+        "nan": 0,
+        "inf": 0
+      }
+    }
+  },
+  "controls": {
+    "continuous_input": "tanh(encoder output), rounding removed",
+    "perturbation": "add 0.5 to FSQ channel 0",
+    "summary": {
+      "hindi": {
+        "continuous": {
+          "correlation": -0.0015329700302373981,
+          "waveform_l1": 0.024513156582500636,
+          "rms_ratio": 0.3075682691847894
+        },
+        "fsq": {
+          "correlation": -0.0030520778464416254,
+          "waveform_l1": 0.025193391925408794,
+          "rms_ratio": 0.42686060068453985
+        },
+        "perturbed": {
+          "correlation": -0.0031979814010428278,
+          "waveform_l1": 0.025377505949148164,
+          "rms_ratio": 0.46058899045881674
+        }
+      },
+      "english": {
+        "continuous": {
+          "correlation": 3.483578373246031e-05,
+          "waveform_l1": 0.03182382245670438,
+          "rms_ratio": 0.6816638678934743
+        },
+        "fsq": {
+          "correlation": -1.683309018022054e-05,
+          "waveform_l1": 0.03268427773949622,
+          "rms_ratio": 0.9424869127178488
+        },
+        "perturbed": {
+          "correlation": 1.1863533501802634e-05,
+          "waveform_l1": 0.03291011044133434,
+          "rms_ratio": 1.0192734890508064
+        }
+      }
+    },
+    "fixed_batches": {
+      "hindi": {
+        "continuous_vs_fsq_max_abs": 0.004505101591348648,
+        "perturbation_changes_output_max_abs": 0.0014204736799001694
+      },
+      "english": {
+        "continuous_vs_fsq_max_abs": 0.004505220800638199,
+        "perturbation_changes_output_max_abs": 0.0014204736799001694
+      }
+    }
+  },
+  "gradients": {
+    "optimizer_step_applied": false,
+    "records": [
+      {
+        "language": "hindi",
+        "waveform_l1": {
+          "value": 0.005253004841506481,
+          "encoder": {
+            "grad_norm": 0.03765948172260318,
+            "parameters": 1727312,
+            "nonzero_gradient_values": 1727312
+          },
+          "decoder": {
+            "grad_norm": 3.4854054214124597,
+            "parameters": 1727297,
+            "nonzero_gradient_values": 1721153
+          },
+          "finite": true
+        },
+        "log_magnitude": {
+          "value": 9.380821228027344,
+          "encoder": {
+            "grad_norm": 3.0968177936912245,
+            "parameters": 1727312,
+            "nonzero_gradient_values": 1727312
+          },
+          "decoder": {
+            "grad_norm": 25.873096400360605,
+            "parameters": 1727297,
+            "nonzero_gradient_values": 1721153
+          },
+          "finite": true
+        },
+        "spectral_convergence": {
+          "value": 11.897320747375488,
+          "encoder": {
+            "grad_norm": 84.34549751592847,
+            "parameters": 1727312,
+            "nonzero_gradient_values": 1727312
+          },
+          "decoder": {
+            "grad_norm": 8473.935506687349,
+            "parameters": 1727297,
+            "nonzero_gradient_values": 1721153
+          },
+          "finite": true
+        },
+        "total": {
+          "value": 7.09796667098999,
+          "encoder": {
+            "grad_norm": 28.230282331901986,
+            "parameters": 1727312,
+            "nonzero_gradient_values": 1727312
+          },
+          "decoder": {
+            "grad_norm": 2835.4007389383805,
+            "parameters": 1727297,
+            "nonzero_gradient_values": 1721153
+          },
+          "finite": true
+        }
+      },
+      {
+        "language": "english",
+        "waveform_l1": {
+          "value": 0.005209628958255053,
+          "encoder": {
+            "grad_norm": 0.03862433471179045,
+            "parameters": 1727312,
+            "nonzero_gradient_values": 1727312
+          },
+          "decoder": {
+            "grad_norm": 3.557751932068826,
+            "parameters": 1727297,
+            "nonzero_gradient_values": 1721153
+          },
+          "finite": true
+        },
+        "log_magnitude": {
+          "value": 13.219100952148438,
+          "encoder": {
+            "grad_norm": 3.6918610520374626,
+            "parameters": 1727312,
+            "nonzero_gradient_values": 1727312
+          },
+          "decoder": {
+            "grad_norm": 25.95371197703319,
+            "parameters": 1727297,
+            "nonzero_gradient_values": 1721153
+          },
+          "finite": true
+        },
+        "spectral_convergence": {
+          "value": 10.708526611328125,
+          "encoder": {
+            "grad_norm": 160.2958628388547,
+            "parameters": 1727312,
+            "nonzero_gradient_values": 1727312
+          },
+          "decoder": {
+            "grad_norm": 14120.756639354391,
+            "parameters": 1727297,
+            "nonzero_gradient_values": 1721153
+          },
+          "finite": true
+        },
+        "total": {
+          "value": 7.981085300445557,
+          "encoder": {
+            "grad_norm": 53.54895757266245,
+            "parameters": 1727312,
+            "nonzero_gradient_values": 1727312
+          },
+          "decoder": {
+            "grad_norm": 4717.488471128995,
+            "parameters": 1727297,
+            "nonzero_gradient_values": 1721153
+          },
+          "finite": true
+        }
+      }
+    ],
+    "summary": {
+      "mean_component_values": {
+        "waveform_l1": 0.005231316899880767,
+        "log_magnitude": 11.29996109008789,
+        "spectral_convergence": 11.302923679351807
+      },
+      "log_magnitude_share_of_unweighted_components": 0.49981878396827706,
+      "encoder_grad_norm_from_total": 40.88961995228222,
+      "decoder_grad_norm_from_total": 3776.444605033688,
+      "encoder_grad_norm_from_waveform": 0.03814190821719682,
+      "encoder_grad_norm_from_log_magnitude": 3.3943394228643435,
+      "encoder_grad_norm_from_spectral_convergence": 122.32068017739158,
+      "decoder_grad_norm_from_waveform": 3.521578676740643,
+      "decoder_grad_norm_from_log_magnitude": 25.913404188696898
+    }
+  }
+}

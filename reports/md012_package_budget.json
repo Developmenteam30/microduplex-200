@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-07T12:25:28+05:30",
+  "b_reduced_temporal": {
+    "parameters": 8641408,
+    "dialogue_bytes": 34565632,
+    "package": {
+      "codec_bytes": 93171529,
+      "dialogue_bytes": 34565632,
+      "extra_bytes": 0,
+      "total_bytes": 127737161,
+      "remaining_bytes": 72262839,
+      "within_limit": true
+    },
+    "fp16_arithmetic_dialogue_bytes": 17282816,
+    "fp16_arithmetic_package": {
+      "codec_bytes": 93171529,
+      "dialogue_bytes": 17282816,
+      "extra_bytes": 0,
+      "total_bytes": 110454345,
+      "remaining_bytes": 89545655,
+      "within_limit": true
+    }
+  },
+  "c_compact": {
+    "parameters": 3982720,
+    "dialogue_bytes": 15930880,
+    "package": {
+      "codec_bytes": 93171529,
+      "dialogue_bytes": 15930880,
+      "extra_bytes": 0,
+      "total_bytes": 109102409,
+      "remaining_bytes": 90897591,
+      "within_limit": true
+    },
+    "fp16_arithmetic_dialogue_bytes": 7965440,
+    "fp16_arithmetic_package": {
+      "codec_bytes": 93171529,
+      "dialogue_bytes": 7965440,
+      "extra_bytes": 0,
+      "total_bytes": 101136969,
+      "remaining_bytes": 98863031,
+      "within_limit": true
+    }
+  },
+  "codec_bytes": 93171529,
+  "limit_bytes": 200000000
+}

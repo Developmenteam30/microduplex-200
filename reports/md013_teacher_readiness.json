@@ -1,0 +1,23 @@
+{
+  "stamp_utc": "2026-12-07T07:11:22Z",
+  "teacher_downloaded": false,
+  "teacher_executed": false,
+  "approved_teacher": null,
+  "distill_weight": 0.0,
+  "student_hidden": 256,
+  "student_codec": "encodec_24khz_6kbps",
+  "mimi_ids_rejected": true,
+  "width_mismatch_rejected": true,
+  "conversion": [
+    "Teacher weights stay in their own store and were not fetched.",
+    "Teacher execution stays in its own environment and was not started.",
+    "A future waveform is resampled to 24000 Hz.",
+    "The frozen student EnCodec checkpoint encodes that waveform to eight codebook ids.",
+    "Those ids are the only hard acoustic targets.",
+    "One 80 ms teacher frame spans six 13.333 ms EnCodec frames. The ratio is time, not token ids.",
+    "A soft hidden target must already have shape [batch, time, 256]. Candidate C has no projection.",
+    "Alignment metadata is stored apart from the student token file."
+  ],
+  "local_m1_teacher_inference": "unmeasured",
+  "final_companion_inference": "offline student EnCodec plus Candidate C"
+}

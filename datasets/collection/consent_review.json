@@ -1,0 +1,67 @@
+{
+  "consent_version": "md003a2-draft-1",
+  "document": "datasets/collection/recording_consent_template.md",
+  "approved": false,
+  "legal_review_completed": false,
+  "reviewer": null,
+  "approved_at": null,
+  "approval_evidence": null,
+  "checklist_is_legal_approval": false,
+  "permission_scope": ["md003_codec_research"],
+  "checklist": [
+    {
+      "id": "purpose_and_permitted_use",
+      "draft_mentions": "yes",
+      "reviewer_accepted": false,
+      "gap": "The draft states a proposed codec-research purpose. No reviewer has accepted it."
+    },
+    {
+      "id": "md003_codec_research_scope",
+      "draft_mentions": "yes",
+      "reviewer_accepted": false,
+      "gap": "The only named scope is md003_codec_research. Wider uses are not granted, and the scope is still unreviewed."
+    },
+    {
+      "id": "voluntary_participation",
+      "draft_mentions": "yes",
+      "reviewer_accepted": false,
+      "gap": "The draft says participation can be refused. That sentence is not an accepted notice."
+    },
+    {
+      "id": "recording_and_processing_disclosures",
+      "draft_mentions": "partial",
+      "reviewer_accepted": false,
+      "gap": "The draft lists the WAV, transcript, labels, prompt id, and speaker hash. It does not name the storage location or who can open the files."
+    },
+    {
+      "id": "withdrawal_procedure",
+      "draft_mentions": "partial",
+      "reviewer_accepted": false,
+      "gap": "The draft describes deletion of the take. It does not tell the participant that deletion does not undo a model already trained on the audio. No model has been trained."
+    },
+    {
+      "id": "retention_and_deletion",
+      "draft_mentions": "partial",
+      "reviewer_accepted": false,
+      "gap": "No retention period is chosen. Collection stays stopped until a reviewer sets one."
+    },
+    {
+      "id": "third_party_access_and_sharing",
+      "draft_mentions": "partial",
+      "reviewer_accepted": false,
+      "gap": "The draft refuses sale and public release. It does not list project staff access or a sharing ban beyond that."
+    },
+    {
+      "id": "contact_and_complaints",
+      "draft_mentions": "no",
+      "reviewer_accepted": false,
+      "gap": "No contact or complaint path is named. None is invented here."
+    },
+    {
+      "id": "additional_review_required",
+      "draft_mentions": "yes",
+      "reviewer_accepted": false,
+      "gap": "The draft says appropriate review is required. That review has not been done. Institutional or legal review may still be required; this checklist cannot decide that."
+    }
+  ]
+}

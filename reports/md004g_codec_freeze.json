@@ -1,0 +1,68 @@
+{
+  "milestone": "MD-004G",
+  "status": "SELECTED_AND_FROZEN_FOR_CONTINUED_DEVELOPMENT",
+  "selected_codec": "EnCodec 24 kHz, 6 kbps",
+  "freeze_scope": "codec selection and checkpoint identity",
+  "production_readiness_complete": false,
+  "training_performed": false,
+  "other_codec_introduced": false,
+  "frozen_assets_modified": false,
+  "checkpoint": {
+    "filename": "encodec_24khz-d7cc33bc.th",
+    "path": "/Users/raghunathsingh/.cache/torch/hub/checkpoints/encodec_24khz-d7cc33bc.th",
+    "bytes": 93171529,
+    "sha256": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+    "sha256_verified": true
+  },
+  "adapter": {
+    "path": "microduplex/encodec_stream.py",
+    "sha256": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+    "sha256_verified": true
+  },
+  "installed_model": {
+    "package": "encodec",
+    "version": "0.1.1",
+    "factory": "EncodecModel.encodec_model_24khz",
+    "name": "encodec_24khz",
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "normalize": false,
+    "segment": null,
+    "target_bandwidths_kbps": [1.5, 3.0, 6.0, 12.0, 24.0],
+    "selected_bandwidth_kbps": 6.0,
+    "encoder_ratios": [2, 4, 5, 8],
+    "decoder_ratios": [8, 5, 4, 2],
+    "hop_samples": 320,
+    "frame_rate_hz": 75,
+    "frame_duration_ms": 13.333333333333334,
+    "latent_dimension": 128,
+    "codebook_size": 1024,
+    "bits_per_token": 10,
+    "codebooks_built": 32,
+    "codebooks_at_6kbps": 8,
+    "kbps_per_codebook": 0.75,
+    "tokens_per_second": 600,
+    "code_layout": "[batch, codebooks, frames]",
+    "code_index_range": [0, 1023],
+    "lm_checkpoint_included": false
+  },
+  "neural_budget": {
+    "limit_bytes": 200000000,
+    "checkpoint_bytes": 93171529,
+    "remaining_bytes": 106828471,
+    "runtime_dependencies_excluded": true,
+    "runtime_dependencies_not_counted": ["torch", "numpy", "torchaudio", "encodec"]
+  },
+  "not_passed": [
+    "final_tail_handling",
+    "human_intelligibility",
+    "mobile_performance",
+    "full_duplex_operation",
+    "hinglish_support",
+    "production_readiness"
+  ],
+  "preserved": [
+    "MD-004 through MD-004E reports",
+    "failed C1, C2, C3, and FSQ experiment records"
+  ]
+}

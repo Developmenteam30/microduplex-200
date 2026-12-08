@@ -1,0 +1,76 @@
+{
+  "stamp_utc": "2026-12-07T08:09:39Z",
+  "project_status": "PROJECT_HOLD",
+  "training_status": "TRAINING_BLOCKED",
+  "training_authorized": false,
+  "real_training_executed": false,
+  "recruitment_enabled": false,
+  "external_dataset_downloads_enabled": false,
+  "decision": "DENY",
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Revised consent approved",
+      "passed": false,
+      "evidence": "datasets/collection/consent_review.json",
+      "detail": "stored consent md003a2-draft-1 approved=False"
+    },
+    {
+      "id": "G2",
+      "name": "Data-use rights verified",
+      "passed": false,
+      "evidence": "reports/md014_public_dataset_register.json",
+      "detail": "no corpus accepted for training"
+    },
+    {
+      "id": "G3",
+      "name": "Project hold formally lifted",
+      "passed": false,
+      "evidence": "docs/MD003A5_PROJECT_HOLD.md",
+      "detail": "PROJECT_HOLD"
+    },
+    {
+      "id": "G4",
+      "name": "Collection or download separately authorized",
+      "passed": false,
+      "evidence": "docs/MD003A5_PROJECT_HOLD.md",
+      "detail": "recruitment and dataset acceptance stay disabled"
+    },
+    {
+      "id": "G5",
+      "name": "Dataset provenance verified",
+      "passed": false,
+      "evidence": "reports/md014_final_verdict.json",
+      "detail": "conversational_two_channel_seconds=0"
+    },
+    {
+      "id": "G6",
+      "name": "Conversational annotation verified",
+      "passed": false,
+      "evidence": "reports/md014_annotation_readiness.json",
+      "detail": "annotated conversations are not an approved set"
+    },
+    {
+      "id": "G7",
+      "name": "Teacher supervision ready",
+      "passed": false,
+      "evidence": "reports/md013_teacher_readiness.json",
+      "detail": "no teacher checkpoint is approved"
+    },
+    {
+      "id": "G8",
+      "name": "Candidate C readiness review passed",
+      "passed": false,
+      "evidence": "reports/md013_final_verdict.json",
+      "detail": "readiness verdict TRAINING_BLOCKED"
+    },
+    {
+      "id": "G9",
+      "name": "Explicit written training authorization",
+      "passed": false,
+      "evidence": null,
+      "detail": "no written training authorization is stored"
+    }
+  ],
+  "bypass_accepted": false
+}

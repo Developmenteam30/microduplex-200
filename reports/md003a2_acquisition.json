@@ -1,0 +1,65 @@
+{
+  "experiment_id": "MD-003A2",
+  "training_started": false,
+  "model_frozen": false,
+  "recordings_seen": 0,
+  "usable_recordings": 0,
+  "usable_seconds": 0.0,
+  "usable_minutes": 0.0,
+  "language_seconds": {
+    "hindi": 0.0,
+    "english": 0.0,
+    "hinglish": 0.0
+  },
+  "language_minutes": {
+    "hindi": 0.0,
+    "english": 0.0,
+    "hinglish": 0.0
+  },
+  "speaker_count": 0,
+  "consent_approved_usable": 0,
+  "consent_rejected": 0,
+  "splits": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "failed_reason_counts": {},
+  "issues": [],
+  "pilot_target_seconds": {
+    "hindi": 1800.0,
+    "english": 1800.0,
+    "hinglish": 1800.0
+  },
+  "pilot_shortfall_seconds": {
+    "hindi": 1800.0,
+    "english": 1800.0,
+    "hinglish": 1800.0
+  },
+  "ready_for_md003b": false,
+  "c1_noise_loss_used_as_evidence": false,
+  "speech_gate_usable_recordings": 0,
+  "existing_speech_checks_unchanged": true,
+  "consent_version": "md003a2-draft-1",
+  "acquisition_spec_ready": true,
+  "collection_materials_ready": true,
+  "template_path": "datasets/collection/manifest_template.json",
+  "template_recording_count": 0,
+  "template_consent_version": "md003a2-draft-1",
+  "consent_version_matches_template": true,
+  "corpus_manifest_rows": 0,
+  "audio_file_count": 0,
+  "dataset_file_count": 0,
+  "collection_targets_minutes": {
+    "hindi": 30,
+    "english": 30,
+    "hinglish": 30
+  },
+  "legal_review_completed": false,
+  "blockers": [
+    "Consent text is a draft and has not had the required review.",
+    "No participant has been recorded.",
+    "No consented manifest rows exist under datasets/manifests.",
+    "MD-003B remains blocked until a reviewed corpus passes validation."
+  ]
+}

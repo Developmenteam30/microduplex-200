@@ -1,0 +1,30 @@
+{
+  "stamp_utc": "2026-12-07T08:09:39Z",
+  "source": "reports/md013_hardware_feasibility.json",
+  "measured": {
+    "cpu_context_1200_forward_seconds": 0.14948266699866508,
+    "cpu_context_1200_backward_seconds": 0.2479218749995198,
+    "mps_context_1200_forward_seconds": 0.5066267920010432,
+    "mps_context_1200_backward_seconds": 0.5673849160011741,
+    "rss_cpu_after_backward_bytes": 1004224512,
+    "rss_mps_after_backward_bytes": 509362176,
+    "parameter_bytes": 15930880,
+    "gradient_bytes": 15930880,
+    "adam_moment_bytes_estimate": 31861760,
+    "optimizer_step_included": false,
+    "batch": 1
+  },
+  "extrapolation": {
+    "label": "not_a_measured_epoch",
+    "cpu_graph_seconds_per_audio_hour": 89.4160219495916,
+    "mps_graph_seconds_per_audio_hour": 241.6526343004989,
+    "dataloader_included": false,
+    "codec_encode_included": false,
+    "local_m1_production_training_claimed": false
+  },
+  "external_gpu": {
+    "measured": false,
+    "launched": false,
+    "planning_note": "A GPU with at least 16 GB of memory is the planning assumption for a batch above 1. No such device was timed."
+  }
+}

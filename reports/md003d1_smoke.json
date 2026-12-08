@@ -1,0 +1,248 @@
+{
+  "experiment": "fsq",
+  "smoke": true,
+  "steps": 2,
+  "selected_step": 2,
+  "selection_score": null,
+  "seed": 20261202,
+  "batch_size": 1,
+  "frames_per_step": 16,
+  "learning_rate": 0.0001,
+  "hardware": "macOS-26.5.2-x86_64-i386-64bit",
+  "training_seconds": 4.40101029199991,
+  "peak_rss_bytes": 478863360,
+  "architecture": {
+    "sample_rate": 24000,
+    "strides": [
+      4,
+      5,
+      6,
+      4
+    ],
+    "hop_samples": 480,
+    "frame_seconds": 0.02,
+    "frame_rate_hz": 50.0,
+    "latent_dimensions": 16,
+    "levels": [
+      7,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "bits_per_frame": 37.63627634536804,
+    "scalar_tokens_per_second": 800.0,
+    "receptive_field_samples": 3230,
+    "algorithmic_latency_seconds": 0.02,
+    "quantizer_parameters": 0,
+    "parameters": 3454609,
+    "quantizer": "finite_scalar_quantization",
+    "embedding_table": false,
+    "output_activation": "tanh"
+  },
+  "checkpoint": "checkpoints/md003d1/fsq/best.pt",
+  "checkpoint_sha256": "d7d34c38acbf88de47c18635414befe78731c2ddbd565180d5e52983d373cc5e",
+  "checkpoint_reloaded": true,
+  "quantized_matches_dequantized": true,
+  "offline_vs_streaming_max_abs": 1.8812716007232666e-07,
+  "protected_hashes": {
+    "c3": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+    "c3d": "47fd9a5cc4a650a1f3ed66c694c59fcdb76922a0343e47f96b6f78762a70750a"
+  },
+  "protected_unchanged": true,
+  "codec_frozen": false,
+  "test_split_used": false,
+  "quantization_loss": 0.0,
+  "latent_utilization": {
+    "dimensions": [
+      {
+        "dimension": 0,
+        "levels": 7,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8571428571428572,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "3": 64
+        }
+      },
+      {
+        "dimension": 1,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 2,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 3,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 4,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 5,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 6,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 7,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 8,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 9,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 10,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 11,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 12,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 13,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 14,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      },
+      {
+        "dimension": 15,
+        "levels": 5,
+        "levels_used": 1,
+        "dead_level_fraction": 0.8,
+        "perplexity": 1.0,
+        "entropy_nats": -0.0,
+        "histogram": {
+          "2": 64
+        }
+      }
+    ],
+    "mean_level_fraction_used": 0.19642857142857145
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "stamp_utc": "2026-12-07T08:09:39Z",
+  "downloaded": false,
+  "label": "planning_assumption",
+  "not_an_established_requirement": true,
+  "scales": {
+    "minimum_research_experiment": {
+      "hours_per_language": 2,
+      "languages": [
+        "hindi",
+        "english",
+        "hinglish"
+      ],
+      "sessions": 8,
+      "speaker_pairs": 8,
+      "reason": "2 hours is 540,000 frames at 75 Hz, enough for a loss curve on a speaker-disjoint split. It is not a diversity target."
+    },
+    "initial_usable_prototype": {
+      "hours_per_language": 20,
+      "sessions": 40,
+      "speaker_pairs": 40,
+      "reason": "Ten times the probe so each language has more than one room and more than one pair. Still not a commercial claim."
+    },
+    "commercial_quality_floor": {
+      "hours_per_language": 100,
+      "sessions": 100,
+      "speaker_pairs": 100,
+      "reason": "A reviewer-replaceable floor. No listening study has set this number."
+    }
+  },
+  "annotation_hours_per_recorded_hour": {
+    "value": 6,
+    "reason": "Unverified planning factor for two speakers plus overlap, interruption, and backchannel marks."
+  }
+}

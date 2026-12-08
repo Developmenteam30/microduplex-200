@@ -1,0 +1,29 @@
+# Phase 1 uses the Python standard library only.
+# Do not install this list into the global interpreter.
+#
+# Recorded for a later isolated environment. None of these were installed for MD-001.
+#
+# moshi
+#   Purpose: PyTorch teacher inference and the moshi.server runtime.
+#   Source: https://github.com/kyutai-labs/moshi
+#   Size: not installed. The PyTorch stack is large and the published bf16 checkpoint is 15.4 GB before dependencies.
+#   Supported Python in the Moshi README: 3.10 or newer, 3.12 recommended.
+#
+# moshi_mlx
+#   Purpose: Apple Silicon inference.
+#   The Moshi FAQ says an M1, and an 8 GB GPU, cannot run Moshi at the time of that document.
+#   This machine's default python3 is an x86_64 binary, which is the wrong build for MLX.
+#
+# moshi-finetune dependencies, including torch==2.6 and triton
+#   Purpose: LoRA or full fine-tuning of the 7B-class teacher.
+#   The project README reports about 39.6 GB peak allocated memory on one H100 for the recommended LoRA settings.
+#   Fine-tuning does not produce a sub-200 MB model.
+#
+# whisper_timestamped
+#   Purpose: transcript timestamps inside moshi-finetune's annotate.py.
+#   It is an external speech model and is out of scope for MD-001.
+#
+# Project-local .venv, not the global interpreter:
+#   CPython 3.12.13 x86_64, downloaded by uv (about 17 MB).
+#   torch==2.2.2, wheel about 144 MB, used to build and step the MD-003 codec.
+#   The interpreter is x86_64 because uv ran under Rosetta. It is not the native training stack.

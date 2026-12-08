@@ -1,0 +1,115 @@
+{
+  "experiment_id": "MD-003A5",
+  "status": "PROJECT_HOLD",
+  "status_derived_from_evidence": true,
+  "manual_status_ignored": "not_submitted",
+  "consent_version": "md003a2-draft-1",
+  "draft_document_sha256": "9cfaed1f03f1ceeccdbd96cb3fa7fc015753eda66b06813b38f3be779f94e581",
+  "stated_draft_sha256": "9cfaed1f03f1ceeccdbd96cb3fa7fc015753eda66b06813b38f3be779f94e581",
+  "draft_hash_matches_stated": true,
+  "approved_document_sha256": null,
+  "operations": {
+    "recruitment": false,
+    "recording_ingestion": false,
+    "dataset_acceptance": false,
+    "md003b_training": false
+  },
+  "blockers": [
+    {
+      "id": "data_controller",
+      "status": "open",
+      "complete": false,
+      "evidence_reference": null
+    },
+    {
+      "id": "participant_contact",
+      "status": "open",
+      "complete": false,
+      "evidence_reference": null
+    },
+    {
+      "id": "withdrawal_contact",
+      "status": "open",
+      "complete": false,
+      "evidence_reference": null
+    },
+    {
+      "id": "retention_and_deletion_policy",
+      "status": "open",
+      "complete": false,
+      "evidence_reference": null
+    },
+    {
+      "id": "consent_review_submission",
+      "status": "open",
+      "complete": false,
+      "evidence_reference": null
+    },
+    {
+      "id": "authorised_reviewer",
+      "status": "open",
+      "complete": false,
+      "evidence_reference": null
+    },
+    {
+      "id": "approval_decision",
+      "status": "open",
+      "complete": false,
+      "evidence_reference": null
+    },
+    {
+      "id": "approval_evidence",
+      "status": "open",
+      "complete": false,
+      "evidence_reference": null
+    },
+    {
+      "id": "approved_document_version_and_sha256",
+      "status": "open",
+      "complete": false,
+      "evidence_reference": null
+    }
+  ],
+  "evidence_log": [
+    {
+      "event_type": "project_hold_recorded",
+      "timestamp_utc": "2026-12-02T12:50:06Z",
+      "document_version": "md003a2-draft-1",
+      "document_sha256": "9cfaed1f03f1ceeccdbd96cb3fa7fc015753eda66b06813b38f3be779f94e581",
+      "evidence_reference": null,
+      "status_before": "not_submitted",
+      "status_after": "PROJECT_HOLD"
+    }
+  ],
+  "recruitment_allowed": false,
+  "recording_ingestion_allowed": false,
+  "dataset_acceptance_allowed": false,
+  "training_allowed": false,
+  "training_started": false,
+  "participant_count": 0,
+  "verified_facts": {
+    "consent_version": "md003a2-draft-1",
+    "draft_document_sha256": "9cfaed1f03f1ceeccdbd96cb3fa7fc015753eda66b06813b38f3be779f94e581",
+    "draft_hash_matches_stated": true,
+    "dataset_file_count": 0,
+    "corpus_manifest_rows": 0,
+    "usable_recordings": 0,
+    "usable_minutes": 0.0,
+    "participant_count": 0,
+    "training_started": false
+  },
+  "external_actions_not_occurred": [
+    "data_controller_designated",
+    "participant_contact_defined",
+    "withdrawal_contact_defined",
+    "retention_period_defined",
+    "consent_submitted_for_review",
+    "authorised_reviewer_identified",
+    "approval_decision_received",
+    "approval_evidence_recorded",
+    "approved_document_hash_recorded",
+    "participants_recruited",
+    "recordings_accepted",
+    "md003b_training_started"
+  ]
+}

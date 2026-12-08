@@ -1,0 +1,47 @@
+{
+  "stamp_utc": "2026-12-07T07:45:35Z",
+  "md016_tests_run": 5,
+  "md016_failures": 0,
+  "full_suite_run": 128,
+  "full_suite_passed": 128,
+  "full_suite_failed": 0,
+  "full_suite_skipped": 0,
+  "duration_seconds": 20.296008666999114,
+  "candidate_c_optimizer_steps": 0,
+  "encodec_synthetic_encode": {
+    "ok": true,
+    "issues": [],
+    "layout": "[batch, time, 8]",
+    "codebooks": 8,
+    "vocab": 1024,
+    "bits_per_codebook": 10,
+    "frame_hz": 75,
+    "tokens_per_second": 600,
+    "codec": "encodec_24khz_6kbps",
+    "decoded_shape": [
+      1,
+      1,
+      24000
+    ],
+    "decoder_length_delta": 0,
+    "checkpoint_modified": false,
+    "status": "measured"
+  },
+  "conversational_scores": {
+    "kind": "conversational_interface",
+    "scored": false,
+    "reason": "Synthetic fixtures do not produce conversational quality scores.",
+    "metrics": {
+      "hindi_response": null,
+      "english_response": null,
+      "hinglish_code_switching": null,
+      "turn_taking_accuracy": null,
+      "interruption_response_latency": null,
+      "overlap_handling": null,
+      "backchannel_timing": null,
+      "simultaneous_continuity": null,
+      "conversation_stability": null
+    },
+    "full_duplex_claimed": false
+  }
+}

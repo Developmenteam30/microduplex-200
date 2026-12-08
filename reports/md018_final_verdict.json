@@ -1,0 +1,45 @@
+{
+  "stamp_utc": "2026-12-07T08:31:39Z",
+  "verdict": "LEGAL_APPROVAL_EVIDENCE_MISSING",
+  "project_status": "PROJECT_HOLD",
+  "legal_approval_status": "NOT_VERIFIED",
+  "dataset_authorization_status": "NONE_APPROVED",
+  "training_authorized": false,
+  "selected_experiment": null,
+  "candidate_c_training_executed": false,
+  "candidate_c_optimizer_steps": 0,
+  "recruitment_enabled": false,
+  "external_dataset_downloads_enabled": false,
+  "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+  "parameters": 3982720,
+  "package_bytes": 109102409,
+  "package_budget_remaining_bytes": 90897591,
+  "outstanding_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+  ],
+  "next_human_decisions": [
+    "Provide the legal approval document path, date, body, scope, and hash.",
+    "Name the data controller, participant contact, withdrawal contact, and retention terms.",
+    "Decide whether local FLEURS audio may be used for a limited token experiment.",
+    "Issue a written G9 authorization only after G1 through G8 have evidence."
+  ],
+  "unknowns": [
+    "No legal-approval file, date, approving body, or signature is stored.",
+    "The project owner's name is not in the MD-018 instruction.",
+    "FLEURS speaker count is not in the local manifest.",
+    "Whether CC-BY-4.0 audio alone, without FLoRes text, is accepted for a token experiment is undecided."
+  ],
+  "evidence": [
+    "datasets/collection/consent_review.json",
+    "docs/MD003A5_PROJECT_HOLD.md",
+    "docs/MD015_APPROVAL_MATRIX.md"
+  ]
+}

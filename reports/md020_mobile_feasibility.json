@@ -1,0 +1,25 @@
+{
+  "android": {
+    "status": "NOT_TESTED",
+    "reason": "No Android device was attached."
+  },
+  "ios": {
+    "status": "NOT_TESTED",
+    "reason": "No iPhone was attached."
+  },
+  "m1_result_is_mobile_result": false,
+  "abstractions": [
+    "model load",
+    "microphone capture",
+    "speaker playback",
+    "session state",
+    "package path"
+  ],
+  "neural_package_limit_bytes": 200000000,
+  "offline_required": true,
+  "battery": "NOT_TESTED",
+  "stamp_utc": "2026-12-07T09:09:40Z",
+  "unknowns": [
+    "Battery and on-device latency are unmeasured."
+  ]
+}

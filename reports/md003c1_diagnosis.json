@@ -1,0 +1,79 @@
+{
+  "checkpoint": "checkpoints/md003b3/c3/best.pt",
+  "checkpoint_modified": false,
+  "clips_per_language": 16,
+  "frames": 4,
+  "codebooks": [
+    {
+      "codebook": 0,
+      "used_codes": 1,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.9990234375,
+      "entropy_nats": -0.0,
+      "perplexity": 1.0,
+      "most_common_fraction": 1.0
+    },
+    {
+      "codebook": 1,
+      "used_codes": 3,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.9970703125,
+      "entropy_nats": 1.0397207708399179,
+      "perplexity": 2.82842712474619,
+      "most_common_fraction": 0.5
+    },
+    {
+      "codebook": 2,
+      "used_codes": 4,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.99609375,
+      "entropy_nats": 1.3862943611198906,
+      "perplexity": 4.0,
+      "most_common_fraction": 0.25
+    },
+    {
+      "codebook": 3,
+      "used_codes": 3,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.9970703125,
+      "entropy_nats": 1.0397207708399179,
+      "perplexity": 2.82842712474619,
+      "most_common_fraction": 0.5
+    }
+  ],
+  "mean_frame_code_change_rate": 0.5833333432674408,
+  "latent": {
+    "hindi": {
+      "latent_std": 0.016988288261927664,
+      "latent_abs_mean": 0.013478389475494623,
+      "quantized_std": 0.01456721592694521,
+      "quantized_abs_mean": 0.011917074210941792,
+      "relative_quantized_energy": 0.73709412291646
+    },
+    "english": {
+      "latent_std": 0.017002729349769652,
+      "latent_abs_mean": 0.013490050623659045,
+      "quantized_std": 0.01456721592694521,
+      "quantized_abs_mean": 0.011917074210941792,
+      "relative_quantized_energy": 0.7358298376202583
+    }
+  },
+  "waveform": {
+    "hindi": {
+      "reference_std": 0.011996058033595602,
+      "reconstruction_std": 0.006071776559110731,
+      "correlation": -0.026279704845776766
+    },
+    "english": {
+      "reference_std": 0.010664662406270509,
+      "reconstruction_std": 0.006071776588214561,
+      "correlation": 0.003682684097803059
+    }
+  },
+  "codebook_weight_std": [
+    0.0006391726201400161,
+    0.0007196343503892422,
+    0.0008679481106810272,
+    0.0008954626973718405
+  ]
+}

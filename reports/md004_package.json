@@ -1,0 +1,55 @@
+{
+  "test_split_used": false,
+  "training_performed": false,
+  "hashes_unchanged": true,
+  "hashes": {
+    "fsq": "7767a299b9ec5173362b25c14f5af013bab9485bda8123fdbdb818884921254d",
+    "c3": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+    "c3d": "47fd9a5cc4a650a1f3ed66c694c59fcdb76922a0343e47f96b6f78762a70750a",
+    "train_manifest": "dbcb3f271f021870c8622e99a0a4b0c4c6680f97012634fd05ab32618831dca2",
+    "eval_manifest": "6b1246bd3f69b972f637eda803bc7fba30fc55a768e034267afff59271e75486",
+    "fsq_d3": "680a8279cf0f959a73b16537bc8d72e9c517d5e5662481be58032c237c856e44"
+  },
+  "window_samples": 48000,
+  "minimum_samples": 24000,
+  "sample_rate": 24000,
+  "candidates": {
+    "encodec_24khz_6kbps": {
+      "parameters": 14851810,
+      "naive_int8_bytes": 23421542,
+      "naive_int8_quality_measured": false,
+      "naive_int8_note": "Per-tensor int8 storage of the loaded floating weights. Reconstruction was not repeated with these integers.",
+      "official_checkpoint_bytes": 93171529,
+      "official_checkpoint_path": "/Users/raghunathsingh/.cache/torch/hub/checkpoints/encodec_24khz-d7cc33bc.th"
+    },
+    "encodec_24khz_24kbps": {
+      "parameters": 14851810,
+      "naive_int8_bytes": 23422050,
+      "naive_int8_quality_measured": false,
+      "naive_int8_note": "Per-tensor int8 storage of the loaded floating weights. Reconstruction was not repeated with these integers.",
+      "official_checkpoint_bytes": 93171529,
+      "official_checkpoint_path": "/Users/raghunathsingh/.cache/torch/hub/checkpoints/encodec_24khz-d7cc33bc.th"
+    },
+    "snac_24khz": {
+      "parameters": 19842914,
+      "naive_int8_bytes": 20003822,
+      "naive_int8_quality_measured": false,
+      "naive_int8_note": "Per-tensor int8 storage of the loaded floating weights. Reconstruction was not repeated with these integers.",
+      "official_checkpoint_bytes": 79488254,
+      "config_bytes": 300
+    },
+    "mimi": {
+      "parameters": 79308609,
+      "naive_int8_bytes": 96359994,
+      "naive_int8_quality_measured": false,
+      "naive_int8_note": "Per-tensor int8 storage of the loaded floating weights. Reconstruction was not repeated with these integers.",
+      "official_checkpoint_bytes": 384649828,
+      "config_bytes": 1117
+    },
+    "dac_24khz": {
+      "checkpoint_bytes_from_github_release_0.0.4": 299001381,
+      "checkpoint_url": "https://github.com/descriptinc/descript-audio-codec/releases/download/0.0.4/weights_24khz.pth"
+    }
+  },
+  "neural_package_limit_bytes": 200000000
+}

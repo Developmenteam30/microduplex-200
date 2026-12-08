@@ -1,0 +1,80 @@
+{
+  "stamp_utc": "2026-12-07T07:29:01Z",
+  "verdict": "GOVERNANCE_PACKAGE_READY_FOR_REVIEW",
+  "reason": "The review package is written for a human and legal reading. PROJECT_HOLD is unchanged. Consent md003a2-draft-1 stays unapproved. The proposed text md015-consent-draft-0 is not an approval. No option was selected. No dataset status was raised. Training and recruitment stay off.",
+  "project_status": "PROJECT_HOLD",
+  "training_authorized": false,
+  "recruitment_authorized": false,
+  "downloads_authorized": false,
+  "option_selected": null,
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Revised consent approved",
+      "passed": false,
+      "evidence_reference": null,
+      "unlocks_next": false
+    },
+    {
+      "id": "G2",
+      "name": "Data-use rights verified",
+      "passed": false,
+      "evidence_reference": null,
+      "unlocks_next": false
+    },
+    {
+      "id": "G3",
+      "name": "Project hold formally lifted",
+      "passed": false,
+      "evidence_reference": null,
+      "unlocks_next": false
+    },
+    {
+      "id": "G4",
+      "name": "Data collection or download separately authorized",
+      "passed": false,
+      "evidence_reference": null,
+      "unlocks_next": false
+    },
+    {
+      "id": "G5",
+      "name": "Dataset provenance verified",
+      "passed": false,
+      "evidence_reference": null,
+      "unlocks_next": false
+    },
+    {
+      "id": "G6",
+      "name": "Conversational annotation verified",
+      "passed": false,
+      "evidence_reference": null,
+      "unlocks_next": false
+    },
+    {
+      "id": "G7",
+      "name": "Teacher supervision ready",
+      "passed": false,
+      "evidence_reference": null,
+      "unlocks_next": false
+    },
+    {
+      "id": "G8",
+      "name": "Candidate C training-readiness review passed",
+      "passed": false,
+      "evidence_reference": null,
+      "unlocks_next": false
+    },
+    {
+      "id": "G9",
+      "name": "Explicit written training authorization",
+      "passed": false,
+      "evidence_reference": null,
+      "unlocks_next": false
+    }
+  ],
+  "frozen_dialogue_sha256": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+  "frozen_adapter_sha256": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+  "frozen_encodec_sha256": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+  "candidate_c_configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+  "config_hash_present": true
+}

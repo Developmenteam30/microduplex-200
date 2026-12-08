@@ -1,0 +1,81 @@
+{
+  "experiment": "c3b",
+  "smoke": false,
+  "steps": 400,
+  "objective": {
+    "objective": "spectral",
+    "balanced": false
+  },
+  "seed": 20261202,
+  "source_checkpoint": "checkpoints/md003b3/c3/best.pt",
+  "source_sha256": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+  "source_unchanged": true,
+  "saved_checkpoint": "checkpoints/md003c1/c3b/best.pt",
+  "saved_sha256": "29db647044be13a48d1c9d7326abd0c52b3dba8015b8f38839a1ae7a150cea44",
+  "selected_step": 300,
+  "selection_score": 327606.86477284133,
+  "selection_uses": "validation objective on 8 Hindi and 8 English clips; final comparison uses STOI",
+  "test_split_used": false,
+  "original_overwritten": false,
+  "codec_frozen": false,
+  "peak_rss_bytes": 1523396608,
+  "caps_changed": false,
+  "validation": {
+    "hindi": {
+      "snr_db": -2.5480037048209234,
+      "stoi": 0.056639394433800574,
+      "estoi": 0.010103793925107893,
+      "log_spectral_distance": 4.622410913308461,
+      "spectral_convergence": 2.1445595762308907,
+      "waveform_l1": 0.030721785268366487,
+      "stoi_clips": 194,
+      "clips": 204
+    },
+    "english": {
+      "snr_db": -3.04859740039071,
+      "stoi": 0.0824998719905812,
+      "estoi": 0.021302075473105708,
+      "log_spectral_distance": 5.179661984796877,
+      "spectral_convergence": 4.303305013312234,
+      "waveform_l1": 0.038568414633005255,
+      "stoi_clips": 99,
+      "clips": 108
+    }
+  },
+  "codebooks": [
+    {
+      "codebook": 0,
+      "used_codes": 1,
+      "dead_code_fraction": 0.9990234375,
+      "perplexity": 1.0
+    },
+    {
+      "codebook": 1,
+      "used_codes": 4,
+      "dead_code_fraction": 0.99609375,
+      "perplexity": 4.0
+    },
+    {
+      "codebook": 2,
+      "used_codes": 3,
+      "dead_code_fraction": 0.9970703125,
+      "perplexity": 2.82842712474619
+    },
+    {
+      "codebook": 3,
+      "used_codes": 2,
+      "dead_code_fraction": 0.998046875,
+      "perplexity": 1.7547653506033232
+    }
+  ],
+  "streaming": {
+    "samples": 30720,
+    "encode_seconds": 0.44835083300131373,
+    "decode_seconds": 0.6299990410043392,
+    "offline_vs_streaming_max_abs": 0.013570279814302921,
+    "host": "desktop CPU, not a phone",
+    "full_duplex": false
+  },
+  "package_bytes": 50062454,
+  "human_listening_scored": false
+}

@@ -1,0 +1,40 @@
+{
+  "sample_rate": 24000,
+  "strides": [
+    4,
+    5,
+    6,
+    4
+  ],
+  "hop_samples": 480,
+  "frame_seconds": 0.02,
+  "frame_rate_hz": 50.0,
+  "latent_dimensions": 16,
+  "levels": [
+    7,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "bits_per_frame": 37.63627634536804,
+  "scalar_tokens_per_second": 800.0,
+  "receptive_field_samples": 3230,
+  "algorithmic_latency_seconds": 0.02,
+  "quantizer_parameters": 0,
+  "parameters": 3454609,
+  "quantizer": "finite_scalar_quantization",
+  "embedding_table": false,
+  "output_activation": "tanh"
+}

@@ -1,0 +1,29 @@
+{
+  "stamp_utc": "2026-12-07T08:51:27Z",
+  "decision": "REMOVE_PROJECT_HOLD",
+  "previous_status": "PROJECT_HOLD",
+  "new_status": "PROJECT_ACTIVE",
+  "authority": "Project owner",
+  "source": "Explicit project-owner instruction in the current project conversation",
+  "decision_date": "2026-12-07",
+  "reason": "Authorize continued project development and preparation instead of maintaining a blanket project hold.",
+  "project_status": "PROJECT_ACTIVE",
+  "project_hold": false,
+  "training_blocked": true,
+  "training_authorized": false,
+  "real_training_executed": false,
+  "candidate_c_optimizer_steps": 0,
+  "recruitment_enabled": false,
+  "external_dataset_downloads_enabled": false,
+  "synthetic_testing_enabled": true,
+  "engineering_work_enabled": true,
+  "legal_approval_verified": false,
+  "owner_legal_name": null,
+  "evidence": [
+    "docs/MD019_PROJECT_REACTIVATION_DECISION.md"
+  ],
+  "unknowns": [
+    "Legal approval document is not in the repository.",
+    "No data controller is named."
+  ]
+}

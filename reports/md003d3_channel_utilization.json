@@ -1,0 +1,1014 @@
+{
+  "baseline": {
+    "summary": {
+      "channels_over_99_percent_center": 8,
+      "mean_center_bin_percentage": 0.816738030849359
+    },
+    "dimensions": [
+      {
+        "dimension": 0,
+        "levels": 7,
+        "center_bin": 3,
+        "center_bin_percentage": 0.9203725961538461,
+        "entropy_nats": 0.3620018624902636,
+        "perplexity": 1.436201616869389,
+        "occupancy": {
+          "1": 312,
+          "2": 654,
+          "3": 18378,
+          "4": 623,
+          "5": 1
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9267003676470589,
+            "perplexity": 1.4054837998258571
+          },
+          "english": {
+            "center_bin_percentage": 0.9084201388888888,
+            "perplexity": 1.4910299099928004
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.7465945512820513,
+          0.9855769230769231,
+          0.9805689102564102,
+          0.96875
+        ],
+        "encoder_abs_mean": 0.14546734775761322,
+        "encoder_abs_max": 0.9599546194076538
+      },
+      {
+        "dimension": 1,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 1.0,
+        "entropy_nats": -0.0,
+        "perplexity": 1.0,
+        "occupancy": {
+          "2": 19968
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          },
+          "english": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "encoder_abs_mean": 0.06223635228166248,
+        "encoder_abs_max": 0.12948645651340485
+      },
+      {
+        "dimension": 2,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 1.0,
+        "entropy_nats": -0.0,
+        "perplexity": 1.0,
+        "occupancy": {
+          "2": 19968
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          },
+          "english": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "encoder_abs_mean": 0.07460796705130726,
+        "encoder_abs_max": 0.14699476957321167
+      },
+      {
+        "dimension": 3,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 1.0,
+        "entropy_nats": -0.0,
+        "perplexity": 1.0,
+        "occupancy": {
+          "2": 19968
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          },
+          "english": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "encoder_abs_mean": 0.11477023905787903,
+        "encoder_abs_max": 0.19422829151153564
+      },
+      {
+        "dimension": 4,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.9520733173076923,
+        "entropy_nats": 0.22251167926928989,
+        "perplexity": 1.2492104094302252,
+        "occupancy": {
+          "1": 648,
+          "2": 19011,
+          "3": 309
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9527420343137255,
+            "perplexity": 1.2463103171037326
+          },
+          "english": {
+            "center_bin_percentage": 0.9508101851851852,
+            "perplexity": 1.2546673544484546
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.8139022435897436,
+          0.999198717948718,
+          0.9985977564102564,
+          0.9965945512820513
+        ],
+        "encoder_abs_mean": 0.17976700272134996,
+        "encoder_abs_max": 0.6937131881713867
+      },
+      {
+        "dimension": 5,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.06255008012820513,
+        "entropy_nats": 0.23392725681128534,
+        "perplexity": 1.2635525740212643,
+        "occupancy": {
+          "1": 18719,
+          "2": 1249
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.0625765931372549,
+            "perplexity": 1.2636432623352964
+          },
+          "english": {
+            "center_bin_percentage": 0.0625,
+            "perplexity": 1.2633812503027273
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.25020032051282054,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "encoder_abs_mean": 0.29534493322231964,
+        "encoder_abs_max": 0.3502640128135681
+      },
+      {
+        "dimension": 6,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 1.0,
+        "entropy_nats": -0.0,
+        "perplexity": 1.0,
+        "occupancy": {
+          "2": 19968
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          },
+          "english": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "encoder_abs_mean": 0.15414311521808252,
+        "encoder_abs_max": 0.21430395543575287
+      },
+      {
+        "dimension": 7,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 1.0,
+        "entropy_nats": -0.0,
+        "perplexity": 1.0,
+        "occupancy": {
+          "2": 19968
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          },
+          "english": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "encoder_abs_mean": 0.011551258948896085,
+        "encoder_abs_max": 0.08668707311153412
+      },
+      {
+        "dimension": 8,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.046875,
+        "entropy_nats": 0.18920898053816695,
+        "perplexity": 1.208293435912422,
+        "occupancy": {
+          "2": 936,
+          "3": 19032
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.046875,
+            "perplexity": 1.208293435912422
+          },
+          "english": {
+            "center_bin_percentage": 0.046875,
+            "perplexity": 1.208293435912422
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.1875,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "encoder_abs_mean": 0.41954049270199717,
+        "encoder_abs_max": 0.5782504677772522
+      },
+      {
+        "dimension": 9,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.8598758012820513,
+        "entropy_nats": 0.4541842935408675,
+        "perplexity": 1.5748882124569683,
+        "occupancy": {
+          "1": 2486,
+          "2": 17170,
+          "3": 312
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.8671109068627451,
+            "perplexity": 1.5526416274199026
+          },
+          "english": {
+            "center_bin_percentage": 0.8462094907407407,
+            "perplexity": 1.6156882978474754
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.7904647435897436,
+          0.9170673076923077,
+          0.8974358974358975,
+          0.8345352564102564
+        ],
+        "encoder_abs_mean": 0.24879803821237054,
+        "encoder_abs_max": 0.4776688814163208
+      },
+      {
+        "dimension": 10,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.985176282051282,
+        "entropy_nats": 0.07714378534771019,
+        "perplexity": 1.0801973817831483,
+        "occupancy": {
+          "2": 19672,
+          "3": 296
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9856004901960784,
+            "perplexity": 1.078269387573205
+          },
+          "english": {
+            "center_bin_percentage": 0.984375,
+            "perplexity": 1.0838124127437503
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.9407051282051282,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "encoder_abs_mean": 0.19402352295471176,
+        "encoder_abs_max": 0.26042503118515015
+      },
+      {
+        "dimension": 11,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.9845252403846154,
+        "entropy_nats": 0.07986163481272186,
+        "perplexity": 1.0831371888262102,
+        "occupancy": {
+          "1": 309,
+          "2": 19659
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9846047794117647,
+            "perplexity": 1.082779239171558
+          },
+          "english": {
+            "center_bin_percentage": 0.984375,
+            "perplexity": 1.0838124127437503
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.9381009615384616,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "encoder_abs_mean": 0.04970043917376479,
+        "encoder_abs_max": 0.2700180113315582
+      },
+      {
+        "dimension": 12,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 1.0,
+        "entropy_nats": -0.0,
+        "perplexity": 1.0,
+        "occupancy": {
+          "2": 19968
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          },
+          "english": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "encoder_abs_mean": 0.07705199445141868,
+        "encoder_abs_max": 0.1732337474822998
+      },
+      {
+        "dimension": 13,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 1.0,
+        "entropy_nats": -0.0,
+        "perplexity": 1.0,
+        "occupancy": {
+          "2": 19968
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          },
+          "english": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "encoder_abs_mean": 0.028170894124572535,
+        "encoder_abs_max": 0.1689167320728302
+      },
+      {
+        "dimension": 14,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 1.0,
+        "entropy_nats": -0.0,
+        "perplexity": 1.0,
+        "occupancy": {
+          "2": 19968
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          },
+          "english": {
+            "center_bin_percentage": 1.0,
+            "perplexity": 1.0
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "encoder_abs_mean": 0.10811038398708497,
+        "encoder_abs_max": 0.23566894233226776
+      },
+      {
+        "dimension": 15,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.25636017628205127,
+        "entropy_nats": 0.5692152417905992,
+        "perplexity": 1.7668799336959133,
+        "occupancy": {
+          "2": 5119,
+          "3": 14849
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.25107230392156865,
+            "perplexity": 1.7568283817512538
+          },
+          "english": {
+            "center_bin_percentage": 0.26634837962962965,
+            "perplexity": 1.7853115411737792
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.29146634615384615,
+          0.15865384615384615,
+          0.2361778846153846,
+          0.3391426282051282
+        ],
+        "encoder_abs_mean": 0.24825629343794367,
+        "encoder_abs_max": 0.35971516370773315
+      }
+    ]
+  },
+  "candidate": {
+    "summary": {
+      "channels_over_99_percent_center": 3,
+      "mean_center_bin_percentage": 0.9143442007211539
+    },
+    "dimensions": [
+      {
+        "dimension": 0,
+        "levels": 7,
+        "center_bin": 3,
+        "center_bin_percentage": 0.6045673076923077,
+        "entropy_nats": 1.352594942010762,
+        "perplexity": 3.8674483249206366,
+        "occupancy": {
+          "0": 847,
+          "1": 1243,
+          "2": 2214,
+          "3": 12072,
+          "4": 1660,
+          "5": 1172,
+          "6": 760
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.6111366421568627,
+            "perplexity": 3.7283537224947305
+          },
+          "english": {
+            "center_bin_percentage": 0.5921585648148148,
+            "perplexity": 4.063124989402607
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.6796875,
+          0.7171474358974359,
+          0.5881410256410257,
+          0.4332932692307692
+        ],
+        "encoder_abs_mean": 0.3764665364558077,
+        "encoder_abs_max": 9.374555587768555
+      },
+      {
+        "dimension": 1,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.9455629006410257,
+        "entropy_nats": 0.25311507042635034,
+        "perplexity": 1.2880314826392742,
+        "occupancy": {
+          "0": 19,
+          "1": 606,
+          "2": 18881,
+          "3": 461,
+          "4": 1
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9649969362745098,
+            "perplexity": 1.1942081151203183
+          },
+          "english": {
+            "center_bin_percentage": 0.9088541666666666,
+            "perplexity": 1.4577104957156966
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.9939903846153846,
+          0.9639423076923077,
+          0.9364983974358975,
+          0.8878205128205128
+        ],
+        "encoder_abs_mean": 0.06135295992035303,
+        "encoder_abs_max": 1.6139166355133057
+      },
+      {
+        "dimension": 2,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.9880809294871795,
+        "entropy_nats": 0.07190853646651728,
+        "perplexity": 1.0745570567836888,
+        "occupancy": {
+          "1": 71,
+          "2": 19730,
+          "3": 167
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9944852941176471,
+            "perplexity": 1.0379824879065558
+          },
+          "english": {
+            "center_bin_percentage": 0.9759837962962963,
+            "perplexity": 1.1369218147365383
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.999198717948718,
+          0.9947916666666666,
+          0.985176282051282,
+          0.9731570512820513
+        ],
+        "encoder_abs_mean": 0.05344016428629845,
+        "encoder_abs_max": 0.7326931953430176
+      },
+      {
+        "dimension": 3,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.9958433493589743,
+        "entropy_nats": 0.029596292494289165,
+        "perplexity": 1.0300386156841785,
+        "occupancy": {
+          "1": 28,
+          "2": 19885,
+          "3": 55
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9982383578431373,
+            "perplexity": 1.0142107007585432
+          },
+          "english": {
+            "center_bin_percentage": 0.9913194444444444,
+            "perplexity": 1.0568217373955648
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          1.0,
+          0.9983974358974359,
+          0.9939903846153846,
+          0.9909855769230769
+        ],
+        "encoder_abs_mean": 0.04086624717070336,
+        "encoder_abs_max": 0.5646796226501465
+      },
+      {
+        "dimension": 4,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.7910657051282052,
+        "entropy_nats": 0.7653432871430469,
+        "perplexity": 2.149732223434273,
+        "occupancy": {
+          "0": 485,
+          "1": 1914,
+          "2": 15796,
+          "3": 1331,
+          "4": 442
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.8111979166666666,
+            "perplexity": 1.9997053447834483
+          },
+          "english": {
+            "center_bin_percentage": 0.7530381944444444,
+            "perplexity": 2.4192465934653327
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.9000400641025641,
+          0.8527644230769231,
+          0.7584134615384616,
+          0.6530448717948718
+        ],
+        "encoder_abs_mean": 0.21083670661525317,
+        "encoder_abs_max": 4.919225215911865
+      },
+      {
+        "dimension": 5,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.9603365384615384,
+        "entropy_nats": 0.1788200820946218,
+        "perplexity": 1.1958055779775096,
+        "occupancy": {
+          "0": 2,
+          "1": 725,
+          "2": 19176,
+          "3": 65
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9714307598039216,
+            "perplexity": 1.1464409282538246
+          },
+          "english": {
+            "center_bin_percentage": 0.9393807870370371,
+            "perplexity": 1.2836709686626693
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.9951923076923077,
+          0.9731570512820513,
+          0.9515224358974359,
+          0.9214743589743589
+        ],
+        "encoder_abs_mean": 0.14515950477131156,
+        "encoder_abs_max": 1.0351275205612183
+      },
+      {
+        "dimension": 6,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.9959435096153846,
+        "entropy_nats": 0.027804151429449062,
+        "perplexity": 1.028194294318296,
+        "occupancy": {
+          "1": 9,
+          "2": 19887,
+          "3": 72
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9978553921568627,
+            "perplexity": 1.0164607936197614
+          },
+          "english": {
+            "center_bin_percentage": 0.9923321759259259,
+            "perplexity": 1.0481616886039578
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          1.0,
+          0.9985977564102564,
+          0.9945913461538461,
+          0.9905849358974359
+        ],
+        "encoder_abs_mean": 0.022739703806500516,
+        "encoder_abs_max": 0.6814932823181152
+      },
+      {
+        "dimension": 7,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.9921374198717948,
+        "entropy_nats": 0.051263901561726735,
+        "perplexity": 1.0526006395854117,
+        "occupancy": {
+          "1": 92,
+          "2": 19811,
+          "3": 65
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9971660539215687,
+            "perplexity": 1.0216399311248243
+          },
+          "english": {
+            "center_bin_percentage": 0.9826388888888888,
+            "perplexity": 1.1043615810070602
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.9997996794871795,
+          0.9971955128205128,
+          0.9907852564102564,
+          0.9807692307692307
+        ],
+        "encoder_abs_mean": 0.02612858392664445,
+        "encoder_abs_max": 0.6272464394569397
+      },
+      {
+        "dimension": 8,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.9392027243589743,
+        "entropy_nats": 0.2766658539839546,
+        "perplexity": 1.3187256504841853,
+        "occupancy": {
+          "0": 18,
+          "1": 430,
+          "2": 18754,
+          "3": 751,
+          "4": 15
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9593290441176471,
+            "perplexity": 1.2194769384213835
+          },
+          "english": {
+            "center_bin_percentage": 0.9011863425925926,
+            "perplexity": 1.4993564064668035
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.9941907051282052,
+          0.9587339743589743,
+          0.9254807692307693,
+          0.8784054487179487
+        ],
+        "encoder_abs_mean": 0.09203172283849735,
+        "encoder_abs_max": 1.4830138683319092
+      },
+      {
+        "dimension": 9,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.8192107371794872,
+        "entropy_nats": 0.6621256730179153,
+        "perplexity": 1.9389094445272332,
+        "occupancy": {
+          "0": 254,
+          "1": 1897,
+          "2": 16358,
+          "3": 1267,
+          "4": 192
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.8438265931372549,
+            "perplexity": 1.7830227020121059
+          },
+          "english": {
+            "center_bin_percentage": 0.7727141203703703,
+            "perplexity": 2.2282139476670046
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.8501602564102564,
+          0.8854166666666666,
+          0.819511217948718,
+          0.7217548076923077
+        ],
+        "encoder_abs_mean": 0.17275794918268672,
+        "encoder_abs_max": 3.3545069694519043
+      },
+      {
+        "dimension": 10,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.9814703525641025,
+        "entropy_nats": 0.1049059624708717,
+        "perplexity": 1.1106061667852154,
+        "occupancy": {
+          "1": 158,
+          "2": 19598,
+          "3": 212
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9911917892156863,
+            "perplexity": 1.058057836707704
+          },
+          "english": {
+            "center_bin_percentage": 0.9631076388888888,
+            "perplexity": 1.2010091226753636
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.9993990384615384,
+          0.9903846153846154,
+          0.9767628205128205,
+          0.9593349358974359
+        ],
+        "encoder_abs_mean": 0.061029899006458575,
+        "encoder_abs_max": 0.7721505165100098
+      },
+      {
+        "dimension": 11,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.9217748397435898,
+        "entropy_nats": 0.3274095878615813,
+        "perplexity": 1.3873696105741065,
+        "occupancy": {
+          "0": 10,
+          "1": 415,
+          "2": 18406,
+          "3": 1118,
+          "4": 19
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9391850490196079,
+            "perplexity": 1.3012277611699326
+          },
+          "english": {
+            "center_bin_percentage": 0.8888888888888888,
+            "perplexity": 1.5444778958495375
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.9829727564102564,
+          0.9511217948717948,
+          0.905448717948718,
+          0.8475560897435898
+        ],
+        "encoder_abs_mean": 0.12604911069446736,
+        "encoder_abs_max": 1.6797791719436646
+      },
+      {
+        "dimension": 12,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.9595853365384616,
+        "entropy_nats": 0.19695865979143168,
+        "perplexity": 1.2176936999538386,
+        "occupancy": {
+          "1": 260,
+          "2": 19161,
+          "3": 538,
+          "4": 9
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9747242647058824,
+            "perplexity": 1.1428632132954382
+          },
+          "english": {
+            "center_bin_percentage": 0.9309895833333334,
+            "perplexity": 1.351115926982087
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.9955929487179487,
+          0.9731570512820513,
+          0.9543269230769231,
+          0.9152644230769231
+        ],
+        "encoder_abs_mean": 0.07708778438013315,
+        "encoder_abs_max": 1.4314353466033936
+      },
+      {
+        "dimension": 13,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.9748096955128205,
+        "entropy_nats": 0.13427784317492605,
+        "perplexity": 1.1437105476730827,
+        "occupancy": {
+          "1": 189,
+          "2": 19465,
+          "3": 314
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9856004901960784,
+            "perplexity": 1.0886520306241954
+          },
+          "english": {
+            "center_bin_percentage": 0.9544270833333334,
+            "perplexity": 1.2402743487119676
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.999198717948718,
+          0.9861778846153846,
+          0.9697516025641025,
+          0.9441105769230769
+        ],
+        "encoder_abs_mean": 0.04526337064788048,
+        "encoder_abs_max": 0.895833432674408
+      },
+      {
+        "dimension": 14,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.8670372596153846,
+        "entropy_nats": 0.49343902192552946,
+        "perplexity": 1.6379394548972261,
+        "occupancy": {
+          "0": 58,
+          "1": 539,
+          "2": 17313,
+          "3": 1951,
+          "4": 107
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.8883272058823529,
+            "perplexity": 1.5168223725725158
+          },
+          "english": {
+            "center_bin_percentage": 0.8268229166666666,
+            "perplexity": 1.8606556130627245
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.9184695512820513,
+          0.9128605769230769,
+          0.8557692307692307,
+          0.7810496794871795
+        ],
+        "encoder_abs_mean": 0.16607517804933628,
+        "encoder_abs_max": 2.3033483028411865
+      },
+      {
+        "dimension": 15,
+        "levels": 5,
+        "center_bin": 2,
+        "center_bin_percentage": 0.8928786057692307,
+        "entropy_nats": 0.3827308188569238,
+        "perplexity": 1.4662832811316084,
+        "occupancy": {
+          "0": 7,
+          "1": 200,
+          "2": 17829,
+          "3": 1907,
+          "4": 25
+        },
+        "by_language": {
+          "hindi": {
+            "center_bin_percentage": 0.9096200980392157,
+            "perplexity": 1.386735411125937
+          },
+          "english": {
+            "center_bin_percentage": 0.8612557870370371,
+            "perplexity": 1.609742239169142
+          }
+        },
+        "center_bin_percentage_by_time_quartile": [
+          0.9230769230769231,
+          0.9298878205128205,
+          0.8920272435897436,
+          0.8265224358974359
+        ],
+        "encoder_abs_mean": 0.17753406009575348,
+        "encoder_abs_max": 1.6736279726028442
+      }
+    ]
+  },
+  "quantization_was_not_trained": true,
+  "test_split_used": false,
+  "hashes_unchanged": true
+}

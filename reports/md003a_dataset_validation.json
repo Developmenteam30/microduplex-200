@@ -1,0 +1,49 @@
+{
+  "experiment_id": "MD-003A",
+  "training_started": false,
+  "model_frozen": false,
+  "recordings_seen": 0,
+  "usable_recordings": 0,
+  "usable_seconds": 0.0,
+  "usable_minutes": 0.0,
+  "language_seconds": {
+    "hindi": 0.0,
+    "english": 0.0,
+    "hinglish": 0.0
+  },
+  "language_minutes": {
+    "hindi": 0.0,
+    "english": 0.0,
+    "hinglish": 0.0
+  },
+  "speaker_count": 0,
+  "consent_approved_usable": 0,
+  "consent_rejected": 0,
+  "splits": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "failed_reason_counts": {},
+  "issues": [],
+  "pilot_target_seconds": {
+    "hindi": 1800.0,
+    "english": 1800.0,
+    "hinglish": 1800.0
+  },
+  "pilot_shortfall_seconds": {
+    "hindi": 1800.0,
+    "english": 1800.0,
+    "hinglish": 1800.0
+  },
+  "ready_for_md003b": false,
+  "c1_noise_loss_used_as_evidence": false,
+  "manifest": null,
+  "audio_file_count": 0,
+  "dataset_file_count": 0,
+  "notes": [
+    "No consented speech manifest is in datasets/manifests.",
+    "The 90-minute figure is the pilot target, not collected audio.",
+    "C1 noise-training loss is not used as speech-quality evidence."
+  ]
+}

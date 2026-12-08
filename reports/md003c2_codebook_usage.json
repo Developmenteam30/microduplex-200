@@ -1,0 +1,1163 @@
+{
+  "observation_steps": 50,
+  "inactive_below": 1,
+  "quantizer": "residual vector quantization with gradient-updated embeddings",
+  "ema": null,
+  "training_revivals": [
+    {
+      "observation_steps": 50,
+      "inactive_below": 1,
+      "quantizer": "residual_vector_quantization",
+      "embedding_update": "gradient",
+      "ema": null,
+      "codebooks": [
+        {
+          "codebook": 0,
+          "active_entries": 6,
+          "dead_entries": 1018,
+          "dead_code_fraction": 0.994140625,
+          "replaced_entries": 200,
+          "perplexity": 1.7254546257754118,
+          "assignment_histogram": {
+            "174": 1,
+            "1": 2,
+            "9": 1,
+            "3": 1,
+            "12": 1,
+            "0": 1018
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 1,
+          "active_entries": 6,
+          "dead_entries": 1018,
+          "dead_code_fraction": 0.994140625,
+          "replaced_entries": 200,
+          "perplexity": 4.801301248221165,
+          "assignment_histogram": {
+            "18": 1,
+            "12": 1,
+            "46": 1,
+            "62": 1,
+            "54": 1,
+            "8": 1,
+            "0": 1018
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 2,
+          "active_entries": 15,
+          "dead_entries": 1009,
+          "dead_code_fraction": 0.9853515625,
+          "replaced_entries": 200,
+          "perplexity": 7.636207531195599,
+          "assignment_histogram": {
+            "39": 1,
+            "1": 5,
+            "57": 1,
+            "7": 1,
+            "11": 2,
+            "5": 1,
+            "9": 1,
+            "42": 1,
+            "10": 1,
+            "4": 1,
+            "0": 1009
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 3,
+          "active_entries": 17,
+          "dead_entries": 1007,
+          "dead_code_fraction": 0.9833984375,
+          "replaced_entries": 200,
+          "perplexity": 6.571127441445861,
+          "assignment_histogram": {
+            "2": 1,
+            "1": 6,
+            "34": 1,
+            "14": 1,
+            "4": 2,
+            "9": 1,
+            "90": 1,
+            "16": 1,
+            "13": 1,
+            "5": 1,
+            "3": 1,
+            "0": 1007
+          },
+          "healthy_entries_replaced": 0
+        }
+      ]
+    },
+    {
+      "observation_steps": 50,
+      "inactive_below": 1,
+      "quantizer": "residual_vector_quantization",
+      "embedding_update": "gradient",
+      "ema": null,
+      "codebooks": [
+        {
+          "codebook": 0,
+          "active_entries": 47,
+          "dead_entries": 977,
+          "dead_code_fraction": 0.9541015625,
+          "replaced_entries": 200,
+          "perplexity": 24.90802627270626,
+          "assignment_histogram": {
+            "10": 3,
+            "2": 12,
+            "1": 17,
+            "4": 3,
+            "3": 3,
+            "6": 1,
+            "5": 4,
+            "22": 1,
+            "7": 1,
+            "39": 1,
+            "14": 1,
+            "0": 977
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 1,
+          "active_entries": 32,
+          "dead_entries": 992,
+          "dead_code_fraction": 0.96875,
+          "replaced_entries": 200,
+          "perplexity": 13.782591405625041,
+          "assignment_histogram": {
+            "6": 1,
+            "14": 1,
+            "3": 5,
+            "1": 10,
+            "5": 2,
+            "4": 2,
+            "2": 6,
+            "13": 3,
+            "21": 1,
+            "65": 1,
+            "0": 992
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 2,
+          "active_entries": 28,
+          "dead_entries": 996,
+          "dead_code_fraction": 0.97265625,
+          "replaced_entries": 200,
+          "perplexity": 15.316931028069368,
+          "assignment_histogram": {
+            "12": 1,
+            "3": 2,
+            "1": 11,
+            "22": 2,
+            "33": 1,
+            "5": 2,
+            "8": 1,
+            "2": 2,
+            "6": 1,
+            "9": 2,
+            "13": 1,
+            "7": 1,
+            "28": 1,
+            "0": 996
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 3,
+          "active_entries": 33,
+          "dead_entries": 991,
+          "dead_code_fraction": 0.9677734375,
+          "replaced_entries": 200,
+          "perplexity": 17.65244867246135,
+          "assignment_histogram": {
+            "1": 12,
+            "21": 2,
+            "3": 4,
+            "11": 1,
+            "2": 4,
+            "13": 1,
+            "5": 3,
+            "12": 1,
+            "4": 2,
+            "14": 1,
+            "36": 1,
+            "17": 1,
+            "0": 991
+          },
+          "healthy_entries_replaced": 0
+        }
+      ]
+    },
+    {
+      "observation_steps": 50,
+      "inactive_below": 1,
+      "quantizer": "residual_vector_quantization",
+      "embedding_update": "gradient",
+      "ema": null,
+      "codebooks": [
+        {
+          "codebook": 0,
+          "active_entries": 25,
+          "dead_entries": 999,
+          "dead_code_fraction": 0.9755859375,
+          "replaced_entries": 200,
+          "perplexity": 12.657689793426417,
+          "assignment_histogram": {
+            "1": 6,
+            "2": 5,
+            "3": 4,
+            "7": 1,
+            "13": 2,
+            "19": 1,
+            "8": 1,
+            "5": 1,
+            "10": 1,
+            "50": 1,
+            "33": 1,
+            "14": 1,
+            "0": 999
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 1,
+          "active_entries": 29,
+          "dead_entries": 995,
+          "dead_code_fraction": 0.9716796875,
+          "replaced_entries": 200,
+          "perplexity": 13.630795736885611,
+          "assignment_histogram": {
+            "50": 1,
+            "2": 9,
+            "3": 4,
+            "13": 1,
+            "33": 1,
+            "1": 6,
+            "4": 3,
+            "17": 2,
+            "15": 1,
+            "7": 1,
+            "0": 995
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 2,
+          "active_entries": 33,
+          "dead_entries": 991,
+          "dead_code_fraction": 0.9677734375,
+          "replaced_entries": 200,
+          "perplexity": 19.491704104239023,
+          "assignment_histogram": {
+            "5": 2,
+            "1": 10,
+            "7": 2,
+            "15": 2,
+            "22": 1,
+            "12": 1,
+            "3": 4,
+            "9": 1,
+            "13": 1,
+            "14": 1,
+            "8": 1,
+            "2": 5,
+            "4": 1,
+            "32": 1,
+            "0": 991
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 3,
+          "active_entries": 35,
+          "dead_entries": 989,
+          "dead_code_fraction": 0.9658203125,
+          "replaced_entries": 200,
+          "perplexity": 18.43464181215937,
+          "assignment_histogram": {
+            "6": 2,
+            "1": 15,
+            "7": 1,
+            "2": 2,
+            "34": 1,
+            "27": 1,
+            "4": 2,
+            "15": 1,
+            "3": 3,
+            "5": 2,
+            "9": 1,
+            "10": 1,
+            "8": 2,
+            "24": 1,
+            "0": 989
+          },
+          "healthy_entries_replaced": 0
+        }
+      ]
+    },
+    {
+      "observation_steps": 50,
+      "inactive_below": 1,
+      "quantizer": "residual_vector_quantization",
+      "embedding_update": "gradient",
+      "ema": null,
+      "codebooks": [
+        {
+          "codebook": 0,
+          "active_entries": 34,
+          "dead_entries": 990,
+          "dead_code_fraction": 0.966796875,
+          "replaced_entries": 200,
+          "perplexity": 16.929427510466653,
+          "assignment_histogram": {
+            "20": 1,
+            "4": 4,
+            "2": 6,
+            "1": 12,
+            "5": 2,
+            "13": 2,
+            "12": 2,
+            "3": 1,
+            "50": 1,
+            "6": 2,
+            "15": 1,
+            "0": 990
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 1,
+          "active_entries": 31,
+          "dead_entries": 993,
+          "dead_code_fraction": 0.9697265625,
+          "replaced_entries": 200,
+          "perplexity": 15.018165502445898,
+          "assignment_histogram": {
+            "2": 3,
+            "22": 1,
+            "1": 14,
+            "3": 3,
+            "4": 2,
+            "10": 1,
+            "6": 1,
+            "9": 1,
+            "19": 1,
+            "20": 1,
+            "26": 1,
+            "14": 1,
+            "37": 1,
+            "0": 993
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 2,
+          "active_entries": 39,
+          "dead_entries": 985,
+          "dead_code_fraction": 0.9619140625,
+          "replaced_entries": 200,
+          "perplexity": 29.210247576781853,
+          "assignment_histogram": {
+            "4": 4,
+            "1": 7,
+            "8": 1,
+            "5": 6,
+            "9": 4,
+            "3": 5,
+            "2": 5,
+            "11": 1,
+            "6": 2,
+            "7": 1,
+            "19": 1,
+            "13": 1,
+            "16": 1,
+            "0": 985
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 3,
+          "active_entries": 34,
+          "dead_entries": 990,
+          "dead_code_fraction": 0.966796875,
+          "replaced_entries": 200,
+          "perplexity": 15.915990219977699,
+          "assignment_histogram": {
+            "2": 6,
+            "1": 8,
+            "5": 2,
+            "18": 1,
+            "4": 3,
+            "3": 5,
+            "6": 5,
+            "66": 1,
+            "11": 2,
+            "7": 1,
+            "0": 990
+          },
+          "healthy_entries_replaced": 0
+        }
+      ]
+    },
+    {
+      "observation_steps": 50,
+      "inactive_below": 1,
+      "quantizer": "residual_vector_quantization",
+      "embedding_update": "gradient",
+      "ema": null,
+      "codebooks": [
+        {
+          "codebook": 0,
+          "active_entries": 49,
+          "dead_entries": 975,
+          "dead_code_fraction": 0.9521484375,
+          "replaced_entries": 200,
+          "perplexity": 28.68246403045808,
+          "assignment_histogram": {
+            "2": 11,
+            "1": 16,
+            "11": 1,
+            "4": 4,
+            "3": 7,
+            "19": 1,
+            "5": 2,
+            "9": 3,
+            "34": 1,
+            "7": 2,
+            "10": 1,
+            "0": 975
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 1,
+          "active_entries": 51,
+          "dead_entries": 973,
+          "dead_code_fraction": 0.9501953125,
+          "replaced_entries": 200,
+          "perplexity": 34.26642938370105,
+          "assignment_histogram": {
+            "7": 4,
+            "1": 16,
+            "4": 6,
+            "2": 11,
+            "3": 6,
+            "19": 1,
+            "17": 1,
+            "13": 1,
+            "8": 2,
+            "9": 3,
+            "0": 973
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 2,
+          "active_entries": 60,
+          "dead_entries": 964,
+          "dead_code_fraction": 0.94140625,
+          "replaced_entries": 200,
+          "perplexity": 43.65951900934813,
+          "assignment_histogram": {
+            "1": 21,
+            "2": 8,
+            "3": 10,
+            "9": 2,
+            "5": 6,
+            "4": 7,
+            "6": 3,
+            "10": 1,
+            "18": 1,
+            "11": 1,
+            "0": 964
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 3,
+          "active_entries": 49,
+          "dead_entries": 975,
+          "dead_code_fraction": 0.9521484375,
+          "replaced_entries": 200,
+          "perplexity": 33.48071756502256,
+          "assignment_histogram": {
+            "3": 5,
+            "6": 1,
+            "2": 11,
+            "7": 1,
+            "5": 6,
+            "1": 14,
+            "4": 3,
+            "19": 1,
+            "8": 2,
+            "9": 2,
+            "11": 1,
+            "16": 1,
+            "14": 1,
+            "0": 975
+          },
+          "healthy_entries_replaced": 0
+        }
+      ]
+    },
+    {
+      "observation_steps": 50,
+      "inactive_below": 1,
+      "quantizer": "residual_vector_quantization",
+      "embedding_update": "gradient",
+      "ema": null,
+      "codebooks": [
+        {
+          "codebook": 0,
+          "active_entries": 41,
+          "dead_entries": 983,
+          "dead_code_fraction": 0.9599609375,
+          "replaced_entries": 200,
+          "perplexity": 24.39880929633687,
+          "assignment_histogram": {
+            "1": 19,
+            "8": 4,
+            "10": 2,
+            "21": 1,
+            "2": 4,
+            "5": 1,
+            "4": 2,
+            "9": 1,
+            "7": 2,
+            "23": 1,
+            "11": 2,
+            "16": 1,
+            "3": 1,
+            "0": 983
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 1,
+          "active_entries": 48,
+          "dead_entries": 976,
+          "dead_code_fraction": 0.953125,
+          "replaced_entries": 200,
+          "perplexity": 30.006956029191105,
+          "assignment_histogram": {
+            "1": 20,
+            "7": 3,
+            "5": 5,
+            "18": 2,
+            "13": 2,
+            "4": 4,
+            "3": 5,
+            "2": 4,
+            "19": 1,
+            "8": 1,
+            "6": 1,
+            "0": 976
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 2,
+          "active_entries": 48,
+          "dead_entries": 976,
+          "dead_code_fraction": 0.953125,
+          "replaced_entries": 200,
+          "perplexity": 25.119239570908224,
+          "assignment_histogram": {
+            "1": 24,
+            "2": 4,
+            "7": 1,
+            "3": 7,
+            "19": 1,
+            "12": 1,
+            "5": 1,
+            "4": 4,
+            "14": 1,
+            "21": 2,
+            "23": 1,
+            "9": 1,
+            "0": 976
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 3,
+          "active_entries": 53,
+          "dead_entries": 971,
+          "dead_code_fraction": 0.9482421875,
+          "replaced_entries": 200,
+          "perplexity": 28.812340646393416,
+          "assignment_histogram": {
+            "4": 5,
+            "1": 24,
+            "2": 9,
+            "21": 2,
+            "3": 5,
+            "5": 3,
+            "6": 1,
+            "11": 1,
+            "23": 1,
+            "7": 1,
+            "19": 1,
+            "0": 971
+          },
+          "healthy_entries_replaced": 0
+        }
+      ]
+    },
+    {
+      "observation_steps": 50,
+      "inactive_below": 1,
+      "quantizer": "residual_vector_quantization",
+      "embedding_update": "gradient",
+      "ema": null,
+      "codebooks": [
+        {
+          "codebook": 0,
+          "active_entries": 36,
+          "dead_entries": 988,
+          "dead_code_fraction": 0.96484375,
+          "replaced_entries": 200,
+          "perplexity": 18.007610767476045,
+          "assignment_histogram": {
+            "13": 1,
+            "4": 1,
+            "8": 1,
+            "3": 4,
+            "7": 1,
+            "1": 13,
+            "2": 5,
+            "5": 4,
+            "9": 1,
+            "6": 1,
+            "17": 1,
+            "50": 1,
+            "12": 1,
+            "19": 1,
+            "0": 988
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 1,
+          "active_entries": 49,
+          "dead_entries": 975,
+          "dead_code_fraction": 0.9521484375,
+          "replaced_entries": 200,
+          "perplexity": 30.347823881006647,
+          "assignment_histogram": {
+            "1": 18,
+            "3": 8,
+            "2": 6,
+            "8": 1,
+            "6": 2,
+            "10": 3,
+            "5": 4,
+            "4": 3,
+            "16": 1,
+            "11": 1,
+            "7": 1,
+            "30": 1,
+            "0": 975
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 2,
+          "active_entries": 52,
+          "dead_entries": 972,
+          "dead_code_fraction": 0.94921875,
+          "replaced_entries": 200,
+          "perplexity": 38.120763990342475,
+          "assignment_histogram": {
+            "2": 7,
+            "4": 7,
+            "10": 1,
+            "1": 17,
+            "5": 4,
+            "6": 4,
+            "3": 4,
+            "9": 2,
+            "11": 1,
+            "8": 1,
+            "7": 3,
+            "17": 1,
+            "0": 972
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 3,
+          "active_entries": 50,
+          "dead_entries": 974,
+          "dead_code_fraction": 0.951171875,
+          "replaced_entries": 200,
+          "perplexity": 33.887456979338694,
+          "assignment_histogram": {
+            "1": 17,
+            "11": 1,
+            "5": 5,
+            "9": 1,
+            "6": 8,
+            "2": 8,
+            "10": 1,
+            "4": 4,
+            "3": 3,
+            "23": 1,
+            "16": 1,
+            "0": 974
+          },
+          "healthy_entries_replaced": 0
+        }
+      ]
+    },
+    {
+      "observation_steps": 50,
+      "inactive_below": 1,
+      "quantizer": "residual_vector_quantization",
+      "embedding_update": "gradient",
+      "ema": null,
+      "codebooks": [
+        {
+          "codebook": 0,
+          "active_entries": 28,
+          "dead_entries": 996,
+          "dead_code_fraction": 0.97265625,
+          "replaced_entries": 200,
+          "perplexity": 15.786298614356273,
+          "assignment_histogram": {
+            "1": 5,
+            "2": 5,
+            "3": 6,
+            "4": 2,
+            "6": 3,
+            "5": 1,
+            "20": 1,
+            "22": 1,
+            "29": 1,
+            "17": 1,
+            "33": 1,
+            "15": 1,
+            "0": 996
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 1,
+          "active_entries": 36,
+          "dead_entries": 988,
+          "dead_code_fraction": 0.96484375,
+          "replaced_entries": 200,
+          "perplexity": 22.127794546296492,
+          "assignment_histogram": {
+            "1": 9,
+            "23": 2,
+            "2": 7,
+            "6": 3,
+            "5": 4,
+            "15": 2,
+            "3": 3,
+            "4": 3,
+            "22": 1,
+            "9": 1,
+            "11": 1,
+            "0": 988
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 2,
+          "active_entries": 40,
+          "dead_entries": 984,
+          "dead_code_fraction": 0.9609375,
+          "replaced_entries": 200,
+          "perplexity": 23.859760663837353,
+          "assignment_histogram": {
+            "3": 3,
+            "22": 1,
+            "10": 1,
+            "14": 3,
+            "1": 17,
+            "4": 5,
+            "7": 1,
+            "17": 1,
+            "2": 2,
+            "5": 3,
+            "20": 1,
+            "6": 1,
+            "11": 1,
+            "0": 984
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 3,
+          "active_entries": 36,
+          "dead_entries": 988,
+          "dead_code_fraction": 0.96484375,
+          "replaced_entries": 200,
+          "perplexity": 22.20038712341627,
+          "assignment_histogram": {
+            "2": 8,
+            "1": 9,
+            "7": 2,
+            "4": 5,
+            "10": 1,
+            "14": 1,
+            "9": 2,
+            "30": 1,
+            "16": 2,
+            "3": 2,
+            "18": 1,
+            "5": 1,
+            "8": 1,
+            "0": 988
+          },
+          "healthy_entries_replaced": 0
+        }
+      ]
+    },
+    {
+      "observation_steps": 50,
+      "inactive_below": 1,
+      "quantizer": "residual_vector_quantization",
+      "embedding_update": "gradient",
+      "ema": null,
+      "codebooks": [
+        {
+          "codebook": 0,
+          "active_entries": 21,
+          "dead_entries": 1003,
+          "dead_code_fraction": 0.9794921875,
+          "replaced_entries": 200,
+          "perplexity": 12.084361990309588,
+          "assignment_histogram": {
+            "1": 4,
+            "17": 1,
+            "7": 2,
+            "3": 2,
+            "9": 1,
+            "5": 1,
+            "12": 2,
+            "2": 2,
+            "15": 1,
+            "50": 1,
+            "34": 1,
+            "8": 1,
+            "6": 1,
+            "4": 1,
+            "0": 1003
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 1,
+          "active_entries": 31,
+          "dead_entries": 993,
+          "dead_code_fraction": 0.9697265625,
+          "replaced_entries": 200,
+          "perplexity": 22.57272528525919,
+          "assignment_histogram": {
+            "12": 4,
+            "1": 6,
+            "2": 3,
+            "11": 1,
+            "10": 1,
+            "8": 2,
+            "4": 6,
+            "7": 1,
+            "5": 2,
+            "20": 2,
+            "13": 1,
+            "3": 1,
+            "6": 1,
+            "0": 993
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 2,
+          "active_entries": 48,
+          "dead_entries": 976,
+          "dead_code_fraction": 0.953125,
+          "replaced_entries": 200,
+          "perplexity": 34.271580352676544,
+          "assignment_histogram": {
+            "16": 1,
+            "10": 2,
+            "2": 12,
+            "6": 2,
+            "1": 14,
+            "8": 2,
+            "4": 4,
+            "9": 2,
+            "5": 4,
+            "11": 1,
+            "12": 1,
+            "7": 3,
+            "0": 976
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 3,
+          "active_entries": 41,
+          "dead_entries": 983,
+          "dead_code_fraction": 0.9599609375,
+          "replaced_entries": 200,
+          "perplexity": 29.5201269711777,
+          "assignment_histogram": {
+            "1": 11,
+            "9": 1,
+            "18": 1,
+            "7": 3,
+            "5": 4,
+            "16": 1,
+            "4": 5,
+            "6": 3,
+            "2": 3,
+            "10": 2,
+            "3": 5,
+            "14": 1,
+            "12": 1,
+            "0": 983
+          },
+          "healthy_entries_replaced": 0
+        }
+      ]
+    },
+    {
+      "observation_steps": 50,
+      "inactive_below": 1,
+      "quantizer": "residual_vector_quantization",
+      "embedding_update": "gradient",
+      "ema": null,
+      "codebooks": [
+        {
+          "codebook": 0,
+          "active_entries": 30,
+          "dead_entries": 994,
+          "dead_code_fraction": 0.970703125,
+          "replaced_entries": 200,
+          "perplexity": 15.417534330375707,
+          "assignment_histogram": {
+            "1": 8,
+            "6": 4,
+            "2": 6,
+            "7": 1,
+            "8": 1,
+            "5": 5,
+            "3": 1,
+            "50": 1,
+            "22": 1,
+            "21": 1,
+            "20": 1,
+            "0": 994
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 1,
+          "active_entries": 33,
+          "dead_entries": 991,
+          "dead_code_fraction": 0.9677734375,
+          "replaced_entries": 200,
+          "perplexity": 18.790681040256818,
+          "assignment_histogram": {
+            "25": 1,
+            "11": 4,
+            "2": 8,
+            "1": 11,
+            "15": 1,
+            "9": 1,
+            "3": 1,
+            "7": 1,
+            "16": 1,
+            "19": 1,
+            "5": 1,
+            "4": 1,
+            "26": 1,
+            "0": 991
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 2,
+          "active_entries": 30,
+          "dead_entries": 994,
+          "dead_code_fraction": 0.970703125,
+          "replaced_entries": 200,
+          "perplexity": 18.5910703749937,
+          "assignment_histogram": {
+            "4": 5,
+            "1": 7,
+            "2": 4,
+            "11": 2,
+            "7": 1,
+            "23": 1,
+            "8": 1,
+            "12": 2,
+            "13": 1,
+            "10": 1,
+            "3": 2,
+            "6": 1,
+            "9": 1,
+            "37": 1,
+            "0": 994
+          },
+          "healthy_entries_replaced": 0
+        },
+        {
+          "codebook": 3,
+          "active_entries": 27,
+          "dead_entries": 997,
+          "dead_code_fraction": 0.9736328125,
+          "replaced_entries": 200,
+          "perplexity": 18.4132121155845,
+          "assignment_histogram": {
+            "5": 4,
+            "1": 5,
+            "3": 4,
+            "9": 1,
+            "7": 1,
+            "28": 1,
+            "6": 3,
+            "19": 2,
+            "4": 2,
+            "23": 1,
+            "8": 2,
+            "16": 1,
+            "0": 997
+          },
+          "healthy_entries_replaced": 0
+        }
+      ]
+    }
+  ],
+  "validation_c3d": [
+    {
+      "codebook": 0,
+      "active_entries": 5,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.9951171875,
+      "perplexity": 2.481612957605599,
+      "assignment_histogram": {
+        "219": 3744,
+        "226": 312,
+        "227": 312,
+        "228": 312,
+        "229": 312
+      }
+    },
+    {
+      "codebook": 1,
+      "active_entries": 8,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.9921875,
+      "perplexity": 4.82640781126271,
+      "assignment_histogram": {
+        "237": 2167,
+        "106": 1278,
+        "6": 323,
+        "97": 312,
+        "176": 311,
+        "119": 303,
+        "8": 297,
+        "14": 1
+      }
+    },
+    {
+      "codebook": 2,
+      "active_entries": 10,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.990234375,
+      "perplexity": 3.8265878481673856,
+      "assignment_histogram": {
+        "34": 2170,
+        "498": 1573,
+        "179": 622,
+        "17": 312,
+        "143": 308,
+        "588": 3,
+        "880": 1,
+        "99": 1,
+        "908": 1,
+        "804": 1
+      }
+    },
+    {
+      "codebook": 3,
+      "active_entries": 8,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.9921875,
+      "perplexity": 3.3856555551778134,
+      "assignment_histogram": {
+        "85": 2771,
+        "229": 1267,
+        "100": 312,
+        "353": 311,
+        "135": 310,
+        "101": 16,
+        "675": 3,
+        "17": 2
+      }
+    }
+  ],
+  "validation_baseline": [
+    {
+      "codebook": 0,
+      "active_entries": 1,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.9990234375,
+      "perplexity": 1.0,
+      "assignment_histogram": {
+        "83": 4992
+      }
+    },
+    {
+      "codebook": 1,
+      "active_entries": 3,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.9970703125,
+      "perplexity": 1.8251174485039805,
+      "assignment_histogram": {
+        "613": 4056,
+        "975": 626,
+        "609": 310
+      }
+    },
+    {
+      "codebook": 2,
+      "active_entries": 4,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.99609375,
+      "perplexity": 1.9908613201724465,
+      "assignment_histogram": {
+        "459": 4056,
+        "162": 312,
+        "132": 312,
+        "216": 312
+      }
+    },
+    {
+      "codebook": 3,
+      "active_entries": 4,
+      "codebook_size": 1024,
+      "dead_code_fraction": 0.99609375,
+      "perplexity": 1.5950332816248196,
+      "assignment_histogram": {
+        "255": 4366,
+        "686": 312,
+        "187": 312,
+        "387": 2
+      }
+    }
+  ]
+}

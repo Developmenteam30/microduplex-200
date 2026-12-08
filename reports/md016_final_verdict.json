@@ -1,0 +1,18 @@
+{
+  "stamp_utc": "2026-12-07T07:45:35Z",
+  "verdict": "PIPELINE_PREPARED_WITH_WARNINGS",
+  "project_status": "PROJECT_HOLD",
+  "training_status": "TRAINING_BLOCKED",
+  "training_authorized": false,
+  "real_training_executed": false,
+  "recruitment_enabled": false,
+  "external_dataset_downloads_enabled": false,
+  "candidate_c_optimizer_steps": 0,
+  "frozen_assets_unchanged": true,
+  "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+  "prompt_configuration_sha256_mismatch": "f42d1fda449a2da990a27c5a510c6951f30e0b56ebdc17561a35142047e34220",
+  "parameter_count": 3982720,
+  "package_bytes": 109102409,
+  "package_remaining_bytes": 90897591,
+  "reason": "The pipeline runs on synthetic fixtures and the authorization gate denies real training. The MD-016 brief hash does not match the stored Candidate C configuration hash, and the yaml was not edited. No Candidate C optimizer step ran."
+}

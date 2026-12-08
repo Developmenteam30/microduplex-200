@@ -1,0 +1,44 @@
+{
+  "adapter_sha256_before": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+  "adapter_sha256_after": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+  "adapter_modified": false,
+  "checkpoint_bytes": 93171529,
+  "training_performed": false,
+  "test_split_used": false,
+  "hashes_unchanged": true,
+  "hashes": {
+    "fsq": "7767a299b9ec5173362b25c14f5af013bab9485bda8123fdbdb818884921254d",
+    "c3": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+    "c3d": "47fd9a5cc4a650a1f3ed66c694c59fcdb76922a0343e47f96b6f78762a70750a",
+    "train_manifest": "dbcb3f271f021870c8622e99a0a4b0c4c6680f97012634fd05ab32618831dca2",
+    "eval_manifest": "6b1246bd3f69b972f637eda803bc7fba30fc55a768e034267afff59271e75486",
+    "fsq_d3": "680a8279cf0f959a73b16537bc8d72e9c517d5e5662481be58032c237c856e44"
+  },
+  "hop_samples": 320,
+  "priming_samples": 2240,
+  "priming_ms": 93.33333333333334,
+  "neural_assets": {
+    "checkpoint_file_bytes": 93171529,
+    "state_dict_bytes": 93092872,
+    "encoder_parameter_bytes": 29703168,
+    "decoder_parameter_bytes": 29704072,
+    "quantizer_parameter_bytes": 0,
+    "quantizer_buffer_bytes": 33685632
+  },
+  "neural_package_bytes": 93171529,
+  "neural_package_limit_bytes": 200000000,
+  "remaining_dialogue_budget_bytes": 106828471,
+  "package_within_200mb": true,
+  "runtime_directories_bytes": {
+    "torch": 585318400,
+    "numpy": 105304064,
+    "encodec": 323584,
+    "torchaudio": 9502720
+  },
+  "runtime_directories_total_bytes": 700448768,
+  "application_download_bytes": null,
+  "application_download_note": "Desktop site-package sizes are not a phone application download. The checkpoint is the neural asset only.",
+  "installed_license": "CC BY-NC 4.0, read from encodec 0.1.1 dist-info and the v0.1.1 git tag",
+  "upstream_main_license": "MIT, read from facebookresearch/encodec main",
+  "commercial_use_cleared": false
+}

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "microduplex-200"
+version = "0.1.0"
+description = "Phase 1 research environment and teacher-evaluation framework for MicroDuplex-200."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["microduplex*", "evaluation*", "datasets*", "benchmarks*", "research*"]
+
+[tool.unittest]
+# Run from the repository root: PYTHONPATH=. python3 -m unittest discover -s tests

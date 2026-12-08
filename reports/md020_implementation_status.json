@@ -1,0 +1,126 @@
+{
+  "stamp_utc": "2026-12-07T09:09:40Z",
+  "scenarios": [
+    {
+      "id": 1,
+      "name": "hindi_conversation",
+      "expected": "A Hindi reply from a trained companion.",
+      "actual": "Language id 0 is accepted by an untrained forward. No Hindi speech was heard.",
+      "model": "untrained Candidate C",
+      "environment": "local synthetic tokens",
+      "result": "NOT_TESTED",
+      "limitation": "No trained weights and no listening test."
+    },
+    {
+      "id": 2,
+      "name": "english_conversation",
+      "expected": "An English reply from a trained companion.",
+      "actual": "Language id 1 is accepted. No English speech was heard.",
+      "model": "untrained Candidate C",
+      "environment": "local synthetic tokens",
+      "result": "NOT_TESTED",
+      "limitation": "No trained weights and no listening test."
+    },
+    {
+      "id": 3,
+      "name": "language_switch",
+      "expected": "The companion follows a Hindi/English switch.",
+      "actual": "The session language flag changes. The model was not evaluated on a switch.",
+      "model": "session flag, not a trained model",
+      "environment": "local",
+      "result": "SIMULATED",
+      "limitation": "A flag is not code-switching ability."
+    },
+    {
+      "id": 4,
+      "name": "user_interrupts",
+      "expected": "Playback stops when the user becomes active.",
+      "actual": "barge_in",
+      "model": "scheduler",
+      "environment": "synthetic flags",
+      "result": "SYNTHETIC_TEST",
+      "limitation": "One-frame scheduler yield. Not a learned barge-in."
+    },
+    {
+      "id": 5,
+      "name": "speak_during_playback",
+      "expected": "Input stays open while output is planned.",
+      "actual": {
+        "input_open": true,
+        "event": "overlap"
+      },
+      "model": "scheduler",
+      "environment": "synthetic flags",
+      "result": "SYNTHETIC_TEST",
+      "limitation": "Transport and scheduling only."
+    },
+    {
+      "id": 6,
+      "name": "backchannel",
+      "expected": "A short companion event while the user remains active.",
+      "actual": "backchannel",
+      "model": "scheduler",
+      "environment": "synthetic flags",
+      "result": "SYNTHETIC_TEST",
+      "limitation": "The event is a timer, not a learned backchannel."
+    },
+    {
+      "id": 7,
+      "name": "natural_pause",
+      "expected": "A pause frame while neither side is active.",
+      "actual": "pause",
+      "model": "scheduler",
+      "environment": "synthetic flags",
+      "result": "SYNTHETIC_TEST",
+      "limitation": "The pause is a frame counter."
+    },
+    {
+      "id": 8,
+      "name": "switch_personality",
+      "expected": "The preset changes without changing weights.",
+      "actual": {
+        "personality": "girlfriend",
+        "parameters_unchanged": true
+      },
+      "model": "personality presets",
+      "environment": "local",
+      "result": "SYNTHETIC_TEST",
+      "limitation": "Candidate C has not learned these personalities."
+    },
+    {
+      "id": 9,
+      "name": "offline_continuation",
+      "expected": "The session does not call a remote model.",
+      "actual": "The page and the forward run on this machine.",
+      "model": "local Candidate C",
+      "environment": "127.0.0.1",
+      "result": "MEASURED",
+      "limitation": "Offline here means no network model. It does not mean a phone build."
+    },
+    {
+      "id": 10,
+      "name": "long_context",
+      "expected": "A trained model holds a long conversation inside context 1200.",
+      "actual": "An untrained forward can be timed at context lengths up to 1200.",
+      "model": "untrained Candidate C",
+      "environment": "cpu",
+      "result": "MEASURED",
+      "limitation": "A timed forward is not conversation continuity."
+    }
+  ],
+  "microphone_started": false,
+  "candidate_trained": false,
+  "project_status": "PROJECT_ACTIVE",
+  "training_authorized": false,
+  "evidence_labels_used": [
+    "MEASURED",
+    "SYNTHETIC_TEST",
+    "SIMULATED",
+    "NOT_TESTED"
+  ],
+  "unknowns": [
+    "No listener scored speech.",
+    "Hindi, English, and Hinglish conversational quality were not tested.",
+    "No phone was measured."
+  ]
+}

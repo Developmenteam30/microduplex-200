@@ -1,0 +1,157 @@
+{
+  "verdict": "REALTIME_ARCHITECTURE_CANDIDATE_FOUND",
+  "reason": "b/fp32 and c/fp32 complete-frame p50 is at or under 13.333 ms at context 600 and context 1200 on this Mac, codec included, eight codebooks. The p99 of those cells is still over 13.333 ms, so this is not a no-underrun result. RTF 0.70 was not met. Android and iOS were not measured. The frozen d1 model was not replaced.",
+  "generated_at": "2026-12-07T12:11:55+05:30",
+  "mac_is_not_mobile": true,
+  "android_ios_measured": false,
+  "frozen_d1_replaced": false,
+  "tail": {
+    "adapter_modified": false,
+    "priming_samples": 2240,
+    "hop": 320,
+    "rows": [
+      {
+        "samples": 2240,
+        "official_length": 2240,
+        "stream_length": 2240,
+        "pending": 0,
+        "expected_pending_after_prime": 0,
+        "prefix": {
+          "compared": 2240,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "length_matches_official": true,
+        "input_samples": 2240,
+        "pending_matches_remainder": true
+      },
+      {
+        "samples": 2560,
+        "official_length": 2560,
+        "stream_length": 2560,
+        "pending": 0,
+        "expected_pending_after_prime": 0,
+        "prefix": {
+          "compared": 2560,
+          "max_abs": 8.568167686462402e-08,
+          "rms": 1.5223909599305743e-08
+        },
+        "length_matches_official": true,
+        "input_samples": 2560,
+        "pending_matches_remainder": true
+      },
+      {
+        "samples": 2561,
+        "official_length": 2880,
+        "stream_length": 2560,
+        "pending": 1,
+        "expected_pending_after_prime": 1,
+        "prefix": {
+          "compared": 2560,
+          "max_abs": 8.568167686462402e-08,
+          "rms": 1.5223909599305743e-08
+        },
+        "length_matches_official": false,
+        "input_samples": 2561,
+        "pending_matches_remainder": true
+      },
+      {
+        "samples": 5000,
+        "official_length": 5120,
+        "stream_length": 4800,
+        "pending": 200,
+        "expected_pending_after_prime": 200,
+        "prefix": {
+          "compared": 4800,
+          "max_abs": 1.7508864402770996e-07,
+          "rms": 3.2756118207175064e-08
+        },
+        "length_matches_official": false,
+        "input_samples": 5000,
+        "pending_matches_remainder": true
+      },
+      {
+        "samples": 2340,
+        "official_length": 2560,
+        "stream_length": 2240,
+        "pending": 100,
+        "expected_pending_after_prime": 100,
+        "prefix": {
+          "compared": 2240,
+          "max_abs": 7.82310962677002e-08,
+          "rms": 1.2814474599933561e-08
+        },
+        "length_matches_official": false,
+        "input_samples": 2340,
+        "pending_matches_remainder": true
+      }
+    ],
+    "zero_pad_probe": {
+      "body_samples": 2340,
+      "zeros_appended": 220,
+      "official_length": 2560,
+      "padded_stream_length": 2560,
+      "against_official_body": {
+        "compared": 2560,
+        "max_abs": 0.0408433573320508,
+        "rms": 0.006469251547964525
+      },
+      "equivalent": false
+    },
+    "proposal": "Emitted streaming audio is the primed offline prefix only when the lengths match in the table. A remainder below one hop stays pending. Filling that remainder with zeros is a different waveform, so it is not the official tail. A verified finalization would encode the original remainder with real samples, which this adapter cannot see until they arrive."
+  },
+  "duplex_structural": {
+    "user_while_companion_silent_frames": 11,
+    "companion_audio_generated": true,
+    "both_code_streams_present_in_step": true,
+    "user_silence_frames": 3,
+    "interrupt_dropped_samples": 2560,
+    "interrupt_clear_ms": 0.0053329995353124104,
+    "queued_samples_before_interrupt": 2560,
+    "cache_frames_before_interrupt": 14,
+    "cache_frames_after_interrupt": 14,
+    "frame_index_unchanged_by_interrupt": true,
+    "recovery_frames": 2,
+    "repeated_interrupts": 3,
+    "later_interrupts_clear_ms": [
+      0.005832999704580288,
+      0.0007499993444071151
+    ],
+    "frames_after_repeated_interrupts": 1,
+    "pending_after_partial": 100,
+    "heads": {
+      "companion_codes_shape": [
+        1,
+        8
+      ],
+      "codebook_steps": 8,
+      "codes_in_range": true,
+      "user_activity_shape": [
+        1,
+        2
+      ],
+      "companion_activity_shape": [
+        1,
+        2
+      ],
+      "turn_mode_shape": [
+        1,
+        4
+      ]
+    },
+    "semantic_backchannel": false,
+    "semantic_turn_taking": false,
+    "reason": "The d1 weights are the untrained initializer. Activity and turn heads run, but their values are not conversational behavior."
+  },
+  "assets": {
+    "dialogue_sha256": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+    "adapter_sha256": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+    "checkpoint_sha256": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+    "checkpoint_bytes": 93171529,
+    "hashes_ok": true,
+    "historical_unchanged": true,
+    "parameter_count_d1": 26114816,
+    "trained": false,
+    "optimizer_step": false
+  }
+}

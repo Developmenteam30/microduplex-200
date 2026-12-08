@@ -1,0 +1,12 @@
+{
+  "stamp_utc": "2026-12-07T07:11:22Z",
+  "verdict": "TRAINING_BLOCKED",
+  "reason": "Candidate C matches the MD-012 shape, the joint loss runs, a backward pass changes 0 weights, and the baseline checkpoint round-trips. Training stays closed because these gates are BLOCKED: hinglish_conversational, consented_recordings, two_channel_shared_clock, overlap_labels, interruption_labels, backchannel_labels, teacher_checkpoint, project_hold. A single synthetic backward was measured on 6 of 6 device/length cells. This verdict does not authorize a training run.",
+  "training_authorized": false,
+  "optimizer_step": false,
+  "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+  "parameter_count": 3982720,
+  "package_bytes": 109102409,
+  "package_remaining_bytes": 90897591,
+  "replaces_d1": false
+}

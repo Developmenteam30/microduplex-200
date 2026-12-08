@@ -1,0 +1,46 @@
+{
+  "stamp_utc": "2026-12-07T09:09:40Z",
+  "verdict": "PROTOTYPE_OPERATIONAL_WITH_WARNINGS",
+  "works": [
+    "Local page with personality and language controls",
+    "Scheduler keeps input open and cancels pending output on barge-in",
+    "Untrained Candidate C forward at 150, 600, and 1200 frames",
+    "Neural package under 200000000 bytes"
+  ],
+  "simulated": [
+    "Language switching flag",
+    "Personality presets"
+  ],
+  "synthetic_only": [
+    "Barge-in",
+    "overlap flag",
+    "backchannel timer",
+    "pause timer"
+  ],
+  "measured": [
+    "Dialogue-only forward times",
+    "package bytes",
+    "frozen hashes"
+  ],
+  "candidate_c_trained": false,
+  "natural_speech": false,
+  "neural_full_duplex": false,
+  "hindi": "NOT_TESTED",
+  "english": "NOT_TESTED",
+  "hinglish": "NOT_TESTED",
+  "package_within_200mb": true,
+  "mobile": "NOT_TESTED",
+  "production_blockers": [
+    "Training is not authorized",
+    "No consented conversational data",
+    "Model is untrained",
+    "Phones were not measured",
+    "EnCodec tail and the complete-frame deadline were not re-proven"
+  ],
+  "optimizer_steps": 0,
+  "unknowns": [
+    "No listener scored speech.",
+    "Hindi, English, and Hinglish conversational quality were not tested.",
+    "No phone was measured."
+  ]
+}

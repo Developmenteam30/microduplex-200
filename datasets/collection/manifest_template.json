@@ -1,0 +1,25 @@
+{
+  "experiment_id": "MD-003A2",
+  "description": "Empty acquisition manifest. Add a row only after a reviewed consent decision and a real 24 kHz WAV. This file is not a dataset.",
+  "consent_version": "md003a2-draft-1",
+  "legal_review_completed": false,
+  "recordings": [],
+  "required_fields": [
+    "recording_id",
+    "audio_path",
+    "sample_rate",
+    "language",
+    "script",
+    "transcript",
+    "consent_status",
+    "consent_record_id",
+    "consent_version",
+    "permitted_use",
+        "withdrawal_status",
+        "consent_timestamp",
+        "speaker_hash",
+    "speaker_hash_method",
+    "prompt_id",
+    "split"
+  ]
+}

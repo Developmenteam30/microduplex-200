@@ -1,0 +1,975 @@
+{
+  "milestone": "MD-009",
+  "torch": "2.2.2",
+  "python": "3.12.16",
+  "machine": "arm64",
+  "process_translated": 0,
+  "mps_available": true,
+  "parameter_count": 26114816,
+  "hashes_ok": true,
+  "historical_unchanged": true,
+  "kernel_sha256": "02e398e4d0421bb37458a07de93b0fc7130b4ca087ecc24a932444e6c582ce50",
+  "equivalence": {
+    "configs": {
+      "mps_dialogue": {
+        "uses_step_variant": true,
+        "codes_equal": true,
+        "steps": [
+          {
+            "codes_equal": true,
+            "hidden": {
+              "max_abs": 2.2351741790771484e-08,
+              "allclose_1e5": true
+            },
+            "user_activity": {
+              "max_abs": 2.3283064365386963e-09,
+              "allclose_1e5": true
+            },
+            "companion_activity": {
+              "max_abs": 1.862645149230957e-09,
+              "allclose_1e5": true
+            },
+            "turn_mode": {
+              "max_abs": 2.7939677238464355e-09,
+              "allclose_1e5": true
+            }
+          },
+          {
+            "codes_equal": true,
+            "hidden": {
+              "max_abs": 2.2351741790771484e-08,
+              "allclose_1e5": true
+            },
+            "user_activity": {
+              "max_abs": 2.3283064365386963e-09,
+              "allclose_1e5": true
+            },
+            "companion_activity": {
+              "max_abs": 1.862645149230957e-09,
+              "allclose_1e5": true
+            },
+            "turn_mode": {
+              "max_abs": 3.725290298461914e-09,
+              "allclose_1e5": true
+            }
+          },
+          {
+            "codes_equal": true,
+            "hidden": {
+              "max_abs": 1.1175870895385742e-08,
+              "allclose_1e5": true
+            },
+            "user_activity": {
+              "max_abs": 9.313225746154785e-10,
+              "allclose_1e5": true
+            },
+            "companion_activity": {
+              "max_abs": 1.862645149230957e-09,
+              "allclose_1e5": true
+            },
+            "turn_mode": {
+              "max_abs": 1.862645149230957e-09,
+              "allclose_1e5": true
+            }
+          },
+          {
+            "codes_equal": true,
+            "hidden": {
+              "max_abs": 2.9802322387695312e-08,
+              "allclose_1e5": true
+            },
+            "user_activity": {
+              "max_abs": 2.7939677238464355e-09,
+              "allclose_1e5": true
+            },
+            "companion_activity": {
+              "max_abs": 1.3969838619232178e-09,
+              "allclose_1e5": true
+            },
+            "turn_mode": {
+              "max_abs": 7.450580596923828e-09,
+              "allclose_1e5": true
+            }
+          }
+        ],
+        "kv": {
+          "frames": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "reference_frames": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "max_abs": 9.313225746154785e-09
+        }
+      },
+      "cpu_temporal_mps_depth": {
+        "uses_step_variant": false,
+        "codes_equal": true,
+        "steps": [
+          {
+            "codes_equal": true,
+            "hidden": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            },
+            "user_activity": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            },
+            "companion_activity": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            },
+            "turn_mode": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            }
+          },
+          {
+            "codes_equal": true,
+            "hidden": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            },
+            "user_activity": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            },
+            "companion_activity": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            },
+            "turn_mode": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            }
+          },
+          {
+            "codes_equal": true,
+            "hidden": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            },
+            "user_activity": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            },
+            "companion_activity": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            },
+            "turn_mode": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            }
+          },
+          {
+            "codes_equal": true,
+            "hidden": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            },
+            "user_activity": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            },
+            "companion_activity": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            },
+            "turn_mode": {
+              "max_abs": 0.0,
+              "allclose_1e5": true
+            }
+          }
+        ],
+        "kv": {
+          "frames": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "reference_frames": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "max_abs": 0.0
+        }
+      },
+      "mps_temporal_cpu_depth": {
+        "uses_step_variant": false,
+        "codes_equal": true,
+        "steps": [
+          {
+            "codes_equal": true,
+            "hidden": {
+              "max_abs": 2.2351741790771484e-08,
+              "allclose_1e5": true
+            },
+            "user_activity": {
+              "max_abs": 2.3283064365386963e-09,
+              "allclose_1e5": true
+            },
+            "companion_activity": {
+              "max_abs": 1.862645149230957e-09,
+              "allclose_1e5": true
+            },
+            "turn_mode": {
+              "max_abs": 2.7939677238464355e-09,
+              "allclose_1e5": true
+            }
+          },
+          {
+            "codes_equal": true,
+            "hidden": {
+              "max_abs": 2.2351741790771484e-08,
+              "allclose_1e5": true
+            },
+            "user_activity": {
+              "max_abs": 2.3283064365386963e-09,
+              "allclose_1e5": true
+            },
+            "companion_activity": {
+              "max_abs": 1.862645149230957e-09,
+              "allclose_1e5": true
+            },
+            "turn_mode": {
+              "max_abs": 3.725290298461914e-09,
+              "allclose_1e5": true
+            }
+          },
+          {
+            "codes_equal": true,
+            "hidden": {
+              "max_abs": 1.1175870895385742e-08,
+              "allclose_1e5": true
+            },
+            "user_activity": {
+              "max_abs": 9.313225746154785e-10,
+              "allclose_1e5": true
+            },
+            "companion_activity": {
+              "max_abs": 1.862645149230957e-09,
+              "allclose_1e5": true
+            },
+            "turn_mode": {
+              "max_abs": 1.862645149230957e-09,
+              "allclose_1e5": true
+            }
+          },
+          {
+            "codes_equal": true,
+            "hidden": {
+              "max_abs": 2.9802322387695312e-08,
+              "allclose_1e5": true
+            },
+            "user_activity": {
+              "max_abs": 2.7939677238464355e-09,
+              "allclose_1e5": true
+            },
+            "companion_activity": {
+              "max_abs": 1.3969838619232178e-09,
+              "allclose_1e5": true
+            },
+            "turn_mode": {
+              "max_abs": 7.450580596923828e-09,
+              "allclose_1e5": true
+            }
+          }
+        ],
+        "kv": {
+          "frames": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "reference_frames": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "max_abs": 9.313225746154785e-09
+        }
+      }
+    },
+    "cpu_split_matches_step_variant": true,
+    "atol": 1e-05,
+    "rtol": 1e-05
+  },
+  "isolated": {
+    "warmup": 20,
+    "measured": 100,
+    "rows": [
+      {
+        "device": "cpu",
+        "context": 600,
+        "temporal_ms": {
+          "n": 100,
+          "p50": 6.952937499590917,
+          "p90": 8.107599999857484,
+          "p95": 8.388662200331964,
+          "p99": 8.967999080132364,
+          "mean": 7.008999509971545
+        },
+        "depth_ms": {
+          "n": 100,
+          "p50": 3.095354500146641,
+          "p90": 4.601636899860751,
+          "p95": 5.084064299626333,
+          "p99": 5.665320920206796,
+          "mean": 3.5000433799905295
+        },
+        "complete_synced_ms": {
+          "n": 100,
+          "p50": 10.353687999668182,
+          "p90": 12.164983300226597,
+          "p95": 12.666085099772317,
+          "p99": 13.405831339650833,
+          "mean": 10.545854949978093
+        },
+        "note": "complete_synced_ms brackets the step with MPS synchronization. The component clocks are the ones inside step_variant."
+      },
+      {
+        "device": "cpu",
+        "context": 1200,
+        "temporal_ms": {
+          "n": 100,
+          "p50": 10.389457999735896,
+          "p90": 12.172912499499944,
+          "p95": 12.702828850569858,
+          "p99": 13.49633142981475,
+          "mean": 10.399587049987531
+        },
+        "depth_ms": {
+          "n": 100,
+          "p50": 2.944021000075736,
+          "p90": 4.126117000396334,
+          "p95": 4.374787799861224,
+          "p99": 4.651466010363949,
+          "mean": 3.174892090009962
+        },
+        "complete_synced_ms": {
+          "n": 100,
+          "p50": 13.59093750033935,
+          "p90": 15.272429200376791,
+          "p95": 15.78050834946225,
+          "p99": 16.538335000313978,
+          "mean": 13.609338719988955
+        },
+        "note": "complete_synced_ms brackets the step with MPS synchronization. The component clocks are the ones inside step_variant."
+      },
+      {
+        "device": "mps",
+        "context": 600,
+        "temporal_ms": {
+          "n": 100,
+          "p50": 37.896853999882296,
+          "p90": 41.08441250018586,
+          "p95": 41.584496150699124,
+          "p99": 42.17990533019477,
+          "mean": 38.10012168994035
+        },
+        "depth_ms": {
+          "n": 100,
+          "p50": 37.23529149965543,
+          "p90": 40.289496200239235,
+          "p95": 41.58109855020484,
+          "p99": 42.50174874986442,
+          "mean": 37.52507126004275
+        },
+        "complete_synced_ms": {
+          "n": 100,
+          "p50": 75.18516649997764,
+          "p90": 79.73649579980702,
+          "p95": 81.19268155028294,
+          "p99": 84.05917000018235,
+          "mean": 75.76771548006036
+        },
+        "note": "complete_synced_ms brackets the step with MPS synchronization. The component clocks are the ones inside step_variant."
+      },
+      {
+        "device": "mps",
+        "context": 1200,
+        "temporal_ms": {
+          "n": 100,
+          "p50": 16.226521000135108,
+          "p90": 16.406920600275043,
+          "p95": 16.612497600181086,
+          "p99": 17.197717080307488,
+          "mean": 16.276714180012277
+        },
+        "depth_ms": {
+          "n": 100,
+          "p50": 34.89297850001094,
+          "p90": 35.8056496997051,
+          "p95": 36.41240414976892,
+          "p99": 37.70842042003096,
+          "mean": 34.787592910079184
+        },
+        "complete_synced_ms": {
+          "n": 100,
+          "p50": 51.28366700000697,
+          "p90": 52.35766639943904,
+          "p95": 52.76522019953518,
+          "p99": 54.1476181606231,
+          "mean": 51.18739919998916
+        },
+        "note": "complete_synced_ms brackets the step with MPS synchronization. The component clocks are the ones inside step_variant."
+      }
+    ]
+  },
+  "hybrids": [
+    {
+      "temporal_device": "cpu",
+      "depth_device": "cpu",
+      "context": 600,
+      "encode_ms": {
+        "n": 100,
+        "p50": 3.594395999698463,
+        "p90": 4.685162799796672,
+        "p95": 5.47478160015089,
+        "p99": 6.43743708063994,
+        "mean": 3.9446958300413826
+      },
+      "temporal_ms": {
+        "n": 100,
+        "p50": 5.819500499910646,
+        "p90": 7.660445499459457,
+        "p95": 8.429267300607535,
+        "p99": 9.425047089853255,
+        "mean": 6.357221240068611
+      },
+      "depth_ms": {
+        "n": 100,
+        "p50": 2.790541499507526,
+        "p90": 3.1628253001144917,
+        "p95": 3.6944750002476208,
+        "p99": 4.318903239454813,
+        "mean": 2.9048120999595994
+      },
+      "decode_ms": {
+        "n": 100,
+        "p50": 3.0092084998614155,
+        "p90": 4.228029199384764,
+        "p95": 4.470231249570133,
+        "p99": 4.9420965000990735,
+        "mean": 3.2976288000190834
+      },
+      "complete_ms": {
+        "n": 100,
+        "p50": 16.33987499963041,
+        "p90": 18.58508450104637,
+        "p95": 19.549190999805433,
+        "p99": 21.057060919829382,
+        "mean": 16.53845879010987
+      },
+      "real_time_factor": 1.2403844092582403,
+      "valid_codes": true
+    },
+    {
+      "temporal_device": "cpu",
+      "depth_device": "cpu",
+      "context": 1200,
+      "encode_ms": {
+        "n": 100,
+        "p50": 4.4421880002119,
+        "p90": 5.755820300328197,
+        "p95": 6.429093749966341,
+        "p99": 7.667777079841473,
+        "mean": 4.590536289988449
+      },
+      "temporal_ms": {
+        "n": 100,
+        "p50": 10.596041000553669,
+        "p90": 14.488854200408241,
+        "p95": 15.30728335005733,
+        "p99": 16.695013090147768,
+        "mean": 10.810735009999917
+      },
+      "depth_ms": {
+        "n": 100,
+        "p50": 2.8295005004110863,
+        "p90": 3.5904330999983367,
+        "p95": 4.3063229002655135,
+        "p99": 5.826778660493812,
+        "mean": 3.072718740086202
+      },
+      "decode_ms": {
+        "n": 100,
+        "p50": 3.958458500164852,
+        "p90": 5.3785420001077,
+        "p95": 5.790854450606275,
+        "p99": 6.352097739509191,
+        "mean": 4.0131036799994035
+      },
+      "complete_ms": {
+        "n": 100,
+        "p50": 22.74029249974774,
+        "p90": 27.915975899668414,
+        "p95": 29.842943449102677,
+        "p99": 33.42977475963381,
+        "mean": 22.521417829966595
+      },
+      "real_time_factor": 1.6891063372474946,
+      "valid_codes": true
+    },
+    {
+      "temporal_device": "mps",
+      "depth_device": "mps",
+      "context": 600,
+      "encode_ms": {
+        "n": 100,
+        "p50": 4.196270499960519,
+        "p90": 5.597241700070301,
+        "p95": 6.338754500029609,
+        "p99": 7.19404350943483,
+        "mean": 4.551877949970731
+      },
+      "temporal_ms": {
+        "n": 100,
+        "p50": 23.229874499975267,
+        "p90": 28.000584000255913,
+        "p95": 29.286222599512254,
+        "p99": 56.90359559024771,
+        "mean": 25.36690874992928
+      },
+      "depth_ms": {
+        "n": 100,
+        "p50": 39.723249999951804,
+        "p90": 121.2347124997905,
+        "p95": 143.6670305997268,
+        "p99": 201.20804633996175,
+        "mean": 59.11454801007494
+      },
+      "decode_ms": {
+        "n": 100,
+        "p50": 3.6802919998990546,
+        "p90": 4.965103800532234,
+        "p95": 5.637764249559041,
+        "p99": 6.451982419166602,
+        "mean": 3.9215321599840536
+      },
+      "complete_ms": {
+        "n": 100,
+        "p50": 72.23854149924591,
+        "p90": 160.85905870068027,
+        "p95": 181.49959375018622,
+        "p99": 239.3541947491852,
+        "mean": 93.60189980000541
+      },
+      "real_time_factor": 7.020142485000406,
+      "valid_codes": true
+    },
+    {
+      "temporal_device": "mps",
+      "depth_device": "mps",
+      "context": 1200,
+      "encode_ms": {
+        "n": 100,
+        "p50": 4.007938000086142,
+        "p90": 5.16427919974376,
+        "p95": 6.0802836499078685,
+        "p99": 6.768705169852193,
+        "mean": 4.277696289955202
+      },
+      "temporal_ms": {
+        "n": 100,
+        "p50": 17.805146000227978,
+        "p90": 18.572641700484382,
+        "p95": 19.163218749827138,
+        "p99": 20.078325090589733,
+        "mean": 18.001938310062542
+      },
+      "depth_ms": {
+        "n": 100,
+        "p50": 38.6571454996556,
+        "p90": 44.220178500381735,
+        "p95": 44.955647600272634,
+        "p99": 49.890068670438275,
+        "mean": 39.61824749004336
+      },
+      "decode_ms": {
+        "n": 100,
+        "p50": 3.2393545002378232,
+        "p90": 4.503353900327056,
+        "p95": 4.938695850296426,
+        "p99": 5.419148830760608,
+        "mean": 3.6531145500248385
+      },
+      "complete_ms": {
+        "n": 100,
+        "p50": 65.27502200060553,
+        "p90": 70.49193329985428,
+        "p95": 74.84945419932956,
+        "p99": 79.25215524059242,
+        "mean": 66.13111538995327
+      },
+      "real_time_factor": 4.959833654246495,
+      "valid_codes": true
+    },
+    {
+      "temporal_device": "cpu",
+      "depth_device": "mps",
+      "context": 600,
+      "encode_ms": {
+        "n": 100,
+        "p50": 4.346250000253349,
+        "p90": 5.521520599540964,
+        "p95": 6.085722249690662,
+        "p99": 6.6166149998844075,
+        "mean": 4.4783858400296594
+      },
+      "temporal_ms": {
+        "n": 100,
+        "p50": 6.69470850016296,
+        "p90": 8.167928799502988,
+        "p95": 8.622996150006657,
+        "p99": 8.877199490289064,
+        "mean": 6.9545679000020755
+      },
+      "depth_ms": {
+        "n": 100,
+        "p50": 41.20145849992696,
+        "p90": 43.86747529988497,
+        "p95": 46.261071149547206,
+        "p99": 55.31938800032549,
+        "mean": 41.86738753001009
+      },
+      "decode_ms": {
+        "n": 100,
+        "p50": 3.6006455002279836,
+        "p90": 4.617896500622011,
+        "p95": 4.980427099735606,
+        "p99": 5.922969410594308,
+        "mean": 3.779827060016032
+      },
+      "complete_ms": {
+        "n": 100,
+        "p50": 55.94662500061531,
+        "p90": 60.58698369997728,
+        "p95": 64.77742394949928,
+        "p99": 72.43484749904384,
+        "mean": 57.08016833005786
+      },
+      "real_time_factor": 4.281012624754339,
+      "valid_codes": true
+    },
+    {
+      "temporal_device": "cpu",
+      "depth_device": "mps",
+      "context": 1200,
+      "encode_ms": {
+        "n": 100,
+        "p50": 3.89166649983963,
+        "p90": 5.111620800198581,
+        "p95": 6.512550649858895,
+        "p99": 6.585477830421951,
+        "mean": 4.30350622993501
+      },
+      "temporal_ms": {
+        "n": 100,
+        "p50": 8.702708500095468,
+        "p90": 10.989391400289607,
+        "p95": 12.091554150174488,
+        "p99": 13.685104909409347,
+        "mean": 9.247165430060704
+      },
+      "depth_ms": {
+        "n": 100,
+        "p50": 43.987332999677164,
+        "p90": 44.853204199716856,
+        "p95": 45.00188330007404,
+        "p99": 45.66787658024623,
+        "mean": 43.986817509912726
+      },
+      "decode_ms": {
+        "n": 100,
+        "p50": 3.3641249997344858,
+        "p90": 4.349254199951247,
+        "p95": 4.49003155003993,
+        "p99": 5.852835829955444,
+        "mean": 3.5889066599884245
+      },
+      "complete_ms": {
+        "n": 100,
+        "p50": 60.931584000172734,
+        "p90": 64.42349139997532,
+        "p95": 65.16963089952696,
+        "p99": 66.23665883977083,
+        "mean": 61.126395829896865
+      },
+      "real_time_factor": 4.584479687242265,
+      "valid_codes": true
+    },
+    {
+      "temporal_device": "mps",
+      "depth_device": "cpu",
+      "context": 600,
+      "encode_ms": {
+        "n": 100,
+        "p50": 4.116375000194239,
+        "p90": 5.548041700239993,
+        "p95": 6.054812200409285,
+        "p99": 7.407498670618229,
+        "mean": 4.467581690005318
+      },
+      "temporal_ms": {
+        "n": 100,
+        "p50": 28.85433350047606,
+        "p90": 135.8836166004039,
+        "p95": 142.76632919973054,
+        "p99": 171.24712050978818,
+        "mean": 51.603870079934495
+      },
+      "depth_ms": {
+        "n": 100,
+        "p50": 3.9662505000706005,
+        "p90": 4.875366699980079,
+        "p95": 6.117774700032896,
+        "p99": 9.643982250318015,
+        "mean": 4.298196600029769
+      },
+      "decode_ms": {
+        "n": 100,
+        "p50": 3.440792000219517,
+        "p90": 4.9158541999531735,
+        "p95": 5.110739599786029,
+        "p99": 7.36699100036276,
+        "mean": 3.8334128399674228
+      },
+      "complete_ms": {
+        "n": 100,
+        "p50": 40.86404199915705,
+        "p90": 147.68117170051485,
+        "p95": 154.32945144966652,
+        "p99": 186.62939817058034,
+        "mean": 64.203061209937
+      },
+      "real_time_factor": 4.815229590745275,
+      "valid_codes": true
+    },
+    {
+      "temporal_device": "mps",
+      "depth_device": "cpu",
+      "context": 1200,
+      "encode_ms": {
+        "n": 100,
+        "p50": 4.282500500266906,
+        "p90": 6.103475300096761,
+        "p95": 6.759731850024763,
+        "p99": 8.52703333007413,
+        "mean": 4.679132919991389
+      },
+      "temporal_ms": {
+        "n": 100,
+        "p50": 27.687062500262982,
+        "p90": 29.50335860004998,
+        "p95": 31.297210449974955,
+        "p99": 32.90975241940032,
+        "mean": 27.939887920056208
+      },
+      "depth_ms": {
+        "n": 100,
+        "p50": 4.339729500316025,
+        "p90": 5.3367040996818105,
+        "p95": 5.989089249487733,
+        "p99": 10.05273466945255,
+        "mean": 4.565408319976996
+      },
+      "decode_ms": {
+        "n": 100,
+        "p50": 3.5997290001432702,
+        "p90": 4.644250000092143,
+        "p95": 5.174706250227246,
+        "p99": 7.533675749318719,
+        "mean": 3.8841196200428385
+      },
+      "complete_ms": {
+        "n": 100,
+        "p50": 40.508207500352,
+        "p90": 44.051999400562636,
+        "p95": 45.31197084925224,
+        "p99": 56.33255774895589,
+        "mean": 41.06854878006743
+      },
+      "real_time_factor": 3.0801411585050573,
+      "valid_codes": true
+    }
+  ],
+  "encodec_mps": {
+    "ran": true,
+    "ms": 6755.327541999577,
+    "shape": [
+      1,
+      8,
+      7
+    ],
+    "device": "mps:0"
+  },
+  "tail": {
+    "rows": [
+      {
+        "samples": 1,
+        "frames": 0,
+        "pending_samples": 1,
+        "accounted": true,
+        "expected_pending": 1,
+        "discarded": false
+      },
+      {
+        "samples": 100,
+        "frames": 0,
+        "pending_samples": 100,
+        "accounted": true,
+        "expected_pending": 100,
+        "discarded": false
+      },
+      {
+        "samples": 319,
+        "frames": 0,
+        "pending_samples": 319,
+        "accounted": true,
+        "expected_pending": 319,
+        "discarded": false
+      },
+      {
+        "samples": 320,
+        "frames": 0,
+        "pending_samples": 320,
+        "accounted": true,
+        "expected_pending": 320,
+        "discarded": false
+      },
+      {
+        "samples": 321,
+        "frames": 0,
+        "pending_samples": 321,
+        "accounted": true,
+        "expected_pending": 321,
+        "discarded": false
+      },
+      {
+        "samples": 2239,
+        "frames": 0,
+        "pending_samples": 2239,
+        "accounted": true,
+        "expected_pending": 2239,
+        "discarded": false
+      },
+      {
+        "samples": 2240,
+        "frames": 7,
+        "pending_samples": 0,
+        "accounted": true,
+        "expected_pending": 0,
+        "discarded": false
+      },
+      {
+        "samples": 2241,
+        "frames": 7,
+        "pending_samples": 1,
+        "accounted": true,
+        "expected_pending": 1,
+        "discarded": false
+      }
+    ],
+    "zero_pad": "not used",
+    "reason": "A remainder shorter than one hop stays in the encoder pending buffer. Flush does not pad it, because a zero pad does not reproduce the official EnCodec tail."
+  },
+  "live": {
+    "opened": true,
+    "probe": {
+      "opened": true,
+      "device_rate": 24000,
+      "rate_conversion": "none",
+      "input_callbacks": 97,
+      "output_callbacks": 79,
+      "dropped_input_chunks": 10,
+      "duplicated_input_chunks": 0,
+      "device_input_gaps": 0,
+      "output_underruns": 21,
+      "quiet_samples": 10560,
+      "heard_samples": 14720,
+      "quiet_rms": 0.008447123691439629,
+      "heard_rms": 0.01179962232708931,
+      "quiet_peak": 0.03718690574169159,
+      "heard_peak": 0.04401743412017822,
+      "non_silent_input": true,
+      "output_callbacks_ran": true
+    },
+    "live": {
+      "seconds_requested": 1.5,
+      "wall_seconds": 1.6228921669999181,
+      "device_rate": 24000,
+      "rate_conversion": "none",
+      "input_callbacks": 118,
+      "output_callbacks": 119,
+      "dropped_input_chunks": 33,
+      "dropped_output_chunks": 0,
+      "duplicated_input_chunks": 0,
+      "device_input_gaps": 0,
+      "output_underruns": 23,
+      "input_queue_depth": 8,
+      "output_queue_depth": 0,
+      "held_device_samples": 0,
+      "pending_samples": 0,
+      "pending_accounted": true,
+      "frames": 77,
+      "stage_mark_count": 77
+    },
+    "complete_ms": {
+      "n": 77,
+      "p50": 17.331292000562826,
+      "p90": 21.58445577224484,
+      "p95": 22.35632874289877,
+      "p99": 25.6120571827705,
+      "mean": 17.93668874024779
+    },
+    "frames": 77,
+    "first_audio_from_first_input_ms": 123.54695799967885,
+    "placement": "cpu/cpu",
+    "speech": false
+  },
+  "frame_ms": 13.333333333333334,
+  "material_fraction": 0.1,
+  "android_ios_unverified": true,
+  "trained": false,
+  "generated_at": "2026-12-07T11:22:22+05:30",
+  "verdict": "MPS_NO_MATERIAL_IMPROVEMENT",
+  "verdict_reason": "A material gain is a 10% drop in complete-frame p50 at both contexts. CPU context 1200 p50 is 22.74 ms. The fastest placement at that context is cpu/cpu at 22.74 ms."
+}

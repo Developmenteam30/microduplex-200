@@ -1,0 +1,115 @@
+{
+  "experiment_id": "MD-003A3",
+  "consent_version": "md003a2-draft-1",
+  "legal_review_completed": false,
+  "document_approved": false,
+  "approval_evidence_present": false,
+  "checklist_is_legal_approval": false,
+  "acquisition_blocked": true,
+  "block_reasons": [
+    "not_approved",
+    "legal_review_incomplete",
+    "reviewer_missing",
+    "checklist_open:purpose_and_permitted_use",
+    "checklist_open:md003_codec_research_scope",
+    "checklist_open:voluntary_participation",
+    "checklist_open:recording_and_processing_disclosures",
+    "checklist_open:withdrawal_procedure",
+    "checklist_open:retention_and_deletion",
+    "checklist_open:third_party_access_and_sharing",
+    "checklist_open:contact_and_complaints",
+    "checklist_open:additional_review_required",
+    "approval_evidence_missing"
+  ],
+  "permission_scope": [
+    "md003_codec_research"
+  ],
+  "checklist": [
+    {
+      "id": "purpose_and_permitted_use",
+      "draft_mentions": "yes",
+      "reviewer_accepted": false,
+      "gap": "The draft states a proposed codec-research purpose. No reviewer has accepted it."
+    },
+    {
+      "id": "md003_codec_research_scope",
+      "draft_mentions": "yes",
+      "reviewer_accepted": false,
+      "gap": "The only named scope is md003_codec_research. Wider uses are not granted, and the scope is still unreviewed."
+    },
+    {
+      "id": "voluntary_participation",
+      "draft_mentions": "yes",
+      "reviewer_accepted": false,
+      "gap": "The draft says participation can be refused. That sentence is not an accepted notice."
+    },
+    {
+      "id": "recording_and_processing_disclosures",
+      "draft_mentions": "partial",
+      "reviewer_accepted": false,
+      "gap": "The draft lists the WAV, transcript, labels, prompt id, and speaker hash. It does not name the storage location or who can open the files."
+    },
+    {
+      "id": "withdrawal_procedure",
+      "draft_mentions": "partial",
+      "reviewer_accepted": false,
+      "gap": "The draft describes deletion of the take. It does not tell the participant that deletion does not undo a model already trained on the audio. No model has been trained."
+    },
+    {
+      "id": "retention_and_deletion",
+      "draft_mentions": "partial",
+      "reviewer_accepted": false,
+      "gap": "No retention period is chosen. Collection stays stopped until a reviewer sets one."
+    },
+    {
+      "id": "third_party_access_and_sharing",
+      "draft_mentions": "partial",
+      "reviewer_accepted": false,
+      "gap": "The draft refuses sale and public release. It does not list project staff access or a sharing ban beyond that."
+    },
+    {
+      "id": "contact_and_complaints",
+      "draft_mentions": "no",
+      "reviewer_accepted": false,
+      "gap": "No contact or complaint path is named. None is invented here."
+    },
+    {
+      "id": "additional_review_required",
+      "draft_mentions": "yes",
+      "reviewer_accepted": false,
+      "gap": "The draft says appropriate review is required. That review has not been done. Institutional or legal review may still be required; this checklist cannot decide that."
+    }
+  ],
+  "withdrawal_workflow": {
+    "implemented": true,
+    "identifies_recordings_by_speaker_hash": true,
+    "excludes_withdrawn_rows_from_usable_set": true,
+    "quarantine_supported": true,
+    "audit_stores_personal_data": false,
+    "model_influence_reversed": false
+  },
+  "recruitment_started": false,
+  "participant_count": 0,
+  "dataset_file_count": 0,
+  "corpus_manifest_rows": 0,
+  "usable_recordings": 0,
+  "usable_minutes": 0.0,
+  "speaker_count": 0,
+  "language_minutes": {
+    "hindi": 0.0,
+    "english": 0.0,
+    "hinglish": 0.0
+  },
+  "training_started": false,
+  "model_frozen": false,
+  "ready_for_recruitment": false,
+  "ready_for_md003b": false,
+  "blockers": [
+    "Consent version md003a2-draft-1 has no authorised approval.",
+    "No approval evidence file exists.",
+    "The checklist is not legal approval.",
+    "Contact, retention, storage, and third-party access are still open.",
+    "No participants have been recruited and no recordings exist.",
+    "MD-003B remains blocked."
+  ]
+}

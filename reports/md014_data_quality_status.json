@@ -1,0 +1,24 @@
+{
+  "stamp_utc": "2026-12-07T07:22:24Z",
+  "original_audio_modified": false,
+  "conversational_files_checked": 0,
+  "conversational_files_passed": 0,
+  "checks_implemented": [
+    "duration",
+    "empty",
+    "clipping",
+    "silence",
+    "channel_separation",
+    "sample_rate",
+    "corrupt",
+    "duplicate_ids",
+    "timestamp_order",
+    "speaker_consistency",
+    "language",
+    "manifest_completeness",
+    "provenance",
+    "consent_reference",
+    "split_leakage"
+  ],
+  "note": "No local conversational recording was submitted to the checker."
+}

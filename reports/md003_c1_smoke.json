@@ -1,0 +1,42 @@
+{
+  "experiment_id": "MD-003",
+  "variant": "c1",
+  "sample_rate": 24000,
+  "frame_rate": 12.5,
+  "encoder_causal": true,
+  "decoder_streaming": true,
+  "encoder_params": 14689068,
+  "decoder_params": 14688941,
+  "encoder_cap": 15000000,
+  "decoder_cap": 15000000,
+  "quantizer_params": 524288,
+  "languages_evaluated": [],
+  "human_listening_passed": false,
+  "content_preserved": null,
+  "exported_checkpoint_bytes": 29967266,
+  "export_path": "reports/md003_c1_smoke.int8.pt",
+  "network_used_at_inference": false,
+  "training_loss_decreased": true,
+  "smoke_losses": [
+    10.086771011352539,
+    9.338167190551758
+  ],
+  "forward_seconds_two_frames": 0.2756355839956086,
+  "reconstructed_samples": 3840,
+  "vq_loss": 0.0012624632799997926,
+  "speech_metrics": "not_measured",
+  "mobile_metrics": "not_measured",
+  "host": "local run, not a phone",
+  "peak_rss_bytes": 1023848448,
+  "audio_source": "synthetic_noise",
+  "gates": {
+    "passed": false,
+    "failed_gates": [
+      "languages",
+      "human_listening",
+      "content"
+    ],
+    "loss_decrease_is_sufficient": false,
+    "rejected_because_loss_only": true
+  }
+}

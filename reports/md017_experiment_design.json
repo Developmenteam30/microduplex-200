@@ -1,0 +1,36 @@
+{
+  "stamp_utc": "2026-12-07T08:09:39Z",
+  "executed": false,
+  "configuration_sha256_recomputed": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+  "configuration_sha256_in_yaml": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+  "configuration_sha256_md013": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
+  "matches_md012_shape": true,
+  "yaml_modified": false,
+  "stages": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "hyperparameters": {
+    "status": "proposed_not_validated",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "schedule": "constant",
+    "batch_size": 1,
+    "gradient_accumulation": 1,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "epochs": null,
+    "validation": "once per proposed pass",
+    "checkpoint": "once per proposed pass",
+    "seeds": [
+      20261207,
+      20261208,
+      20261209
+    ],
+    "loss_weights": "MD-010 readiness defaults, not tuned"
+  }
+}

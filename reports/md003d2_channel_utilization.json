@@ -1,0 +1,634 @@
+{
+  "training_performed": false,
+  "optimizer_step_applied": false,
+  "test_split_used": false,
+  "hashes_unchanged": true,
+  "hashes": {
+    "fsq": "7767a299b9ec5173362b25c14f5af013bab9485bda8123fdbdb818884921254d",
+    "c3": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+    "c3d": "47fd9a5cc4a650a1f3ed66c694c59fcdb76922a0343e47f96b6f78762a70750a",
+    "train_manifest": "dbcb3f271f021870c8622e99a0a4b0c4c6680f97012634fd05ab32618831dca2",
+    "eval_manifest": "6b1246bd3f69b972f637eda803bc7fba30fc55a768e034267afff59271e75486"
+  },
+  "summary": {
+    "channels": 16,
+    "channels_over_99_percent_center": 8,
+    "mean_center_bin_percentage": 0.816738030849359
+  },
+  "dimensions": [
+    {
+      "dimension": 0,
+      "levels": 7,
+      "center_bin": 3,
+      "center_bin_percentage": 0.9203725961538461,
+      "entropy_nats": 0.3620018624902636,
+      "perplexity": 1.436201616869389,
+      "occupancy": {
+        "1": 312,
+        "2": 654,
+        "3": 18378,
+        "4": 623,
+        "5": 1
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 0.9267003676470589,
+          "perplexity": 1.4054837998258571,
+          "occupancy": {
+            "1": 204,
+            "2": 345,
+            "3": 12099,
+            "4": 407,
+            "5": 1
+          }
+        },
+        "english": {
+          "center_bin_percentage": 0.9084201388888888,
+          "perplexity": 1.4910299099928004,
+          "occupancy": {
+            "1": 108,
+            "2": 309,
+            "3": 6279,
+            "4": 216
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        0.7465945512820513,
+        0.9855769230769231,
+        0.9805689102564102,
+        0.96875
+      ],
+      "encoder_abs_mean": 0.14546734775761322,
+      "encoder_abs_max": 0.9599546194076538,
+      "fraction_of_frames_outside_center_bin": 0.07962740384615385
+    },
+    {
+      "dimension": 1,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 1.0,
+      "entropy_nats": -0.0,
+      "perplexity": 1.0,
+      "occupancy": {
+        "2": 19968
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 13056
+          }
+        },
+        "english": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 6912
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "encoder_abs_mean": 0.06223635228166248,
+      "encoder_abs_max": 0.12948645651340485,
+      "fraction_of_frames_outside_center_bin": 0.0
+    },
+    {
+      "dimension": 2,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 1.0,
+      "entropy_nats": -0.0,
+      "perplexity": 1.0,
+      "occupancy": {
+        "2": 19968
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 13056
+          }
+        },
+        "english": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 6912
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "encoder_abs_mean": 0.07460796705130726,
+      "encoder_abs_max": 0.14699476957321167,
+      "fraction_of_frames_outside_center_bin": 0.0
+    },
+    {
+      "dimension": 3,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 1.0,
+      "entropy_nats": -0.0,
+      "perplexity": 1.0,
+      "occupancy": {
+        "2": 19968
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 13056
+          }
+        },
+        "english": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 6912
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "encoder_abs_mean": 0.11477023905787903,
+      "encoder_abs_max": 0.19422829151153564,
+      "fraction_of_frames_outside_center_bin": 0.0
+    },
+    {
+      "dimension": 4,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 0.9520733173076923,
+      "entropy_nats": 0.22251167926928989,
+      "perplexity": 1.2492104094302252,
+      "occupancy": {
+        "1": 648,
+        "2": 19011,
+        "3": 309
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 0.9527420343137255,
+          "perplexity": 1.2463103171037326,
+          "occupancy": {
+            "1": 416,
+            "2": 12439,
+            "3": 201
+          }
+        },
+        "english": {
+          "center_bin_percentage": 0.9508101851851852,
+          "perplexity": 1.2546673544484546,
+          "occupancy": {
+            "1": 232,
+            "2": 6572,
+            "3": 108
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        0.8139022435897436,
+        0.999198717948718,
+        0.9985977564102564,
+        0.9965945512820513
+      ],
+      "encoder_abs_mean": 0.17976700272134996,
+      "encoder_abs_max": 0.6937131881713867,
+      "fraction_of_frames_outside_center_bin": 0.04792668269230771
+    },
+    {
+      "dimension": 5,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 0.06255008012820513,
+      "entropy_nats": 0.23392725681128534,
+      "perplexity": 1.2635525740212643,
+      "occupancy": {
+        "1": 18719,
+        "2": 1249
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 0.0625765931372549,
+          "perplexity": 1.2636432623352964,
+          "occupancy": {
+            "1": 12239,
+            "2": 817
+          }
+        },
+        "english": {
+          "center_bin_percentage": 0.0625,
+          "perplexity": 1.2633812503027273,
+          "occupancy": {
+            "1": 6480,
+            "2": 432
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        0.25020032051282054,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "encoder_abs_mean": 0.29534493322231964,
+      "encoder_abs_max": 0.3502640128135681,
+      "fraction_of_frames_outside_center_bin": 0.9374499198717948
+    },
+    {
+      "dimension": 6,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 1.0,
+      "entropy_nats": -0.0,
+      "perplexity": 1.0,
+      "occupancy": {
+        "2": 19968
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 13056
+          }
+        },
+        "english": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 6912
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "encoder_abs_mean": 0.15414311521808252,
+      "encoder_abs_max": 0.21430395543575287,
+      "fraction_of_frames_outside_center_bin": 0.0
+    },
+    {
+      "dimension": 7,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 1.0,
+      "entropy_nats": -0.0,
+      "perplexity": 1.0,
+      "occupancy": {
+        "2": 19968
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 13056
+          }
+        },
+        "english": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 6912
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "encoder_abs_mean": 0.011551258948896085,
+      "encoder_abs_max": 0.08668707311153412,
+      "fraction_of_frames_outside_center_bin": 0.0
+    },
+    {
+      "dimension": 8,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 0.046875,
+      "entropy_nats": 0.18920898053816695,
+      "perplexity": 1.208293435912422,
+      "occupancy": {
+        "2": 936,
+        "3": 19032
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 0.046875,
+          "perplexity": 1.208293435912422,
+          "occupancy": {
+            "2": 612,
+            "3": 12444
+          }
+        },
+        "english": {
+          "center_bin_percentage": 0.046875,
+          "perplexity": 1.208293435912422,
+          "occupancy": {
+            "2": 324,
+            "3": 6588
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        0.1875,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "encoder_abs_mean": 0.41954049270199717,
+      "encoder_abs_max": 0.5782504677772522,
+      "fraction_of_frames_outside_center_bin": 0.953125
+    },
+    {
+      "dimension": 9,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 0.8598758012820513,
+      "entropy_nats": 0.4541842935408675,
+      "perplexity": 1.5748882124569683,
+      "occupancy": {
+        "1": 2486,
+        "2": 17170,
+        "3": 312
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 0.8671109068627451,
+          "perplexity": 1.5526416274199026,
+          "occupancy": {
+            "1": 1531,
+            "2": 11321,
+            "3": 204
+          }
+        },
+        "english": {
+          "center_bin_percentage": 0.8462094907407407,
+          "perplexity": 1.6156882978474754,
+          "occupancy": {
+            "1": 955,
+            "2": 5849,
+            "3": 108
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        0.7904647435897436,
+        0.9170673076923077,
+        0.8974358974358975,
+        0.8345352564102564
+      ],
+      "encoder_abs_mean": 0.24879803821237054,
+      "encoder_abs_max": 0.4776688814163208,
+      "fraction_of_frames_outside_center_bin": 0.14012419871794868
+    },
+    {
+      "dimension": 10,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 0.985176282051282,
+      "entropy_nats": 0.07714378534771019,
+      "perplexity": 1.0801973817831483,
+      "occupancy": {
+        "2": 19672,
+        "3": 296
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 0.9856004901960784,
+          "perplexity": 1.078269387573205,
+          "occupancy": {
+            "2": 12868,
+            "3": 188
+          }
+        },
+        "english": {
+          "center_bin_percentage": 0.984375,
+          "perplexity": 1.0838124127437503,
+          "occupancy": {
+            "2": 6804,
+            "3": 108
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        0.9407051282051282,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "encoder_abs_mean": 0.19402352295471176,
+      "encoder_abs_max": 0.26042503118515015,
+      "fraction_of_frames_outside_center_bin": 0.014823717948717952
+    },
+    {
+      "dimension": 11,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 0.9845252403846154,
+      "entropy_nats": 0.07986163481272186,
+      "perplexity": 1.0831371888262102,
+      "occupancy": {
+        "1": 309,
+        "2": 19659
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 0.9846047794117647,
+          "perplexity": 1.082779239171558,
+          "occupancy": {
+            "1": 201,
+            "2": 12855
+          }
+        },
+        "english": {
+          "center_bin_percentage": 0.984375,
+          "perplexity": 1.0838124127437503,
+          "occupancy": {
+            "1": 108,
+            "2": 6804
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        0.9381009615384616,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "encoder_abs_mean": 0.04970043917376479,
+      "encoder_abs_max": 0.2700180113315582,
+      "fraction_of_frames_outside_center_bin": 0.015474759615384581
+    },
+    {
+      "dimension": 12,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 1.0,
+      "entropy_nats": -0.0,
+      "perplexity": 1.0,
+      "occupancy": {
+        "2": 19968
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 13056
+          }
+        },
+        "english": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 6912
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "encoder_abs_mean": 0.07705199445141868,
+      "encoder_abs_max": 0.1732337474822998,
+      "fraction_of_frames_outside_center_bin": 0.0
+    },
+    {
+      "dimension": 13,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 1.0,
+      "entropy_nats": -0.0,
+      "perplexity": 1.0,
+      "occupancy": {
+        "2": 19968
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 13056
+          }
+        },
+        "english": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 6912
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "encoder_abs_mean": 0.028170894124572535,
+      "encoder_abs_max": 0.1689167320728302,
+      "fraction_of_frames_outside_center_bin": 0.0
+    },
+    {
+      "dimension": 14,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 1.0,
+      "entropy_nats": -0.0,
+      "perplexity": 1.0,
+      "occupancy": {
+        "2": 19968
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 13056
+          }
+        },
+        "english": {
+          "center_bin_percentage": 1.0,
+          "perplexity": 1.0,
+          "occupancy": {
+            "2": 6912
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "encoder_abs_mean": 0.10811038398708497,
+      "encoder_abs_max": 0.23566894233226776,
+      "fraction_of_frames_outside_center_bin": 0.0
+    },
+    {
+      "dimension": 15,
+      "levels": 5,
+      "center_bin": 2,
+      "center_bin_percentage": 0.25636017628205127,
+      "entropy_nats": 0.5692152417905992,
+      "perplexity": 1.7668799336959133,
+      "occupancy": {
+        "2": 5119,
+        "3": 14849
+      },
+      "by_language": {
+        "hindi": {
+          "center_bin_percentage": 0.25107230392156865,
+          "perplexity": 1.7568283817512538,
+          "occupancy": {
+            "2": 3278,
+            "3": 9778
+          }
+        },
+        "english": {
+          "center_bin_percentage": 0.26634837962962965,
+          "perplexity": 1.7853115411737792,
+          "occupancy": {
+            "2": 1841,
+            "3": 5071
+          }
+        }
+      },
+      "center_bin_percentage_by_time_quartile": [
+        0.29146634615384615,
+        0.15865384615384615,
+        0.2361778846153846,
+        0.3391426282051282
+      ],
+      "encoder_abs_mean": 0.24825629343794367,
+      "encoder_abs_max": 0.35971516370773315,
+      "fraction_of_frames_outside_center_bin": 0.7436398237179487
+    }
+  ]
+}

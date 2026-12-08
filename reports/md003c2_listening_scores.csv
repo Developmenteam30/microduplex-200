@@ -1,0 +1,9 @@
+sample_id,language,presentation_label,intelligibility,naturalness,artefacts,listener_id
+hindi-00,hindi,B,,,,
+hindi-00,hindi,A,,,,
+hindi-01,hindi,A,,,,
+hindi-01,hindi,B,,,,
+english-00,english,B,,,,
+english-00,english,A,,,,
+english-01,english,B,,,,
+english-01,english,A,,,,

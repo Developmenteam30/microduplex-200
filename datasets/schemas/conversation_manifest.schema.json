@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://microduplex.local/schemas/conversation-manifest.json",
+  "title": "MicroDuplex conversation manifest entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recording_id",
+    "audio_path",
+    "sample_rate",
+    "language",
+    "speaker_a_channel",
+    "speaker_b_channel",
+    "transcript_a",
+    "transcript_b",
+    "overlap_segments",
+    "interruption_segments",
+    "backchannel_segments",
+    "consent_status",
+    "split"
+  ],
+  "properties": {
+    "recording_id": {"type": "string", "minLength": 1},
+    "audio_path": {"type": "string", "minLength": 1},
+    "sample_rate": {"const": 24000},
+    "language": {"enum": ["hindi", "english", "hinglish"]},
+    "speaker_a_channel": {"enum": [0, 1]},
+    "speaker_b_channel": {"enum": [0, 1]},
+    "speaker_a_id": {"type": "string", "minLength": 1},
+    "speaker_b_id": {"type": "string", "minLength": 1},
+    "speaker_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "transcript_a": {"type": "string"},
+    "transcript_b": {"type": "string"},
+    "overlap_segments": {"$ref": "#/$defs/segments"},
+    "interruption_segments": {"$ref": "#/$defs/segments"},
+    "backchannel_segments": {"$ref": "#/$defs/segments"},
+    "consent_status": {"enum": ["approved", "pending", "denied", "unknown"]},
+    "split": {"enum": ["train", "validation", "test"]}
+  },
+  "$defs": {
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start", "end"],
+        "properties": {
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number", "minimum": 0},
+          "label": {"type": "string"}
+        }
+      }
+    }
+  }
+}

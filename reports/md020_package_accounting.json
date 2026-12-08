@@ -1,0 +1,23 @@
+{
+  "stamp_utc": "2026-12-07T09:09:40Z",
+  "neural_package_bytes": 109102409,
+  "limit_bytes": 200000000,
+  "within_limit": true,
+  "remaining_bytes": 90897591,
+  "components": {
+    "candidate_c_and_encodec": 109102409,
+    "extra_neural": 0
+  },
+  "application_archive_bytes": null,
+  "runtime_dependencies_not_in_neural_package": [
+    "pytorch",
+    "python",
+    "audio toolbox"
+  ],
+  "peak_rss_bytes": 457949184,
+  "temporary_cache_bytes": "NOT_TESTED",
+  "evidence": "MEASURED",
+  "unknowns": [
+    "The application archive was not built."
+  ]
+}

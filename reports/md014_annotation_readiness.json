@@ -1,0 +1,14 @@
+{
+  "stamp_utc": "2026-12-07T07:22:24Z",
+  "annotated_conversations": 0,
+  "event_types_specified": [
+    "SPEECH",
+    "SILENCE",
+    "BACKCHANNEL",
+    "INTERRUPTION",
+    "OVERLAP",
+    "LAUGHTER",
+    "NON_SPEECH_VOCALIZATION"
+  ],
+  "labels_created_from_assumptions": false
+}

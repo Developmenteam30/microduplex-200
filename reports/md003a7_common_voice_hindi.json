@@ -1,0 +1,81 @@
+{
+  "experiment_id": "MD-003A7",
+  "decision": "LEGAL_CLARIFICATION_REQUIRED",
+  "decision_is_legal_advice": false,
+  "download_authorized": false,
+  "accepted_into_corpus": false,
+  "training_started": false,
+  "participant_consent_changed": false,
+  "codec_budgets_changed": false,
+  "dataset": {
+    "name": "Common Voice Scripted Speech 27.0 - Hindi",
+    "version": "cv-corpus-27.0-2026-09-11",
+    "release_date": "2026-09-17",
+    "page_url": "https://mozilladatacollective.com/datasets/cmu5vlext009to107ev1s9lk8",
+    "archive_name": "common-voice-scripted-speech-27-0-hindi-25c8439c.tar.gz",
+    "archive_size_bytes_reported": null,
+    "archive_size_reported": "546.57 MB",
+    "direct_file_url": null,
+    "audio_format_reported": "MP3",
+    "sample_rate_verified": false,
+    "integrity_verified": false,
+    "validated_hours_reported": 15.71,
+    "recorded_hours_reported": 26.74,
+    "clips_reported": 19061,
+    "validated_clips_reported": 11203,
+    "speakers_reported": 485,
+    "locale": "hi",
+    "transcript_field": "sentence",
+    "speaker_field": "client_id",
+    "speaker_field_description": "hashed UUID of a given user"
+  },
+  "sources": [
+    {
+      "url": "https://mozilladatacollective.com/datasets/cmu5vlext009to107ev1s9lk8",
+      "what": "Release page and Hindi datasheet for corpus 27.0."
+    },
+    {
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "what": "CC0 1.0 legal code."
+    },
+    {
+      "url": "https://commonvoice.mozilla.org/en/terms",
+      "what": "Common Voice Legal Terms, effective 31 October 2025."
+    },
+    {
+      "url": "https://community.mozilladatacollective.com/faq-why-cant-i-re-host-or-share-common-voice-datasets-that-i-download-from-mdc/",
+      "what": "Mozilla Data Collective FAQ, 6 October 2025."
+    }
+  ],
+  "permissions": {
+    "machine_learning_training": "unresolved",
+    "commercial_model_development": "unresolved",
+    "commercial_distribution_of_weights": "unresolved",
+    "retain_hashed_client_id_for_splits": "unresolved",
+    "speaker_identification": "prohibited_on_the_download_page",
+    "local_processing_without_redistribution": "unresolved",
+    "rehost_or_redistribute_recordings": "prohibited_on_the_download_page",
+    "redistribute_processed_audio": "unresolved",
+    "mp3_to_24khz_wav_conversion": "unresolved"
+  },
+  "uses": {
+    "codec_reconstruction": "not_cleared",
+    "multilingual_codec_evaluation": "not_cleared",
+    "student_model_distillation": "not_cleared",
+    "commercial_model_deployment": "not_cleared",
+    "redistribution_of_trained_weights": "not_cleared",
+    "redistribution_of_processed_audio": "not_cleared"
+  },
+  "pipeline": {
+    "can_read_release_as_shipped": false,
+    "reason": "microduplex.speech_qc.analyze_wav accepts 16-bit PCM WAV and requires 24000 Hz. The release page says MP3. The archive was not opened."
+  },
+  "unresolved_questions": [
+    "Whether the download-page prohibitions are a contract that limits CC0, or a request beside it.",
+    "Whether codec training and commercial weight distribution are within the FAQ's phrase computational use.",
+    "Whether keeping client_id only to separate train, validation, and test is an attempt to determine speaker identity.",
+    "Whether a locally converted 24 kHz WAV may be kept, and whether giving that WAV to anyone else is re-sharing.",
+    "Whether third-party rights remain in the read sentences. CC0 section 4(c) disclaims clearing other people's rights.",
+    "The sample rate, checksum, and actual file integrity of the Hindi archive."
+  ]
+}

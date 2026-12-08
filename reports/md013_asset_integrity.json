@@ -1,0 +1,20 @@
+{
+  "stamp_utc": "2026-12-07T07:11:22Z",
+  "before": {
+    "dialogue_sha256": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+    "adapter_sha256": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+    "encodec_sha256": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+    "encodec_bytes": 93171529,
+    "hashes_ok": true,
+    "d1_parameters": 26114816
+  },
+  "after": {
+    "dialogue_sha256": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
+    "adapter_sha256": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+    "encodec_sha256": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+    "encodec_bytes": 93171529,
+    "hashes_ok": true,
+    "d1_parameters": 26114816
+  },
+  "unchanged": true
+}

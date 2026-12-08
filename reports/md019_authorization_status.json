@@ -1,0 +1,80 @@
+{
+  "stamp_utc": "2026-12-07T08:51:27Z",
+  "project_status": "PROJECT_ACTIVE",
+  "training_authorized": false,
+  "real_training_executed": false,
+  "decision": "DENY",
+  "legal_approval_verified": false,
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Revised consent approved",
+      "passed": false,
+      "evidence": "datasets/collection/consent_review.json",
+      "detail": "stored consent md003a2-draft-1 approved=False"
+    },
+    {
+      "id": "G2",
+      "name": "Data-use rights verified",
+      "passed": false,
+      "evidence": "reports/md014_public_dataset_register.json",
+      "detail": "no corpus accepted for training"
+    },
+    {
+      "id": "G3",
+      "name": "Project hold formally lifted",
+      "passed": true,
+      "evidence": "reports/md019_project_status.json",
+      "detail": "PROJECT_ACTIVE by project-owner decision REMOVE_PROJECT_HOLD"
+    },
+    {
+      "id": "G4",
+      "name": "Collection or download separately authorized",
+      "passed": false,
+      "evidence": "docs/MD003A5_PROJECT_HOLD.md",
+      "detail": "recruitment and dataset acceptance stay disabled"
+    },
+    {
+      "id": "G5",
+      "name": "Dataset provenance verified",
+      "passed": false,
+      "evidence": "reports/md014_final_verdict.json",
+      "detail": "conversational_two_channel_seconds=0"
+    },
+    {
+      "id": "G6",
+      "name": "Conversational annotation verified",
+      "passed": false,
+      "evidence": "reports/md014_annotation_readiness.json",
+      "detail": "annotated conversations are not an approved set"
+    },
+    {
+      "id": "G7",
+      "name": "Teacher supervision ready",
+      "passed": false,
+      "evidence": "reports/md013_teacher_readiness.json",
+      "detail": "no teacher checkpoint is approved"
+    },
+    {
+      "id": "G8",
+      "name": "Candidate C readiness review passed",
+      "passed": false,
+      "evidence": "reports/md013_final_verdict.json",
+      "detail": "readiness verdict TRAINING_BLOCKED"
+    },
+    {
+      "id": "G9",
+      "name": "Explicit written training authorization",
+      "passed": false,
+      "evidence": null,
+      "detail": "no written training authorization is stored"
+    }
+  ],
+  "bypass_accepted": false,
+  "evidence": [
+    "microduplex/training_gate.py"
+  ],
+  "unknowns": [
+    "G1, G2, and G4 through G9 have no new evidence."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "inspected_at": "2026-12-02T11:42:47.668452+00:00",
+  "operating_system": {
+    "system": "Darwin",
+    "release": "25.5.0",
+    "version": "Darwin Kernel Version 25.5.0: Tue Jun  9 22:26:46 PDT 2026; root:xnu-12377.121.10~1/RELEASE_ARM64_T8103",
+    "platform": "macOS-26.5.2-x86_64-i386-64bit-Mach-O",
+    "mac_os": {
+      "product_name": "macOS",
+      "product_version": "26.5.2",
+      "build_version": "25F84"
+    }
+  },
+  "cpu_architecture": {
+    "host_machine": "arm64",
+    "process_machine": "x86_64",
+    "process_translated": true,
+    "processor": "i386",
+    "brand": "Apple M1",
+    "logical_cpus": 8,
+    "uname_machine_from_this_process": "x86_64"
+  },
+  "python": {
+    "version": "3.14.7",
+    "implementation": "CPython",
+    "executable": "/usr/local/opt/python@3.14/bin/python3.14",
+    "reported_machine": "x86_64",
+    "executable_format": "Mach-O 64-bit executable x86_64"
+  },
+  "memory": {
+    "total_bytes": 8589934592,
+    "available_bytes_estimate": 475119616,
+    "available_bytes_method": "vm_stat free+speculative pages times the page size printed by vm_stat",
+    "page_size_bytes": 16384
+  },
+  "disk": {
+    "path": "/Users/raghunathsingh",
+    "total_bytes": 245107195904,
+    "used_bytes": 207490641920,
+    "free_bytes": 37616553984
+  },
+  "pytorch": {
+    "installed": false,
+    "version": null
+  },
+  "mlx": {
+    "installed": false,
+    "version": null
+  },
+  "cuda": {
+    "applicable": false,
+    "available": null,
+    "reason": "This host is macOS. NVIDIA CUDA is not the local accelerator."
+  },
+  "mps": {
+    "applicable": true,
+    "available": null,
+    "reason": "PyTorch is not installed, so MPS was not queried."
+  },
+  "llama_cpp": {
+    "available": false,
+    "binaries": {},
+    "searched": [
+      "llama-cli",
+      "llama-server",
+      "llama-completion",
+      "main"
+    ],
+    "scope": "PATH only. Existing installations outside PATH are not modified and may be unlisted."
+  },
+  "huggingface_cache": {
+    "path": "/Users/raghunathsingh/.cache/huggingface",
+    "exists": true,
+    "hub_model_dirs": [
+      "models--Qwen--Qwen2.5-Omni-3B",
+      "models--ggml-org--Qwen2.5-Omni-3B-GGUF"
+    ],
+    "modified": false
+  },
+  "notes": [
+    "Optional packages were not installed.",
+    "Existing caches and binaries were not modified.",
+    "CUDA is not the accelerator on this Mac."
+  ]
+}

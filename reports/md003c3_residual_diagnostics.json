@@ -1,0 +1,128 @@
+{
+  "checkpoints_unchanged": true,
+  "training_performed": false,
+  "hashes": {
+    "c3": "cb18c98739d666cb61f0078800b5932740b65e87a67b084939f0bbd4d65fd497",
+    "c3d": "47fd9a5cc4a650a1f3ed66c694c59fcdb76922a0343e47f96b6f78762a70750a"
+  },
+  "precision": "float32",
+  "mixed_precision": false,
+  "gradient_clipping": null,
+  "optimizer": {
+    "name": "adam",
+    "learning_rate": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0.0
+  },
+  "quantizer": {
+    "type": "residual vector quantization",
+    "embedding_update": "gradient",
+    "ema": null,
+    "codebooks": 4,
+    "entries_per_codebook": 1024,
+    "embedding_dimension": 128,
+    "encoder_output": "[batch, 128, frames]",
+    "initialization": "uniform(-1/1024, 1/1024)",
+    "distance": "squared Euclidean, argmin",
+    "straight_through": "latent + (quantized - latent).detach()",
+    "codebook_loss": "mse(chosen, residual.detach())",
+    "commitment_loss": "0.25 * mse(residual, chosen.detach())"
+  },
+  "models": {
+    "c3": {
+      "frames_per_clip": 4,
+      "clips": 312,
+      "codebooks": [
+        {
+          "codebook": 0,
+          "residual_mean_abs": 0.011727701872587204,
+          "residual_std": 0.00945430987100725,
+          "residual_l2_mean": 0.18590708925890234,
+          "residual_l2_p50": 0.14944380521774292,
+          "quantization_error_l2_mean": 0.13588851721933445,
+          "nearest_entry_distance_mean": 0.13588852431171405,
+          "second_nearest_distance_mean": 0.181052167302905
+        },
+        {
+          "codebook": 1,
+          "residual_mean_abs": 0.007051789201796055,
+          "residual_std": 0.009454313718964548,
+          "residual_l2_mean": 0.13588851721933445,
+          "residual_l2_p50": 0.12779845297336578,
+          "quantization_error_l2_mean": 0.12195665037068419,
+          "nearest_entry_distance_mean": 0.12195665560638866,
+          "second_nearest_distance_mean": 0.13045111801236486
+        },
+        {
+          "codebook": 2,
+          "residual_mean_abs": 0.005998354405164719,
+          "residual_std": 0.0091034671180712,
+          "residual_l2_mean": 0.12195665037068419,
+          "residual_l2_p50": 0.1200016662478447,
+          "quantization_error_l2_mean": 0.09722526665203847,
+          "nearest_entry_distance_mean": 0.09722526495058376,
+          "second_nearest_distance_mean": 0.1092142948988252
+        },
+        {
+          "codebook": 3,
+          "residual_mean_abs": 0.004481012467294931,
+          "residual_std": 0.007642056924609994,
+          "residual_l2_mean": 0.09722526665203847,
+          "residual_l2_p50": 0.09810593724250793,
+          "quantization_error_l2_mean": 0.08318757154763891,
+          "nearest_entry_distance_mean": 0.08318757234762113,
+          "second_nearest_distance_mean": 0.08856031038344671
+        }
+      ]
+    },
+    "c3d": {
+      "frames_per_clip": 4,
+      "clips": 312,
+      "codebooks": [
+        {
+          "codebook": 0,
+          "residual_mean_abs": 0.7938413619995117,
+          "residual_std": 0.8219029222393985,
+          "residual_l2_mean": 11.702732467976135,
+          "residual_l2_p50": 8.472575187683105,
+          "quantization_error_l2_mean": 1.5325768440693186,
+          "nearest_entry_distance_mean": 1.5325773573116375,
+          "second_nearest_distance_mean": 1.9079005745842528
+        },
+        {
+          "codebook": 1,
+          "residual_mean_abs": 0.10958687216043472,
+          "residual_std": 0.12121068784176006,
+          "residual_l2_mean": 1.5325768440693186,
+          "residual_l2_p50": 1.60841965675354,
+          "quantization_error_l2_mean": 1.345747531340935,
+          "nearest_entry_distance_mean": 1.345747522850079,
+          "second_nearest_distance_mean": 1.3681094710139008
+        },
+        {
+          "codebook": 2,
+          "residual_mean_abs": 0.08198864758014679,
+          "residual_std": 0.11445889751341917,
+          "residual_l2_mean": 1.345747531340935,
+          "residual_l2_p50": 1.5614463090896606,
+          "quantization_error_l2_mean": 1.278560384888596,
+          "nearest_entry_distance_mean": 1.2785603696053538,
+          "second_nearest_distance_mean": 1.3165518108080738
+        },
+        {
+          "codebook": 3,
+          "residual_mean_abs": 0.07623966783285141,
+          "residual_std": 0.11261535465735081,
+          "residual_l2_mean": 1.278560384888596,
+          "residual_l2_p50": 1.5408622026443481,
+          "quantization_error_l2_mean": 1.262444941223993,
+          "nearest_entry_distance_mean": 1.2624449690308375,
+          "second_nearest_distance_mean": 1.2712048126551776
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "audit": "MD-004E",
+  "mode": "read_only",
+  "verdict": "BLOCKED",
+  "commercial_clearance": false,
+  "legal_opinion": false,
+  "self_sha256": null,
+  "self_sha256_note": "This file does not store its own digest. The markdown digest below is of reports/md004e_encodec_provenance_audit.md as written before this manifest.",
+  "audit_markdown_sha256": "1fd81688dc350494f45f3f7fa33360536667fd99ecea1109171deb82a9169091",
+  "installed_package": {
+    "name": "encodec",
+    "version": "0.1.1",
+    "path": "/Users/raghunathsingh/Projects/Proposal-Maker/AI-Practice/microduplex-200/.venv/lib/python3.12/site-packages/encodec",
+    "installer": "uv",
+    "wheel_generator": "setuptools (84.2.1)",
+    "wheel_tag": "py3-none-any",
+    "direct_url_json": false,
+    "requested_file_present": true,
+    "project_dependencies_declare_encodec": false,
+    "install_command_in_repo": null,
+    "pypi_sdist_url": "https://files.pythonhosted.org/packages/62/59/e47bbd0542d0e6f4ce9983d5eb458a01d4b42c81e5c410cb9e159b1061ae/encodec-0.1.1.tar.gz",
+    "pypi_sdist_sha256": "36dde98ccfe6c51a15576476cadfcb3b35a63507b8b8555abd69889a6fba6772",
+    "pypi_sdist_bytes": 3736037,
+    "pypi_upload_time_utc": "2022-10-25T16:13:21.471815Z",
+    "pypi_has_wheel": false,
+    "metadata_license_field": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "license_file_sha256": "a7950c0fed88e9a177617e3836e9dc0ae4f4a96e59b15c3706de38ace171aca4",
+    "license_file_identity": "CC BY-NC 4.0 legal text",
+    "readme_license_sentence": "This repository is released under the CC-BY-NC 4.0. license as found in the LICENSE file.",
+    "matches_pypi_sdist_sources": true,
+    "matches_github_tag_v0_1_1": true
+  },
+  "github": {
+    "tag_v0_1_1": {
+      "commit": "f1479a65a75c0e49e7e5d85bb1418fd57e6a9d62",
+      "committed_utc": "2022-10-25T16:12:57Z",
+      "license_sha256": "a7950c0fed88e9a177617e3836e9dc0ae4f4a96e59b15c3706de38ace171aca4",
+      "setup_py_license": "Creative Commons Attribution-NonCommercial 4.0 International",
+      "installed_source_blob_match": "20/20 including LICENSE"
+    },
+    "before_349b729_parent": {
+      "commit": "6e8d7eda6fff5b0d589d64f063610c7f6044963e",
+      "committed_utc": "2023-03-31T13:22:36Z",
+      "license_sha256": "a7950c0fed88e9a177617e3836e9dc0ae4f4a96e59b15c3706de38ace171aca4",
+      "python_files_differing_from_install": [
+        "encodec/__init__.py",
+        "encodec/compress.py",
+        "encodec/distrib.py",
+        "encodec/model.py",
+        "encodec/modules/conv.py",
+        "encodec/quantization/core_vq.py",
+        "encodec/quantization/vq.py",
+        "encodec/utils.py"
+      ],
+      "installed_tree_match": false
+    },
+    "commit_349b729": {
+      "commit": "349b72939f57cb3bc7b60906c0ee8228c849485d",
+      "committed_utc": "2023-04-26T12:17:48Z",
+      "message": "Releasing under the MIT license",
+      "files_changed": ["LICENSE", "README.md", "setup.py"],
+      "python_diff_from_parent": 0,
+      "license_sha256": "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173",
+      "license_first_line": "MIT License",
+      "setup_py_license": "MIT License",
+      "installed_tree_match": false
+    },
+    "v0_1_1_is_ancestor_of_349b729": true,
+    "compare_ahead_by": 19,
+    "compare_behind_by": 0
+  },
+  "checkpoint": {
+    "path": "/Users/raghunathsingh/.cache/torch/hub/checkpoints/encodec_24khz-d7cc33bc.th",
+    "bytes": 93171529,
+    "sha256": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+    "filename_sha256_prefix_matches": true,
+    "url": "https://dl.fbaipublicfiles.com/encodec/v0/encodec_24khz-d7cc33bc.th",
+    "remote_byte_match": true,
+    "remote_content_length": 93171529,
+    "remote_last_modified": "Wed, 19 Oct 2022 13:40:04 GMT",
+    "accompanying_license_file": false,
+    "torch_load_type": "dict",
+    "tensor_count": 252,
+    "dtype": "torch.float32",
+    "non_tensor_values": 0,
+    "groups": {
+      "encoder": {"tensors": 62, "bytes": 29703168},
+      "quantizer": {"tensors": 128, "bytes": 33685632},
+      "decoder": {"tensors": 62, "bytes": 29704072}
+    },
+    "embedded_license_text": false,
+    "embedded_copyright_text": false,
+    "embedded_dataset_text": false,
+    "mit_bytes_are_float_payload": true
+  },
+  "hugging_face": {
+    "repo": "facebook/encodec_24khz",
+    "revision": "c1dbe2ae3f1de713481a3b3e7c47f357092ee040",
+    "card_license_field": null,
+    "readme_contains_license_word": false,
+    "weight_files_listed": ["model.safetensors", "pytorch_model.bin"],
+    "same_file_as_torch_hub_checkpoint": false,
+    "weight_files_hashed_in_this_audit": false
+  },
+  "training_data_named_in_arxiv_2210_13438": [
+    "DNS Challenge 4 clean speech",
+    "Common Voice",
+    "AudioSet",
+    "FSD50K",
+    "Jamendo",
+    "proprietary music dataset"
+  ],
+  "training_data_rights": "UNRESOLVED",
+  "adapter": {
+    "path": "microduplex/encodec_stream.py",
+    "sha256": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+    "part_of_encodec_package": false,
+    "project_license_file": false,
+    "commercial_status": "UNRESOLVED"
+  },
+  "prior_project_claims_left_unchanged": [
+    {
+      "file": "docs/MD004_CODEC_RESEARCH.md",
+      "claim": "The repository LICENSE is the MIT licence and covers the code."
+    },
+    {
+      "file": "docs/MD004_CODEC_COMPARISON.md",
+      "claim": "Code: MIT. MIT allows commercial use of the code."
+    },
+    {
+      "file": "docs/MD004_DECISION_RECORD.md",
+      "claim": "Code is MIT."
+    },
+    {
+      "file": "docs/MD004D_DECISION_RECORD.md",
+      "claim": "Commercial licensing not cleared. The 0.1.1 licence in use is CC BY-NC 4.0."
+    }
+  ],
+  "questions": {
+    "commercial_use_of_mit_source_at_349b729": "UNRESOLVED for this project. That commit has an MIT licence file and is not the installed tree.",
+    "commercial_use_of_this_checkpoint": "NOT_CLEARED. No weight licence was found in or beside the file.",
+    "training_data_rights_established": "UNRESOLVED",
+    "redistribute_checkpoint_in_mobile_app": "NOT_CLEARED. No redistribution grant for these bytes was found."
+  },
+  "installed_source_sha256": {
+    "LICENSE": "a7950c0fed88e9a177617e3836e9dc0ae4f4a96e59b15c3706de38ace171aca4",
+    "__init__.py": "b92ffc6c6ff4e3d82799aa994093cd420b684c15e04c0b7361f9f292f5a38bac",
+    "__main__.py": "3c27588317827832985c4acb1eaf0a9118b1f737eae41fcca2a8cea0bcad1b7a",
+    "binary.py": "2ee80a45b46f27807ca72f64ed95109424cf87edca348e0c60fc02256a7ada70",
+    "compress.py": "dc1ded22f114c35385a49cd8dc7dde0ffa28be6b858e0f30de3006c8fffc9393",
+    "distrib.py": "91af188ff31a422b62613113cdcb03eee882a1193f12fbbbffc3b4390f63435d",
+    "model.py": "c0589162195166cdf6eb48796e008073c4af590c237b622a811e7df2234def93",
+    "modules/__init__.py": "df464b0516af77ae3f5ca79442e09d0f83592d6081e084f122a866581e84b0a8",
+    "modules/conv.py": "341602819df01a80123701b5d31485e40182ad49d017aac65eabc675e930aab5",
+    "modules/lstm.py": "53d0511f2eb17f2a3e7dbf0f3b969e05a9392aa0f986a3ea918840da58aaffc4",
+    "modules/norm.py": "23d5727c362bfcd43ee8ba2972531b6b63991a974c11a9156b179134ce2c87d3",
+    "modules/seanet.py": "3b5f4568f610506b1e443829e30929191096f78bd64ae5e68f419d63e0f15fdf",
+    "modules/transformer.py": "2f15cafae83dd40c84c576c75e9a4b6f75f0e7ef101fe12cd65f661da944b83d",
+    "msstftd.py": "a9777fd977e35e2c623b9b109bb14bc9f94596b7995f985fd13d3ea62dfcf042",
+    "quantization/__init__.py": "34c806bc1cafc8b835926b6f6450bee769f95eb467cf1c19b4427e9dd7e55bbc",
+    "quantization/ac.py": "7b9be56fd1ab9d2cd20567c1fde9514e86135bbc4a0891b99f1682282c47a957",
+    "quantization/core_vq.py": "75832362a754a81ba8f583f1e1ace822eca04ec74cc7464565c1393019a7a1b2",
+    "quantization/vq.py": "57d4913de30b26dfcbae7888cd98599ae9fde0035f63ec9cfd985e49c6b18d57",
+    "utils.py": "d5ac0557662a1c6a8f437f2376a0ef688485dd26b9bf66dc2b001cf929c8bf07"
+  }
+}

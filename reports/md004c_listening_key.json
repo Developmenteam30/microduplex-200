@@ -1,0 +1,128 @@
+{
+  "listener_count": 0,
+  "scores_recorded": 0,
+  "seed": 20261203,
+  "condition_rule": "quiet = lowest RMS quartile; normal = middle RMS quartile; fast = highest energy-onset rate. Acoustic proxy, not a listener's pace judgment.",
+  "items": [
+    {
+      "blind_id": "L002",
+      "language": "hindi",
+      "condition": "quiet",
+      "source_sha256": "f2430f55ffcbb86828b954319da133b3c755c53596dbe5713b769d05a9ff09a7",
+      "x": "reconstruction",
+      "y": "source",
+      "x_path": "reports/md004c/listening/L002-x.wav",
+      "y_path": "reports/md004c/listening/L002-y.wav"
+    },
+    {
+      "blind_id": "L004",
+      "language": "hindi",
+      "condition": "normal",
+      "source_sha256": "7cf7ac793bbfaaca7409d7b1b8723996473246d404c094718675621214ef9d68",
+      "x": "source",
+      "y": "reconstruction",
+      "x_path": "reports/md004c/listening/L004-x.wav",
+      "y_path": "reports/md004c/listening/L004-y.wav"
+    },
+    {
+      "blind_id": "L006",
+      "language": "hindi",
+      "condition": "fast",
+      "source_sha256": "c8c441f8041272cc626ceaf9a414a3eaded3a06f5f451ce87c50bc3c50ad98f3",
+      "x": "source",
+      "y": "reconstruction",
+      "x_path": "reports/md004c/listening/L006-x.wav",
+      "y_path": "reports/md004c/listening/L006-y.wav"
+    },
+    {
+      "blind_id": "L007",
+      "language": "english",
+      "condition": "quiet",
+      "source_sha256": "bcec28479649232612bacc5d7f1940bf45d306f437618f402351e259d7e81853",
+      "x": "reconstruction",
+      "y": "source",
+      "x_path": "reports/md004c/listening/L007-x.wav",
+      "y_path": "reports/md004c/listening/L007-y.wav"
+    },
+    {
+      "blind_id": "L008",
+      "language": "english",
+      "condition": "quiet",
+      "source_sha256": "3d726054d5b8f1c0696757431a12c557862e0154e1c617d9f224479d1cc9cd9e",
+      "x": "reconstruction",
+      "y": "source",
+      "x_path": "reports/md004c/listening/L008-x.wav",
+      "y_path": "reports/md004c/listening/L008-y.wav"
+    },
+    {
+      "blind_id": "L011",
+      "language": "english",
+      "condition": "fast",
+      "source_sha256": "24a1d723315eec926be41c380bfd3f0c7ccbe1cc16550b71dcf2245448aa1cbb",
+      "x": "reconstruction",
+      "y": "source",
+      "x_path": "reports/md004c/listening/L011-x.wav",
+      "y_path": "reports/md004c/listening/L011-y.wav"
+    },
+    {
+      "blind_id": "L010",
+      "language": "english",
+      "condition": "normal",
+      "source_sha256": "35ec46826e5100194c6f257c7c2434d817e727d983732e3019ede2a79252a438",
+      "x": "reconstruction",
+      "y": "source",
+      "x_path": "reports/md004c/listening/L010-x.wav",
+      "y_path": "reports/md004c/listening/L010-y.wav"
+    },
+    {
+      "blind_id": "L009",
+      "language": "english",
+      "condition": "normal",
+      "source_sha256": "7a182900693b09297c2daea539f2fcca5c92da546309a7c41c96475de290a0b7",
+      "x": "reconstruction",
+      "y": "source",
+      "x_path": "reports/md004c/listening/L009-x.wav",
+      "y_path": "reports/md004c/listening/L009-y.wav"
+    },
+    {
+      "blind_id": "L005",
+      "language": "hindi",
+      "condition": "fast",
+      "source_sha256": "fb3553c9ea88bb397d34b91564b123e3ca3ae78029d78ff72be9f0d981e240dd",
+      "x": "source",
+      "y": "reconstruction",
+      "x_path": "reports/md004c/listening/L005-x.wav",
+      "y_path": "reports/md004c/listening/L005-y.wav"
+    },
+    {
+      "blind_id": "L012",
+      "language": "english",
+      "condition": "fast",
+      "source_sha256": "a0386a0bbd83072e9baa41fd46070f3f48a43a1ba42c9ac2fc4bb6115bd42fd6",
+      "x": "source",
+      "y": "reconstruction",
+      "x_path": "reports/md004c/listening/L012-x.wav",
+      "y_path": "reports/md004c/listening/L012-y.wav"
+    },
+    {
+      "blind_id": "L001",
+      "language": "hindi",
+      "condition": "quiet",
+      "source_sha256": "244e1401e001b231a88effa2dc24de073b40f85216828a46c37bba987d42ec1b",
+      "x": "source",
+      "y": "reconstruction",
+      "x_path": "reports/md004c/listening/L001-x.wav",
+      "y_path": "reports/md004c/listening/L001-y.wav"
+    },
+    {
+      "blind_id": "L003",
+      "language": "hindi",
+      "condition": "normal",
+      "source_sha256": "e984dbc51736e4b4013dd90fcfe9e02e11b4e1b71b53e5edc18884fb7e30daa8",
+      "x": "source",
+      "y": "reconstruction",
+      "x_path": "reports/md004c/listening/L003-x.wav",
+      "y_path": "reports/md004c/listening/L003-y.wav"
+    }
+  ]
+}

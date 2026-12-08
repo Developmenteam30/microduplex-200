@@ -1,0 +1,53 @@
+package_limit_bytes: 200000000
+package_limit_definition: "200 MB = 200000000 bytes"
+downloads_approved: false
+teachers:
+  - id: moshiko-pytorch-bf16
+    display_name: "Moshiko PyTorch bf16"
+    repo: kyutai/moshiko-pytorch-bf16
+    weights_file: model.safetensors
+    weights_bytes: 15375500136
+    codec_file: tokenizer-e351c8d8-checkpoint125.safetensors
+    codec_bytes: 384644900
+    codec_lfs_oid: 09b782f0629851a271227fb9d36db65c041790365f11bbe5d3d59369cf863f50
+    text_tokenizer_file: tokenizer_spm_32k_3.model
+    text_tokenizer_bytes: 552778
+    text_tokenizer_lfs_oid: 78d4336533ddc26f9acf7250d7fb83492152196c6ea4212c841df76933f18d2d
+    licence: CC-BY-4.0
+    download_approved: false
+    local_path: null
+  - id: moshiko-mlx-q4
+    display_name: "Moshiko MLX int4"
+    repo: kyutai/moshiko-mlx-q4
+    weights_file: model.q4.safetensors
+    weights_bytes: 4805545317
+    codec_bytes: 384644900
+    licence: CC-BY-4.0
+    download_approved: false
+    local_path: null
+  - id: human-1
+    display_name: "Human-1"
+    repo: VoiceArena/Human-1
+    alias_repo: JoshTalksAI/Human-1
+    weights_file: model.safetensors
+    weights_bytes: 30750958336
+    safetensors_parameter_count: 7687729152
+    codec_file: tokenizer-e351c8d8-checkpoint125.safetensors
+    codec_bytes: 384644900
+    codec_lfs_oid: 09b782f0629851a271227fb9d36db65c041790365f11bbe5d3d59369cf863f50
+    text_tokenizer_file: tokenizer_hindi.model
+    text_tokenizer_bytes: 1080022
+    text_tokenizer_lfs_oid: a05524805f181f74520be13b407cb00bcea3872398bcd0058d75e40c6bfc13c2
+    licence: CC-BY-4.0
+    download_approved: false
+    local_path: null
+  - id: mimi-hub
+    display_name: "Mimi hub checkpoint"
+    repo: kyutai/mimi
+    weights_file: model.safetensors
+    weights_bytes: 384649828
+    weights_lfs_oid: bac7e85083dcded655d24eaadde7e6eea34c0da1b35fa2d284e641bd2b942a5e
+    same_blob_as_bundled_dialogue_codec: false
+    licence: CC-BY-4.0
+    download_approved: false
+    local_path: null

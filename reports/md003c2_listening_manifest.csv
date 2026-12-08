@@ -1,0 +1,13 @@
+sample_id,language,presentation_label,candidate,path
+hindi-00,hindi,reference,reference,/Users/raghunathsingh/Projects/Proposal-Maker/AI-Practice/microduplex-200/reports/md003c2/listening/blinded/hindi-00-reference.wav
+hindi-00,hindi,B,c3,/Users/raghunathsingh/Projects/Proposal-Maker/AI-Practice/microduplex-200/reports/md003c2/listening/blinded/hindi-00-B.wav
+hindi-00,hindi,A,c3d,/Users/raghunathsingh/Projects/Proposal-Maker/AI-Practice/microduplex-200/reports/md003c2/listening/blinded/hindi-00-A.wav
+hindi-01,hindi,reference,reference,/Users/raghunathsingh/Projects/Proposal-Maker/AI-Practice/microduplex-200/reports/md003c2/listening/blinded/hindi-01-reference.wav
+hindi-01,hindi,A,c3,/Users/raghunathsingh/Projects/Proposal-Maker/AI-Practice/microduplex-200/reports/md003c2/listening/blinded/hindi-01-A.wav
+hindi-01,hindi,B,c3d,/Users/raghunathsingh/Projects/Proposal-Maker/AI-Practice/microduplex-200/reports/md003c2/listening/blinded/hindi-01-B.wav
+english-00,english,reference,reference,/Users/raghunathsingh/Projects/Proposal-Maker/AI-Practice/microduplex-200/reports/md003c2/listening/blinded/english-00-reference.wav
+english-00,english,B,c3,/Users/raghunathsingh/Projects/Proposal-Maker/AI-Practice/microduplex-200/reports/md003c2/listening/blinded/english-00-B.wav
+english-00,english,A,c3d,/Users/raghunathsingh/Projects/Proposal-Maker/AI-Practice/microduplex-200/reports/md003c2/listening/blinded/english-00-A.wav
+english-01,english,reference,reference,/Users/raghunathsingh/Projects/Proposal-Maker/AI-Practice/microduplex-200/reports/md003c2/listening/blinded/english-01-reference.wav
+english-01,english,B,c3,/Users/raghunathsingh/Projects/Proposal-Maker/AI-Practice/microduplex-200/reports/md003c2/listening/blinded/english-01-B.wav
+english-01,english,A,c3d,/Users/raghunathsingh/Projects/Proposal-Maker/AI-Practice/microduplex-200/reports/md003c2/listening/blinded/english-01-A.wav

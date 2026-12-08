@@ -1,0 +1,80 @@
+{
+  "stamp_utc": "2026-12-07T07:22:24Z",
+  "project_status": "PROJECT_HOLD",
+  "hold_modified": false,
+  "recruitment_started": false,
+  "consent_version": "md003a2-draft-1",
+  "consent_approved": false,
+  "legal_review_completed": false,
+  "draft_sha256": "9cfaed1f03f1ceeccdbd96cb3fa7fc015753eda66b06813b38f3be779f94e581",
+  "draft_sha256_matches_hold_record": true,
+  "permitted_use_in_draft": "md003_codec_research",
+  "candidate_c_training_disclosed": false,
+  "legal_compliance_claimed": false,
+  "checklist": [
+    {
+      "item": "consent_version",
+      "state": "draft_present_unapproved"
+    },
+    {
+      "item": "data_controller",
+      "state": "missing"
+    },
+    {
+      "item": "participant_contact",
+      "state": "missing"
+    },
+    {
+      "item": "purpose_of_collection",
+      "state": "codec_research_only"
+    },
+    {
+      "item": "commercial_ai_training_disclosure",
+      "state": "missing"
+    },
+    {
+      "item": "voice_recording_disclosure",
+      "state": "draft_only"
+    },
+    {
+      "item": "storage_and_security",
+      "state": "missing"
+    },
+    {
+      "item": "retention_period",
+      "state": "missing"
+    },
+    {
+      "item": "withdrawal_procedure",
+      "state": "draft_only"
+    },
+    {
+      "item": "deletion_process",
+      "state": "draft_only"
+    },
+    {
+      "item": "third_party_access",
+      "state": "incomplete"
+    },
+    {
+      "item": "international_processing",
+      "state": "missing"
+    },
+    {
+      "item": "derived_training_artefacts",
+      "state": "missing"
+    },
+    {
+      "item": "model_checkpoint_implications",
+      "state": "missing"
+    },
+    {
+      "item": "participant_rights",
+      "state": "draft_only"
+    },
+    {
+      "item": "approval_signoff",
+      "state": "missing"
+    }
+  ]
+}

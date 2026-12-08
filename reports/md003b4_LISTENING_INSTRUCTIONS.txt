@@ -1,0 +1,12 @@
+# Listening instructions
+
+Score the files in reports/md003b4/listening/audio. Each sample has a reference and three labels, A, B, and C. The labels are not model names.
+
+Play the reference, then each labeled file. Score each label from 1 to 5:
+
+1. Intelligibility. 5 means the words are easy to understand.
+2. Naturalness. 5 means the voice sounds natural.
+3. Pronunciation preservation. 5 means the sounds match the reference.
+4. Artefacts. 5 means artefacts are minimal.
+
+Use reports/md003b4_LISTENING_SCORE_TEMPLATE.csv. Leave a row blank if you do not score it. Do not open the manifest while scoring. No scores have been entered.

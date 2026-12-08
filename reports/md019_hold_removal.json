@@ -1,0 +1,31 @@
+{
+  "stamp_utc": "2026-12-07T08:51:27Z",
+  "removed": true,
+  "previous_status": "PROJECT_HOLD",
+  "project_status": "PROJECT_ACTIVE",
+  "project_hold": false,
+  "operations": {
+    "recruitment": false,
+    "recording_ingestion": false,
+    "dataset_acceptance": false,
+    "md003b_training": false
+  },
+  "blockers_open": [
+    "data_controller",
+    "participant_contact",
+    "withdrawal_contact",
+    "retention_and_deletion_policy",
+    "consent_review_submission",
+    "authorised_reviewer",
+    "approval_decision",
+    "approval_evidence",
+    "approved_document_version_and_sha256"
+  ],
+  "evidence": [
+    "microduplex/project_gate.py",
+    "reports/md019_project_status.json"
+  ],
+  "unknowns": [
+    "Recruitment evidence is still absent."
+  ]
+}
