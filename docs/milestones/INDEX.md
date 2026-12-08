@@ -9,3 +9,4 @@ The live project status is `PROJECT_ACTIVE`. Training is not authorized.
 | MD-021 | `AUDIO_IO_PARTIALLY_VALIDATED` in `docs/milestones/MD-021.md` |
 | MD-022 | Partial. No verdict in `reports/md022_audio_results.json`. The 10-minute, 30-minute, and barge-in sections were not saved. |
 | MD-023 | `NEURAL_STREAMING_PARTIALLY_VALIDATED` in `docs/milestones/MD-023.md` |
+| MD-024 | `THROUGHPUT_IMPROVES_WITH_LATENCY_TRADEOFF` in `docs/milestones/MD-024.md` |

@@ -12,6 +12,7 @@ import ctypes
 import queue
 import threading
 import time
+from collections import deque
 from ctypes import (
     POINTER,
     c_double,
@@ -179,6 +180,20 @@ def convert_to_model_rate(samples: np.ndarray, device_rate: int, held: np.ndarra
     return paired, incoming[even:]
 
 
+def account_consumed(pending: deque, samples: int, now: float, delays: list[float]) -> None:
+    """Pair pulled samples with earlier ring enqueues. No delay is invented if the queue is empty."""
+    remaining = int(samples)
+    while remaining > 0 and pending:
+        count, enqueued = pending[0]
+        take = min(int(count), remaining)
+        delays.append((now - float(enqueued)) * 1000.0)
+        remaining -= take
+        if take == int(count):
+            pending.popleft()
+        else:
+            pending[0] = (int(count) - take, enqueued)
+
+
 def convert_to_device_rate(samples: np.ndarray, device_rate: int) -> np.ndarray:
     audio = np.asarray(samples, dtype=np.float32).reshape(-1)
     if device_rate == MODEL_RATE:
@@ -232,6 +247,14 @@ class MacAudioDevice:
         self.last_interrupt: dict = {}
         self._hop = HOP
         self._output_frames = HOP
+        self._enqueue_lock = threading.Lock()
+        self._pending_enqueues: deque = deque()
+        self.ring_to_callback_ms: list[float] = []
+        self.ring_pairing_breaks = 0
+        self.interrupt_mark_perf: float | None = None
+        self.first_callback_after_interrupt_ms: float | None = None
+        self.acoustic_output_ms = None
+        self.acoustic_tail_ms = None
 
     def start(self) -> None:
         if self.started:
@@ -288,7 +311,14 @@ class MacAudioDevice:
         if audio.size == 0:
             return True
         self.playback_armed = True
-        _accepted, discarded = self._ring.push_drop_oldest(audio)
+        accepted, discarded = self._ring.push_drop_oldest(audio)
+        enqueued = time.perf_counter()
+        with self._enqueue_lock:
+            if discarded:
+                self._pending_enqueues.clear()
+                self.ring_pairing_breaks += 1
+            elif accepted:
+                self._pending_enqueues.append((int(accepted), enqueued))
         if discarded:
             self.dropped_output_chunks += 1
             return False
@@ -302,6 +332,8 @@ class MacAudioDevice:
         """
         self.stop_continuous_tone()
         self.playback_armed = False
+        with self._enqueue_lock:
+            self._pending_enqueues.clear()
         return self._ring.clear()
 
     def input_depth(self) -> int:
@@ -450,12 +482,21 @@ class MacAudioDevice:
         capacity = int(view.mAudioDataBytesCapacity)
         frames = capacity // 4
         self.output_callbacks += 1
+        if self.interrupt_mark_perf is not None and self.first_callback_after_interrupt_ms is None:
+            delay_ms = (started - self.interrupt_mark_perf) * 1000.0
+            self.first_callback_after_interrupt_ms = delay_ms
+            self.last_interrupt["first_output_callback_after_interrupt_ms"] = delay_ms
+            self.last_interrupt["first_output_callback_is_acoustic"] = False
+            self.interrupt_mark_perf = None
         if self._silence or not self.playback_armed:
             ctypes.memset(view.mAudioData, 0, capacity)
         else:
             got = self._ring.pull(self._scratch[:frames])
             if got < frames:
                 self.output_underruns += 1
+            if got:
+                with self._enqueue_lock:
+                    account_consumed(self._pending_enqueues, got, time.perf_counter(), self.ring_to_callback_ms)
             ctypes.memmove(view.mAudioData, self._scratch.ctypes.data, capacity)
         view.mAudioDataByteSize = capacity
         if self._library is not None and queue_ref:
@@ -527,9 +568,13 @@ class MacAudioDevice:
     def interrupt_output(self) -> dict:
         """Stop the application ring and the buffers already inside AudioQueue."""
         detected = time.perf_counter()
+        self.interrupt_mark_perf = detected
+        self.first_callback_after_interrupt_ms = None
         self._silence = True
         self.stop_continuous_tone()
         self.playback_armed = False
+        with self._enqueue_lock:
+            self._pending_enqueues.clear()
         queued = self._ring.clear()
         application_done = time.perf_counter()
         hardware_ok = False
@@ -557,6 +602,9 @@ class MacAudioDevice:
             "hardware_restarted": hardware_ok,
             "hardware_status": hardware_status,
             "acoustic_ms": None,
+            "audible_tail_ms": None,
+            "first_output_callback_after_interrupt_ms": None,
+            "first_output_callback_is_acoustic": False,
         }
         return self.last_interrupt
 
@@ -573,6 +621,12 @@ class MacAudioDevice:
         self.output_callback_ms = []
         self.input_callback_ms = []
         self._last_output_cb = None
+        with self._enqueue_lock:
+            self._pending_enqueues.clear()
+        self.ring_to_callback_ms = []
+        self.ring_pairing_breaks = 0
+        self.interrupt_mark_perf = None
+        self.first_callback_after_interrupt_ms = None
 
 
 def probe_devices(seconds: float = 1.0) -> dict:

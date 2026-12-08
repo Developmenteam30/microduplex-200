@@ -17,6 +17,10 @@ def page(status: dict) -> str:
     latency = neural.get("latency") or {}
     infer = (latency.get("inference") or {}).get("p50_ms")
     decode = (latency.get("decode") or {}).get("p50_ms")
+    encode = (latency.get("encode") or {}).get("p50_ms")
+    ring = (latency.get("input_to_playback_ring_enqueue_ms") or {}).get("p50_ms")
+    callback = (neural.get("playback_ring_to_callback") or {}).get("p50_ms")
+    interrupt = (neural.get("last_interrupt") or {}).get("hardware_ms")
     depths = neural.get("queue_depths") or {}
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -64,7 +68,8 @@ Callback gap max {status["audio"]["max_output_gap_ms"]} ms.</p>
 <p>Context limit {status["context_length"]}. Package {status["package_bytes"]} bytes.</p>
 <button id="synthetic">Run synthetic exchange</button>
 <h2>Neural streaming</h2>
-<p class="banner">Candidate C is untrained. Any audio from these controls is experimental model output. It is not conversational speech and it is not Hindi, English, or Hinglish competence.</p>
+<p class="banner">UNTRAINED EXPERIMENTAL MODEL — NOT A CONVERSATIONAL AI</p>
+<p>Candidate C is untrained. Any audio from these controls is experimental model output. It is not conversational speech and it is not Hindi, English, or Hinglish competence. Ring-enqueue time is not acoustic latency.</p>
 <p>Loaded <strong id="n-loaded">{str(neural.get("loaded", False)).lower()}</strong>.
 Trained <strong id="n-trained">{str(neural.get("trained", False)).lower()}</strong>.
 Context <span id="n-context">{neural.get("context", status["context_length"])}</span>.
@@ -76,8 +81,25 @@ Decode p50 ms <span id="n-decode">{decode}</span>.</p>
 <p>Queues <span id="n-queues">{depths}</span>. Drops <span id="n-drops">{neural.get("dropped_frames", 0)}</span>. Deadline misses <span id="n-misses">{neural.get("deadline_misses", 0)}</span>.
 Cancelled <span id="n-cancel">{neural.get("cancelled", 0)}</span>. Stale rejects <span id="n-stale">{neural.get("stale_rejected", 0)}</span>.
 Underruns <span id="n-underrun">{neural.get("underruns", 0)}</span>.</p>
-<p>Session seconds <span id="n-session">{neural.get("session_seconds", 0)}</span>. CPU <span id="n-cpu">{neural.get("cpu_percent")}</span>. Peak RSS <span id="n-rss">{neural.get("peak_rss_bytes")}</span>.</p>
+<p>Encode p50 ms <span id="n-encode">{encode}</span>.
+Pipeline ring-enqueue p50 ms <span id="n-ring">{ring}</span>.
+Callback delay p50 ms <span id="n-callback">{callback}</span>.
+Interrupt API ms <span id="n-interrupt">{interrupt}</span>.</p>
+<p>Session seconds <span id="n-session">{neural.get("session_seconds", 0)}</span>. CPU <span id="n-cpu">{neural.get("cpu_percent")}</span>. Peak RSS <span id="n-rss">{neural.get("peak_rss_bytes")}</span>.
+Quantum <span id="n-quantum">{neural.get("exchange_frames", 1)}</span>.
+Experiment <span id="n-experiment">{neural.get("experiment_status", "idle")}</span>.</p>
+<p>Asset check runs in the exported report. This page does not call a cloud service.</p>
 <p>
+<label>Exchange quantum
+<select id="quantum">
+<option value="1">1 frame / 13.333 ms</option>
+<option value="2">2 frames / 26.667 ms</option>
+<option value="4">4 frames / 53.333 ms</option>
+<option value="8">8 frames / 106.667 ms</option>
+<option value="16">16 frames / 213.333 ms</option>
+</select>
+</label>
+<button id="neural-experiment">Start experiment</button>
 <button id="neural-load">Load Candidate C</button>
 <button id="neural-synthetic">Start synthetic pipeline test</button>
 <button id="neural-live">Start live pipeline test</button>
@@ -123,6 +145,7 @@ document.getElementById("diag-stop").addEventListener("click", async () => {{
   document.getElementById("mic").textContent = closed.state;
 }});
 document.getElementById("reset").addEventListener("click", () => post("/api/reset", {{}}));
+document.getElementById("neural-experiment").addEventListener("click", () => post("/api/neural/experiment", {{quantum: Number(document.getElementById("quantum").value)}}));
 document.getElementById("neural-load").addEventListener("click", () => post("/api/neural/load", {{}}));
 document.getElementById("neural-synthetic").addEventListener("click", () => post("/api/neural/synthetic", {{}}));
 document.getElementById("neural-live").addEventListener("click", () => post("/api/neural/live", {{}}));
@@ -145,8 +168,16 @@ async function refresh() {{
     show("n-stage", neural.stage);
     show("n-frames", neural.input_frames);
     show("n-tokens", neural.tokens);
+    const callback = neural.playback_ring_to_callback || {{}};
+    const interrupt = neural.last_interrupt || {{}};
     show("n-infer", latency.inference ? latency.inference.p50_ms : "");
     show("n-decode", latency.decode ? latency.decode.p50_ms : "");
+    show("n-encode", latency.encode ? latency.encode.p50_ms : "");
+    show("n-ring", latency.input_to_playback_ring_enqueue_ms ? latency.input_to_playback_ring_enqueue_ms.p50_ms : "");
+    show("n-callback", callback.p50_ms);
+    show("n-interrupt", interrupt.hardware_ms);
+    show("n-quantum", neural.exchange_frames);
+    show("n-experiment", neural.experiment_status);
     show("n-queues", JSON.stringify(neural.queue_depths || {{}}));
     show("n-drops", neural.dropped_frames);
     show("n-misses", neural.deadline_misses);
@@ -255,6 +286,9 @@ class PrototypeHandler(BaseHTTPRequestHandler):
                     self.session.io.device.started = True
                 observed = self.session.io.observe(__import__("numpy").full(320, 0.5, dtype="float32"))
                 self._send(200, json.dumps(observed).encode("utf-8"), "application/json")
+                return
+            if self.path == "/api/neural/experiment":
+                self._send(200, json.dumps(self.session.start_quantum_experiment(int(payload.get("quantum", 1)))).encode("utf-8"), "application/json")
                 return
             if self.path == "/api/neural/load":
                 self._send(200, json.dumps(self.session.load_neural()).encode("utf-8"), "application/json")

@@ -76,6 +76,32 @@ class PrototypeSession:
             self.neural.check_equivalence()
         return self.neural.snapshot()
 
+    def start_quantum_experiment(self, frames: int) -> dict:
+        quantum = int(frames)
+        if quantum not in (1, 2, 4, 8, 16):
+            raise ValueError("quantum must be 1, 2, 4, 8, or 16")
+        self.load_neural()
+        if self.neural.threads:
+            self.neural.stop()
+        self.neural.exchange_frames = quantum
+        self.neural.device = None
+        self.neural.capture_from_device = False
+        self.neural.playback_enabled = True
+        self.neural.energy_barge_in = False
+        self.neural.experiment_status = "running"
+        self.neural.reset_diagnostics()
+        self.neural.start()
+        tone = np.sin(2.0 * np.pi * 440.0 * np.arange(24000, dtype=np.float32) / 24000.0).astype(np.float32)
+        tone *= 0.05
+
+        def run() -> None:
+            self.neural.push_samples(tone, time.perf_counter())
+
+        threading.Thread(target=run, name="md024-experiment", daemon=True).start()
+        snap = self.neural.snapshot()
+        snap["experiment_note"] = "Short local synthetic run. Ring-enqueue time is not acoustic latency. The model is untrained."
+        return snap
+
     def start_synthetic_neural(self, seconds: float = 1.0) -> dict:
         if self.neural is None or self.neural.encoder is None:
             raise RuntimeError("load Candidate C before the synthetic pipeline")
@@ -178,5 +204,9 @@ class PrototypeSession:
                 "peak_rss_bytes": None,
                 "queue_depths": {},
                 "latency": {},
+                "exchange_frames": 1,
+                "experiment_status": "idle",
+                "playback_ring_to_callback": {},
+                "last_interrupt": {},
             }
         return self.neural.snapshot()

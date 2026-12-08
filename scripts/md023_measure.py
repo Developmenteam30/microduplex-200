@@ -24,7 +24,7 @@ from microduplex.md020_candidate import UntrainedCandidate  # noqa: E402
 from microduplex.md021_io import IoSession, summarize  # noqa: E402
 from microduplex.md023_infer import SUPPORTED_CONTEXTS, BlockCacheStep, architecture_facts, cache_matches_sequence, whole_sequence  # noqa: E402
 from microduplex.md023_integrity import frozen_report, package_report, weight_fingerprint  # noqa: E402
-from microduplex.md023_pipeline import NeuralStream, current_cpu_percent, current_rss_bytes  # noqa: E402
+from microduplex.md023_pipeline import NeuralStream, counter_delta, current_cpu_percent, current_rss_bytes, read_device_counters  # noqa: E402
 from microduplex.md023_tokens import FRAME_DEADLINE_MS  # noqa: E402
 from microduplex.project_gate import project_status  # noqa: E402
 from microduplex.training_gate import evaluate  # noqa: E402
@@ -289,6 +289,7 @@ def _live(candidate, device: MacAudioDevice, seconds: float, playback: bool, ene
     stream.playback_enabled = playback
     stream.energy_barge_in = energy
     device.reset_counters()
+    counters_start = read_device_counters(device, "after_reset_before_window")
     rss_before = current_rss_bytes()
     stream.start()
     started = time.perf_counter()
@@ -312,10 +313,16 @@ def _live(candidate, device: MacAudioDevice, seconds: float, playback: bool, ene
     snap["cpu_window"] = summarize(cpus)
     snap["rss_before"] = rss_before
     snap["rss_after"] = current_rss_bytes()
+    counters_after_stop = read_device_counters(device, "after_stream_stop")
+    window = snap.get("audio_counters")
+    snap["counter_delta_snapshot"] = None if window is None else counter_delta(counters_start, window)
+    snap["counter_delta_including_shutdown"] = counter_delta(counters_start, counters_after_stop)
     snap["input_drops"] = device.dropped_input_chunks
     snap["input_callbacks"] = device.input_callbacks
     snap["output_callbacks"] = device.output_callbacks
-    snap["output_underruns"] = device.output_underruns
+    snap["output_underruns"] = snap.get("underruns")
+    snap["output_underruns_after_shutdown"] = device.output_underruns
+    snap["underrun_sampling_note"] = "output_underruns copies the pipeline snapshot. output_underruns_after_shutdown is a later read while callbacks can still run during stop()."
     snap["input_callback"] = summarize(list(device.input_callback_ms))
     snap["output_callback"] = summarize(list(device.output_callback_ms))
     snap["playback_requested"] = playback
@@ -367,6 +374,7 @@ def _sustain(candidate, device: MacAudioDevice, seconds: float) -> dict:
     stream.playback_enabled = True
     stream.energy_barge_in = False
     device.reset_counters()
+    counters_start = read_device_counters(device, "after_reset_before_window")
     rss_before = current_rss_bytes()
     stream.start()
     started = time.perf_counter()
@@ -409,10 +417,14 @@ def _sustain(candidate, device: MacAudioDevice, seconds: float) -> dict:
             "rss_before": rss_before,
             "rss_max": max(rss) if rss else None,
             "rss_growth": growth,
+            "counter_delta_snapshot": None if snap.get("audio_counters") is None else counter_delta(counters_start, snap["audio_counters"]),
+            "counter_delta_including_shutdown": counter_delta(counters_start, read_device_counters(device, "after_stream_stop")),
             "input_drops": device.dropped_input_chunks,
             "input_callbacks": device.input_callbacks,
             "output_callbacks": device.output_callbacks,
-            "output_underruns": device.output_underruns,
+            "output_underruns": snap.get("underruns"),
+            "output_underruns_after_shutdown": device.output_underruns,
+            "underrun_sampling_note": "output_underruns copies the pipeline snapshot. output_underruns_after_shutdown is a later read while callbacks can still run during stop().",
             "input_callback": summarize(list(device.input_callback_ms)),
             "output_callback": summarize(list(device.output_callback_ms)),
             "energy_barge_in": False,

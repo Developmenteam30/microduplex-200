@@ -169,7 +169,10 @@ class BlockCacheStep:
         self.state.reset()
 
     def step(self, user_frame: torch.Tensor) -> dict:
-        user = torch.as_tensor(user_frame, dtype=torch.long).view(1, CODEBOOKS)
+        user = torch.as_tensor(user_frame)
+        if user.dtype != torch.long or tuple(user.shape) not in ((CODEBOOKS,), (1, CODEBOOKS)):
+            raise ValueError("user frame must be long [8]")
+        user = user.reshape(1, CODEBOOKS)
         started = time.perf_counter()
         with torch.inference_mode():
             hidden = temporal_frame(self.model, user, self.state.previous, self.language_id, self.state)

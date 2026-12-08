@@ -11,6 +11,7 @@ import os
 import subprocess
 import threading
 import time
+from collections import deque
 
 import numpy as np
 import torch
@@ -29,6 +30,72 @@ from microduplex.md023_tokens import (
 
 HOP = 320
 PRIME = 2240
+EXCHANGE_QUANTA = (1, 2, 4, 8, 16)
+
+
+def interruption_decision(*, enabled: bool, playing: bool, peak: float, threshold: float) -> dict:
+    """Energy gate used by the capture worker. This is not echo cancellation or a VAD."""
+    if not enabled:
+        return {"interrupt": False, "reason": "disabled"}
+    if not playing:
+        return {"interrupt": False, "reason": "playback_not_active"}
+    if not np.isfinite(peak):
+        return {"interrupt": False, "reason": "non_finite_peak"}
+    if float(peak) >= float(threshold):
+        return {"interrupt": True, "reason": "amplitude_threshold"}
+    return {"interrupt": False, "reason": "below_threshold"}
+
+
+def read_device_counters(device, boundary: str) -> dict:
+    """One read of the audio counters. Start and end must use this same function."""
+    from datetime import datetime, timezone
+
+    stamp = time.perf_counter()
+    wall = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+    fields = (
+        ("output_underruns", "MacAudioDevice.output_underruns"),
+        ("output_callbacks", "MacAudioDevice.output_callbacks"),
+        ("input_callbacks", "MacAudioDevice.input_callbacks"),
+        ("dropped_input_chunks", "MacAudioDevice.dropped_input_chunks"),
+        ("dropped_output_chunks", "MacAudioDevice.dropped_output_chunks"),
+        ("late_output_callbacks", "MacAudioDevice.late_output_callbacks"),
+    )
+    counters = []
+    for name, source in fields:
+        value = 0 if device is None else int(getattr(device, name, 0))
+        counters.append(
+            {
+                "name": name,
+                "source": source,
+                "value": value,
+                "perf_counter": stamp,
+                "wall_utc": wall,
+                "boundary": boundary,
+            }
+        )
+    return {"boundary": boundary, "perf_counter": stamp, "wall_utc": wall, "counters": counters}
+
+
+def counter_delta(start: dict, end: dict) -> list[dict]:
+    before = {item["name"]: item for item in start["counters"]}
+    rows = []
+    for item in end["counters"]:
+        origin = before[item["name"]]
+        rows.append(
+            {
+                "name": item["name"],
+                "source": item["source"],
+                "start": origin["value"],
+                "end": item["value"],
+                "delta": item["value"] - origin["value"],
+                "start_wall_utc": start["wall_utc"],
+                "end_wall_utc": end["wall_utc"],
+                "start_boundary": start["boundary"],
+                "end_boundary": end["boundary"],
+                "sampling_boundary": f"{start['boundary']} -> {end['boundary']}",
+            }
+        )
+    return rows
 
 
 def current_rss_bytes() -> int | None:
@@ -68,6 +135,11 @@ class NeuralStream:
         self.threshold = threshold
         self.energy_barge_in = True
         self.playback_enabled = True
+        self.exchange_frames = 1
+        self.capture_from_device = True
+        self.experiment_status = "idle"
+        self.flush_partial = False
+        self.tail_flushes = 0
         self.max_context = max_context
         self.stepper = BlockCacheStep(candidate.model, max_context, self._language_id())
         self.candidate.model.eval()
@@ -127,13 +199,35 @@ class NeuralStream:
                 "speaker",
                 "input_to_model",
                 "input_to_decoded",
-                "input_to_speaker",
+                "input_to_playback_ring_enqueue_ms",
                 "infer_cancel",
                 "output_cancel",
                 "stale_reject",
                 "codec_lock",
+                "codec_lock_hold",
+                "first_output_frame_ms",
+                "batch_complete_ms",
+                "schedule_to_encode",
             )
         }
+        self._encode_batch: list[dict] = []
+        self._decode_batch: list[dict] = []
+        self._capture_times: deque = deque()
+        self.incomplete_quantum_drops = 0
+        self.duplicate_played = 0
+        self.gap_played = 0
+        self.non_hop_audio = 0
+        self._last_played_index: int | None = None
+        self._play_generation: int | None = None
+        self.last_events = {
+            "input_capture": None,
+            "input_frame_ready": None,
+            "encode_complete": None,
+            "inference_complete": None,
+            "decode_complete": None,
+            "playback_ring_enqueue": None,
+        }
+        self.last_frame_events = {}
         self.pending_codec_samples = 0
         self.equivalence: dict | None = None
         self.architecture = architecture_facts(candidate.model)
@@ -162,12 +256,13 @@ class NeuralStream:
         if self.cancel_requested_at is not None:
             self._latency["stale_reject"].append((time.perf_counter() - self.cancel_requested_at) * 1000.0)
 
-    def load_codec(self):
+    def load_codec(self, codec=None):
         if self.encoder is not None:
             return self.codec
         from microduplex.live_pipeline import StreamingDecoder, StreamingEncoder, load_frozen_codec
 
-        codec = load_frozen_codec()
+        if codec is None:
+            codec = load_frozen_codec()
         if int(codec.sample_rate) != 24000 or float(codec.bandwidth) != 6.0:
             raise RuntimeError("codec is not the frozen 24 kHz 6 kbps model")
         encoder = StreamingEncoder(codec)
@@ -194,7 +289,7 @@ class NeuralStream:
         self.stop_event.clear()
         self.started_at = time.perf_counter() if self.started_at is None else self.started_at
         self.stage = "running"
-        if self.device is not None:
+        if self.device is not None and self.capture_from_device:
             self._spawn(self._capture_loop, "md023-capture")
         if self.encoder is not None:
             self._spawn(self._encode_loop, "md023-encode")
@@ -213,8 +308,12 @@ class NeuralStream:
         for thread in self.threads:
             thread.join(timeout=3.0)
         self.threads = [thread for thread in self.threads if thread.is_alive()]
+        self._encode_batch = []
+        self._decode_batch = []
         self.playing = False
         self.stage = "stopped"
+        if self.experiment_status == "running":
+            self.experiment_status = "stopped"
         self.stepper.reset()
         self.framer.reset()
         if self.encoder is not None:
@@ -233,6 +332,7 @@ class NeuralStream:
             self.playback_cancel_pending = True
             self.decoder_reset_pending = True
             self.playing = False
+            self._last_played_index = None
             drained = self.infer_q.drain() + self.decode_q.drain() + self.play_q.drain() + self.frame_q.drain()
         self.stage = "cancelled"
         return {"generation": generation, "drained": drained, "capture_open": self.device is None or bool(getattr(self.device, "started", True))}
@@ -247,6 +347,7 @@ class NeuralStream:
         self.framed_hops += len(frames)
         queued = 0
         for frame in frames:
+            self.last_events["input_frame_ready"] = framed
             packet = {"samples": frame, "generation": generation, "t_capture": stamp, "t_framed": framed}
             if self.frame_q.put(packet):
                 queued += 1
@@ -287,54 +388,104 @@ class NeuralStream:
             self.stage = "capture"
             audio, self.held = convert_to_model_rate(chunk.samples, int(getattr(device, "device_rate", 24000)), self.held)
             if audio.size and self.encoder is not None:
+                self.last_events["input_capture"] = chunk.perf_counter
                 peak = float(np.max(np.abs(audio)))
-                if self.energy_barge_in and self.playing and peak >= self.threshold:
+                decision = interruption_decision(
+                    enabled=self.energy_barge_in,
+                    playing=self.playing,
+                    peak=peak,
+                    threshold=self.threshold,
+                )
+                if decision["interrupt"]:
                     self.request_cancel()
                 self.push_samples(audio, chunk.perf_counter)
 
     def _encode_loop(self) -> None:
         while not self.stop_event.is_set():
+            if self._encode_batch and self._encode_batch[0]["generation"] != self._generation():
+                self.incomplete_quantum_drops += len(self._encode_batch)
+                self._encode_batch = []
             packet = self.frame_q.get(0.05)
             if packet is None:
+                if self.flush_partial and self._encode_batch:
+                    batch = self._encode_batch
+                    self._encode_batch = []
+                    self.tail_flushes += 1
+                    self._mark_busy(1)
+                    try:
+                        self._flush_encode(batch)
+                    except Exception as exc:
+                        self.encode_failures += 1
+                        self._remember(exc)
+                    finally:
+                        self._mark_busy(-1)
                 continue
             self._mark_busy(1)
             try:
                 if packet["generation"] != self._generation():
                     self._reject_stale()
                     continue
-                self.stage = "encode"
-                wait_started = time.perf_counter()
-                with self.codec_lock:
-                    self._latency["codec_lock"].append((time.perf_counter() - wait_started) * 1000.0)
-                    frames, elapsed = self.encoder.push(packet["samples"])
-                    self.pending_codec_samples = int(self.encoder.pending())
-                self._latency["encode"].append(elapsed * 1000.0)
-                if not frames:
-                    continue
-                share = elapsed / len(frames)
-                for frame in frames:
-                    codes = frame.reshape(CODEBOOKS).to(dtype=torch.long)
-                    verdict = validate_input_frame(codes)
-                    self.input_frames += 1
-                    self.tokens += CODEBOOKS
-                    if not verdict["ok"]:
-                        self.invalid_inputs += 1
-                        continue
-                    now = time.perf_counter()
-                    item = {
-                        "codes": codes.clone(),
-                        "generation": packet["generation"],
-                        "t_capture": packet["t_capture"],
-                        "t_encoded": now,
-                        "encode_seconds": share,
-                    }
-                    if not self.infer_q.put(item):
-                        self.dropped_frames += 1
+                if self._encode_batch and packet["generation"] != self._encode_batch[0]["generation"]:
+                    self._flush_encode(self._encode_batch)
+                    self._encode_batch = []
+                self._encode_batch.append(packet)
+                if len(self._encode_batch) >= self.exchange_frames:
+                    batch = self._encode_batch
+                    self._encode_batch = []
+                    self._flush_encode(batch)
             except Exception as exc:
                 self.encode_failures += 1
                 self._remember(exc)
             finally:
                 self._mark_busy(-1)
+        if self._encode_batch:
+            self.incomplete_quantum_drops += len(self._encode_batch)
+            self._encode_batch = []
+
+    def _flush_encode(self, batch: list[dict]) -> None:
+        if not batch:
+            return
+        if batch[0]["generation"] != self._generation():
+            self.incomplete_quantum_drops += len(batch)
+            return
+        samples = np.concatenate([packet["samples"] for packet in batch])
+        for packet in batch:
+            self._capture_times.append((packet["t_capture"], packet["t_framed"], packet["generation"]))
+        self.stage = "encode"
+        wait_started = time.perf_counter()
+        with self.codec_lock:
+            acquired = time.perf_counter()
+            self._latency["codec_lock"].append((acquired - wait_started) * 1000.0)
+            self._latency["schedule_to_encode"].append((acquired - batch[0]["t_framed"]) * 1000.0)
+            frames, elapsed = self.encoder.push(samples)
+            released = time.perf_counter()
+            self.pending_codec_samples = int(self.encoder.pending())
+        self._latency["codec_lock_hold"].append((released - acquired) * 1000.0)
+        self._latency["encode"].append(elapsed * 1000.0)
+        self.last_events["encode_complete"] = released
+        if not frames:
+            return
+        share = elapsed / len(frames)
+        for frame in frames:
+            codes = frame.reshape(CODEBOOKS).to(dtype=torch.long)
+            verdict = validate_input_frame(codes)
+            self.input_frames += 1
+            self.tokens += CODEBOOKS
+            t_capture, _t_framed, generation = self._capture_times.popleft() if self._capture_times else (batch[0]["t_capture"], batch[0]["t_framed"], batch[0]["generation"])
+            if not verdict["ok"]:
+                self.invalid_inputs += 1
+                continue
+            now = time.perf_counter()
+            item = {
+                "codes": codes.clone(),
+                "generation": generation,
+                "t_capture": t_capture,
+                "t_framed": _t_framed,
+                "t_encoded": now,
+                "encode_seconds": share,
+            }
+            if not self.infer_q.put(item):
+                self.dropped_frames += 1
 
     def _infer_loop(self) -> None:
         while not self.stop_event.is_set():
@@ -378,11 +529,16 @@ class NeuralStream:
                 self.validated_outputs += 1
                 if not self.playback_enabled or self.decoder is None:
                     continue
+                inferred = time.perf_counter()
+                self.last_events["inference_complete"] = inferred
                 item = {
                     "codes": result["codes"].clone(),
                     "generation": packet["generation"],
                     "t_capture": packet["t_capture"],
-                    "t_inferred": time.perf_counter(),
+                    "t_framed": packet.get("t_framed"),
+                    "t_encoded": packet.get("t_encoded"),
+                    "t_inferred": inferred,
+                    "frame_index": int(result["frame_index"]),
                 }
                 if not self.decode_q.put(item):
                     self.dropped_frames += 1
@@ -395,48 +551,105 @@ class NeuralStream:
                 with self.codec_lock:
                     self.decoder.session.reset()
                 self.decoder_reset_pending = False
+                self._decode_batch = []
+            if self._decode_batch and self._decode_batch[0]["generation"] != self._generation():
+                self.incomplete_quantum_drops += len(self._decode_batch)
+                self._decode_batch = []
             packet = self.decode_q.get(0.05)
             if packet is None:
+                if self.flush_partial and self._decode_batch:
+                    batch = self._decode_batch
+                    self._decode_batch = []
+                    self.tail_flushes += 1
+                    self._mark_busy(1)
+                    try:
+                        self._flush_decode(batch)
+                    except Exception as exc:
+                        self.decoder_failures += 1
+                        self._remember(exc)
+                    finally:
+                        self._mark_busy(-1)
                 continue
             self._mark_busy(1)
             try:
                 if packet["generation"] != self._generation():
                     self._reject_stale()
                     continue
-                verdict = validate_output_tokens(packet["codes"])
-                if not verdict["ok"]:
-                    self.invalid_outputs += 1
-                    continue
-                self.stage = "decode"
-                try:
-                    wait_started = time.perf_counter()
-                    with self.codec_lock:
-                        self._latency["codec_lock"].append((time.perf_counter() - wait_started) * 1000.0)
-                        started = time.perf_counter()
-                        audio = np.asarray(self.decoder.decode_frame(packet["codes"]), dtype=np.float32).reshape(-1)
-                        finished = time.perf_counter()
-                except Exception as exc:
-                    self.decoder_failures += 1
-                    self._remember(exc)
-                    continue
-                self._latency["decode"].append((finished - started) * 1000.0)
-                if packet["generation"] != self._generation():
-                    self._reject_stale()
-                    continue
-                if audio.size == 0:
-                    self.empty_decodes += 1
-                    continue
-                item = {
-                    "audio": audio,
-                    "generation": packet["generation"],
-                    "t_capture": packet["t_capture"],
-                    "t_decoded": finished,
-                }
-                self._latency["input_to_decoded"].append((finished - packet["t_capture"]) * 1000.0)
-                if not self.play_q.put(item):
-                    self.dropped_frames += 1
+                if self._decode_batch and packet["generation"] != self._decode_batch[0]["generation"]:
+                    self._flush_decode(self._decode_batch)
+                    self._decode_batch = []
+                self._decode_batch.append(packet)
+                if len(self._decode_batch) >= self.exchange_frames:
+                    batch = self._decode_batch
+                    self._decode_batch = []
+                    self._flush_decode(batch)
             finally:
                 self._mark_busy(-1)
+        if self._decode_batch:
+            self.incomplete_quantum_drops += len(self._decode_batch)
+            self._decode_batch = []
+
+    def _flush_decode(self, batch: list[dict]) -> None:
+        if not batch or batch[0]["generation"] != self._generation():
+            self.incomplete_quantum_drops += len(batch)
+            return
+        ready = []
+        for packet in batch:
+            verdict = validate_output_tokens(packet["codes"])
+            if not verdict["ok"]:
+                self.invalid_outputs += 1
+                continue
+            ready.append(packet)
+        if not ready:
+            return
+        self.stage = "decode"
+        wait_started = time.perf_counter()
+        first_done = None
+        last_done = None
+        try:
+            with self.codec_lock:
+                acquired = time.perf_counter()
+                self._latency["codec_lock"].append((acquired - wait_started) * 1000.0)
+                for packet in ready:
+                    if packet["generation"] != self._generation():
+                        self._reject_stale()
+                        continue
+                    started = time.perf_counter()
+                    audio = np.asarray(self.decoder.decode_frame(packet["codes"]), dtype=np.float32).reshape(-1)
+                    finished = time.perf_counter()
+                    self._latency["decode"].append((finished - started) * 1000.0)
+                    if first_done is None:
+                        first_done = finished
+                    last_done = finished
+                    if audio.size == 0:
+                        self.empty_decodes += 1
+                        continue
+                    if int(audio.size) != HOP:
+                        self.non_hop_audio += 1
+                    item = {
+                        "audio": audio,
+                        "generation": packet["generation"],
+                        "t_capture": packet["t_capture"],
+                        "t_framed": packet.get("t_framed"),
+                        "t_encoded": packet.get("t_encoded"),
+                        "t_inferred": packet.get("t_inferred"),
+                        "t_decoded": finished,
+                        "frame_index": packet.get("frame_index"),
+                    }
+                    self._latency["input_to_decoded"].append((finished - packet["t_capture"]) * 1000.0)
+                    if not self.play_q.put(item):
+                        self.dropped_frames += 1
+                released = time.perf_counter()
+            self._latency["codec_lock_hold"].append((released - acquired) * 1000.0)
+        except Exception as exc:
+            self.decoder_failures += 1
+            self._remember(exc)
+            return
+        if first_done is not None and last_done is not None:
+            first_capture = ready[0]["t_capture"]
+            self._latency["first_output_frame_ms"].append((first_done - first_capture) * 1000.0)
+            self._latency["batch_complete_ms"].append((last_done - first_capture) * 1000.0)
+            self.last_events["decode_complete"] = last_done
 
     def _play_loop(self) -> None:
         while not self.stop_event.is_set():
@@ -454,6 +667,17 @@ class NeuralStream:
                         if self.cancel_requested_at is not None:
                             self._latency["stale_reject"].append((time.perf_counter() - self.cancel_requested_at) * 1000.0)
                         continue
+                    index = packet.get("frame_index")
+                    if index is not None:
+                        if self._play_generation != packet["generation"]:
+                            self._play_generation = packet["generation"]
+                            self._last_played_index = None
+                        if self._last_played_index is not None:
+                            if int(index) == self._last_played_index:
+                                self.duplicate_played += 1
+                            elif int(index) != self._last_played_index + 1:
+                                self.gap_played += 1
+                        self._last_played_index = int(index)
                     self.stage = "playback"
                     write_started = time.perf_counter()
                     device = self.device
@@ -465,8 +689,17 @@ class NeuralStream:
                     self.played_samples += int(packet["audio"].size)
                     self.playing = True
                     written = time.perf_counter()
+                self.last_events["playback_ring_enqueue"] = written
+                self.last_frame_events = {
+                    "input_capture": packet.get("t_capture"),
+                    "input_frame_ready": packet.get("t_framed"),
+                    "encode_complete": packet.get("t_encoded"),
+                    "inference_complete": packet.get("t_inferred"),
+                    "decode_complete": packet.get("t_decoded"),
+                    "playback_ring_enqueue": written,
+                }
                 self._latency["speaker"].append((written - write_started) * 1000.0)
-                self._latency["input_to_speaker"].append((written - packet["t_capture"]) * 1000.0)
+                self._latency["input_to_playback_ring_enqueue_ms"].append((written - packet["t_capture"]) * 1000.0)
             finally:
                 self._mark_busy(-1)
 
@@ -495,7 +728,14 @@ class NeuralStream:
         while time.perf_counter() < end:
             with self.control:
                 busy = self.busy
-            pending = self.frame_q.depth() + self.infer_q.depth() + self.decode_q.depth() + self.play_q.depth()
+            pending = (
+                self.frame_q.depth()
+                + self.infer_q.depth()
+                + self.decode_q.depth()
+                + self.play_q.depth()
+                + len(self._encode_batch)
+                + len(self._decode_batch)
+            )
             if busy == 0 and pending == 0:
                 return True
             time.sleep(0.01)
@@ -527,6 +767,12 @@ class NeuralStream:
         self.infer_q.dropped = 0
         self.decode_q.dropped = 0
         self.play_q.dropped = 0
+        self.incomplete_quantum_drops = 0
+        self.duplicate_played = 0
+        self.gap_played = 0
+        self.non_hop_audio = 0
+        self._last_played_index = None
+        self._capture_times.clear()
         self.started_at = time.perf_counter()
 
     def workers_alive(self) -> list[str]:
@@ -538,7 +784,9 @@ class NeuralStream:
         if rss is not None:
             self.peak_rss = max(self.peak_rss, rss)
         elapsed = 0.0 if self.started_at is None else time.perf_counter() - self.started_at
-        underruns = 0 if device is None else int(getattr(device, "output_underruns", 0))
+        audio_counters = read_device_counters(device, "pipeline_snapshot")
+        underruns = next(item["value"] for item in audio_counters["counters"] if item["name"] == "output_underruns")
+        callback_delay = None if device is None else summarize(list(getattr(device, "ring_to_callback_ms", [])))
         return {
             "loaded": True,
             "codec_loaded": self.encoder is not None,
@@ -568,6 +816,21 @@ class NeuralStream:
             "cancelled": self.cancel_count,
             "stale_rejected": self.stale_rejected,
             "underruns": underruns,
+            "audio_counters": audio_counters,
+            "exchange_frames": self.exchange_frames,
+            "experiment_status": self.experiment_status,
+            "incomplete_quantum_drops": self.incomplete_quantum_drops,
+            "tail_flushes": self.tail_flushes,
+            "duplicate_played": self.duplicate_played,
+            "missing_frame_gaps": self.gap_played,
+            "non_hop_audio": self.non_hop_audio,
+            "playback_ring_to_callback": callback_delay,
+            "first_output_callback_after_interrupt_ms": None if device is None else getattr(device, "first_callback_after_interrupt_ms", None),
+            "acoustic_output_latency_ms": None,
+            "acoustic_interruption_tail_ms": None,
+            "latency_events": dict(self.last_events),
+            "last_frame_events": dict(self.last_frame_events),
+            "input_to_playback_ring_enqueue_is_acoustic": False,
             "session_seconds": elapsed,
             "cpu_percent": current_cpu_percent(),
             "rss_bytes": rss,

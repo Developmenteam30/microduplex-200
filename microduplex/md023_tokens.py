@@ -36,25 +36,18 @@ def summarize(values: list[float]) -> dict:
     }
 
 
-def _issues_for_frame(tensor: torch.Tensor) -> list[str]:
-    issues = []
-    if tensor.ndim != 1 or int(tensor.shape[0]) != CODEBOOKS:
-        issues.append(f"shape:{tuple(tensor.shape)}")
-        return issues
-    if tensor.dtype != torch.long:
-        issues.append("dtype")
-        return issues
-    if int(tensor.min()) < 0 or int(tensor.max()) >= VOCAB:
-        issues.append("range")
-    return issues
-
-
 def validate_input_frame(codes: torch.Tensor) -> dict:
+    """Require the original tensor to be exactly long[8]. Do not reshape it."""
     tensor = torch.as_tensor(codes)
-    flat = tensor.reshape(-1)
-    issues = _issues_for_frame(flat)
-    if tensor.ndim != 1 and flat.numel() != CODEBOOKS:
-        issues.append("codebooks")
+    issues = []
+    if tuple(tensor.shape) != (CODEBOOKS,):
+        issues.append(f"shape:{tuple(int(dim) for dim in tensor.shape)}")
+    elif tensor.dtype.is_floating_point and tensor.numel() and not bool(torch.isfinite(tensor).all()):
+        issues.append("non_finite")
+    elif tensor.dtype != torch.long:
+        issues.append("dtype")
+    elif int(tensor.min()) < 0 or int(tensor.max()) >= VOCAB:
+        issues.append("range")
     return {
         "ok": not issues,
         "issues": issues,
