@@ -151,7 +151,13 @@ class NeuralStream:
         self.encoder = None
         self.decoder = None
         self.codec = None
+        self.decode_model = None
+        self.schedule = "shared_lock"
+        self.batch_decode = False
+        self.playback_low_water = 2
         self.codec_lock = threading.Lock()
+        self.encode_lock = self.codec_lock
+        self.decode_lock = self.codec_lock
         self.control = threading.Lock()
         self.stop_event = threading.Event()
         self.threads: list[threading.Thread] = []
@@ -205,6 +211,10 @@ class NeuralStream:
                 "stale_reject",
                 "codec_lock",
                 "codec_lock_hold",
+                "encode_lock_wait",
+                "encode_lock_hold",
+                "decode_lock_wait",
+                "decode_lock_hold",
                 "first_output_frame_ms",
                 "batch_complete_ms",
                 "schedule_to_encode",
@@ -266,10 +276,24 @@ class NeuralStream:
         if int(codec.sample_rate) != 24000 or float(codec.bandwidth) != 6.0:
             raise RuntimeError("codec is not the frozen 24 kHz 6 kbps model")
         encoder = StreamingEncoder(codec)
-        decoder = StreamingDecoder(codec)
+        decode_model = codec
+        if self.schedule in ("independent_decoder", "bounded_concurrent"):
+            from microduplex.md025_decoder import tied_decoder_shell
+
+            decode_model = tied_decoder_shell(codec)
+            self.encode_lock = threading.Lock()
+            self.decode_lock = threading.Lock()
+        elif self.schedule == "separate_locks":
+            self.encode_lock = threading.Lock()
+            self.decode_lock = threading.Lock()
+        else:
+            self.encode_lock = self.codec_lock
+            self.decode_lock = self.codec_lock
+        decoder = StreamingDecoder(decode_model)
         if int(encoder.session.hop) != HOP or int(encoder.session.prime) != PRIME:
             raise RuntimeError("streaming adapter timing changed")
         self.codec = codec
+        self.decode_model = decode_model
         self.encoder = encoder
         self.decoder = decoder
         return codec
@@ -452,15 +476,26 @@ class NeuralStream:
         for packet in batch:
             self._capture_times.append((packet["t_capture"], packet["t_framed"], packet["generation"]))
         self.stage = "encode"
+        if self.schedule == "decoder_priority":
+            while (
+                not self.stop_event.is_set()
+                and self.decode_q.depth() > 0
+                and self.play_q.depth() < self.playback_low_water
+            ):
+                time.sleep(0.001)
         wait_started = time.perf_counter()
-        with self.codec_lock:
+        with self.encode_lock:
             acquired = time.perf_counter()
-            self._latency["codec_lock"].append((acquired - wait_started) * 1000.0)
+            waited = (acquired - wait_started) * 1000.0
+            self._latency["codec_lock"].append(waited)
+            self._latency["encode_lock_wait"].append(waited)
             self._latency["schedule_to_encode"].append((acquired - batch[0]["t_framed"]) * 1000.0)
             frames, elapsed = self.encoder.push(samples)
             released = time.perf_counter()
             self.pending_codec_samples = int(self.encoder.pending())
-        self._latency["codec_lock_hold"].append((released - acquired) * 1000.0)
+        held = (released - acquired) * 1000.0
+        self._latency["codec_lock_hold"].append(held)
+        self._latency["encode_lock_hold"].append(held)
         self._latency["encode"].append(elapsed * 1000.0)
         self.last_events["encode_complete"] = released
         if not frames:
@@ -548,7 +583,7 @@ class NeuralStream:
     def _decode_loop(self) -> None:
         while not self.stop_event.is_set():
             if self.decoder_reset_pending:
-                with self.codec_lock:
+                with self.decode_lock:
                     self.decoder.session.reset()
                 self.decoder_reset_pending = False
                 self._decode_batch = []
@@ -607,17 +642,13 @@ class NeuralStream:
         first_done = None
         last_done = None
         try:
-            with self.codec_lock:
+            with self.decode_lock:
                 acquired = time.perf_counter()
-                self._latency["codec_lock"].append((acquired - wait_started) * 1000.0)
-                for packet in ready:
-                    if packet["generation"] != self._generation():
-                        self._reject_stale()
-                        continue
-                    started = time.perf_counter()
-                    audio = np.asarray(self.decoder.decode_frame(packet["codes"]), dtype=np.float32).reshape(-1)
-                    finished = time.perf_counter()
-                    self._latency["decode"].append((finished - started) * 1000.0)
+                waited = (acquired - wait_started) * 1000.0
+                self._latency["codec_lock"].append(waited)
+                self._latency["decode_lock_wait"].append(waited)
+                pieces = self._decode_ready(ready)
+                for packet, audio, finished in pieces:
                     if first_done is None:
                         first_done = finished
                     last_done = finished
@@ -640,7 +671,9 @@ class NeuralStream:
                     if not self.play_q.put(item):
                         self.dropped_frames += 1
                 released = time.perf_counter()
-            self._latency["codec_lock_hold"].append((released - acquired) * 1000.0)
+            held = (released - acquired) * 1000.0
+            self._latency["codec_lock_hold"].append(held)
+            self._latency["decode_lock_hold"].append(held)
         except Exception as exc:
             self.decoder_failures += 1
             self._remember(exc)
@@ -650,6 +683,34 @@ class NeuralStream:
             self._latency["first_output_frame_ms"].append((first_done - first_capture) * 1000.0)
             self._latency["batch_complete_ms"].append((last_done - first_capture) * 1000.0)
             self.last_events["decode_complete"] = last_done
+
+    def _decode_ready(self, ready: list[dict]) -> list[tuple]:
+        current = [packet for packet in ready if packet["generation"] == self._generation()]
+        for packet in ready:
+            if packet["generation"] != self._generation():
+                self._reject_stale()
+        if not current:
+            return []
+        if self.batch_decode and len(current) > 1:
+            from microduplex.md025_decoder import decode_many
+
+            started = time.perf_counter()
+            audio = np.asarray(decode_many(self.decoder, [packet["codes"] for packet in current]), dtype=np.float32).reshape(-1)
+            finished = time.perf_counter()
+            self._latency["decode"].append((finished - started) * 1000.0)
+            pieces = []
+            for index, packet in enumerate(current):
+                piece = audio[index * HOP : (index + 1) * HOP]
+                pieces.append((packet, piece, finished))
+            return pieces
+        pieces = []
+        for packet in current:
+            started = time.perf_counter()
+            audio = np.asarray(self.decoder.decode_frame(packet["codes"]), dtype=np.float32).reshape(-1)
+            finished = time.perf_counter()
+            self._latency["decode"].append((finished - started) * 1000.0)
+            pieces.append((packet, audio, finished))
+        return pieces
 
     def _play_loop(self) -> None:
         while not self.stop_event.is_set():
@@ -818,6 +879,8 @@ class NeuralStream:
             "underruns": underruns,
             "audio_counters": audio_counters,
             "exchange_frames": self.exchange_frames,
+            "schedule": self.schedule,
+            "batch_decode": self.batch_decode,
             "experiment_status": self.experiment_status,
             "incomplete_quantum_drops": self.incomplete_quantum_drops,
             "tail_flushes": self.tail_flushes,

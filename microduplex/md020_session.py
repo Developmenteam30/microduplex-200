@@ -65,22 +65,32 @@ class PrototypeSession:
             "microphone_started": self.microphone_started,
         }
 
-    def load_neural(self) -> dict:
+    def load_neural(self, schedule: str = "shared_lock") -> dict:
         from microduplex.md023_pipeline import NeuralStream
+        from microduplex.md025_decoder import SCHEDULES
 
+        chosen = schedule if schedule in SCHEDULES else "shared_lock"
+        if self.neural is not None and self.neural.schedule != chosen:
+            if self.neural.threads:
+                self.neural.stop()
+            self.neural = None
         if self.neural is None:
             self.neural = NeuralStream(self.candidate, language=lambda: self.language, device=self.io.device, max_context=self.candidate.model.max_context)
+            self.neural.schedule = chosen
         self.neural.device = self.io.device
         self.neural.load_codec()
         if self.neural.equivalence is None:
             self.neural.check_equivalence()
         return self.neural.snapshot()
 
-    def start_quantum_experiment(self, frames: int) -> dict:
+    def start_quantum_experiment(self, frames: int, schedule: str = "shared_lock", threads: int = 4) -> dict:
         quantum = int(frames)
         if quantum not in (1, 2, 4, 8, 16):
             raise ValueError("quantum must be 1, 2, 4, 8, or 16")
-        self.load_neural()
+        import torch
+
+        torch.set_num_threads(max(1, int(threads)))
+        self.load_neural(schedule)
         if self.neural.threads:
             self.neural.stop()
         self.neural.exchange_frames = quantum
@@ -205,6 +215,7 @@ class PrototypeSession:
                 "queue_depths": {},
                 "latency": {},
                 "exchange_frames": 1,
+                "schedule": "shared_lock",
                 "experiment_status": "idle",
                 "playback_ring_to_callback": {},
                 "last_interrupt": {},

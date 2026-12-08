@@ -19,6 +19,7 @@ def page(status: dict) -> str:
     decode = (latency.get("decode") or {}).get("p50_ms")
     encode = (latency.get("encode") or {}).get("p50_ms")
     ring = (latency.get("input_to_playback_ring_enqueue_ms") or {}).get("p50_ms")
+    lock = (latency.get("codec_lock") or {}).get("p50_ms")
     callback = (neural.get("playback_ring_to_callback") or {}).get("p50_ms")
     interrupt = (neural.get("last_interrupt") or {}).get("hardware_ms")
     depths = neural.get("queue_depths") or {}
@@ -87,9 +88,27 @@ Callback delay p50 ms <span id="n-callback">{callback}</span>.
 Interrupt API ms <span id="n-interrupt">{interrupt}</span>.</p>
 <p>Session seconds <span id="n-session">{neural.get("session_seconds", 0)}</span>. CPU <span id="n-cpu">{neural.get("cpu_percent")}</span>. Peak RSS <span id="n-rss">{neural.get("peak_rss_bytes")}</span>.
 Quantum <span id="n-quantum">{neural.get("exchange_frames", 1)}</span>.
+Schedule <span id="n-schedule">{neural.get("schedule", "shared_lock")}</span>.
+Lock wait p50 ms <span id="n-lock">{lock}</span>.
 Experiment <span id="n-experiment">{neural.get("experiment_status", "idle")}</span>.</p>
 <p>Asset check runs in the exported report. This page does not call a cloud service.</p>
 <p>
+<label>Decoder schedule
+<select id="schedule">
+<option value="shared_lock">Shared lock</option>
+<option value="separate_locks">Separate locks</option>
+<option value="independent_decoder">Independent decoder</option>
+<option value="decoder_priority">Decoder priority</option>
+<option value="bounded_concurrent">Bounded concurrent</option>
+</select>
+</label>
+<label>Threads
+<select id="threads">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="4" selected>4</option>
+</select>
+</label>
 <label>Exchange quantum
 <select id="quantum">
 <option value="1">1 frame / 13.333 ms</option>
@@ -145,7 +164,11 @@ document.getElementById("diag-stop").addEventListener("click", async () => {{
   document.getElementById("mic").textContent = closed.state;
 }});
 document.getElementById("reset").addEventListener("click", () => post("/api/reset", {{}}));
-document.getElementById("neural-experiment").addEventListener("click", () => post("/api/neural/experiment", {{quantum: Number(document.getElementById("quantum").value)}}));
+document.getElementById("neural-experiment").addEventListener("click", () => post("/api/neural/experiment", {{
+  quantum: Number(document.getElementById("quantum").value),
+  schedule: document.getElementById("schedule").value,
+  threads: Number(document.getElementById("threads").value)
+}}));
 document.getElementById("neural-load").addEventListener("click", () => post("/api/neural/load", {{}}));
 document.getElementById("neural-synthetic").addEventListener("click", () => post("/api/neural/synthetic", {{}}));
 document.getElementById("neural-live").addEventListener("click", () => post("/api/neural/live", {{}}));
@@ -177,6 +200,8 @@ async function refresh() {{
     show("n-callback", callback.p50_ms);
     show("n-interrupt", interrupt.hardware_ms);
     show("n-quantum", neural.exchange_frames);
+    show("n-schedule", neural.schedule);
+    show("n-lock", latency.codec_lock ? latency.codec_lock.p50_ms : "");
     show("n-experiment", neural.experiment_status);
     show("n-queues", JSON.stringify(neural.queue_depths || {{}}));
     show("n-drops", neural.dropped_frames);
@@ -288,7 +313,7 @@ class PrototypeHandler(BaseHTTPRequestHandler):
                 self._send(200, json.dumps(observed).encode("utf-8"), "application/json")
                 return
             if self.path == "/api/neural/experiment":
-                self._send(200, json.dumps(self.session.start_quantum_experiment(int(payload.get("quantum", 1)))).encode("utf-8"), "application/json")
+                self._send(200, json.dumps(self.session.start_quantum_experiment(int(payload.get("quantum", 1)), str(payload.get("schedule", "shared_lock")), int(payload.get("threads", 4)))).encode("utf-8"), "application/json")
                 return
             if self.path == "/api/neural/load":
                 self._send(200, json.dumps(self.session.load_neural()).encode("utf-8"), "application/json")
