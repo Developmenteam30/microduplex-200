@@ -41,6 +41,13 @@ class Tiny(nn.Module):
         return self.linear(inputs)
 
 
+class Two(nn.Module):
+    def __init__(self) -> None:
+        super().__init__()
+        self.left = nn.Linear(2, 1, bias=False)
+        self.right = nn.Linear(2, 1, bias=False)
+
+
 def _optimizer(model: nn.Module) -> torch.optim.Optimizer:
     return torch.optim.AdamW(model.parameters(), lr=0.1)
 
@@ -96,6 +103,50 @@ class GradientSafetyTests(unittest.TestCase):
         self.assertFalse(result["stepped"])
         self.assertTrue(torch.equal(model.linear.weight, weight))
         self.assertEqual(optimizer.state, {})
+
+    def test_all_finite_gradients_on_two_parameters_step(self):
+        model = Two()
+        before_left = model.left.weight.detach().clone()
+        before_right = model.right.weight.detach().clone()
+        optimizer = _optimizer(model)
+        (model.left(torch.ones(1, 2)) + model.right(torch.ones(1, 2))).sum().backward()
+        result = guarded_optimizer_step(model, optimizer, max_norm=1.0)
+        self.assertTrue(result["stepped"])
+        self.assertTrue(result["gradients_finite"])
+        self.assertFalse(torch.equal(model.left.weight, before_left))
+        self.assertFalse(torch.equal(model.right.weight, before_right))
+
+    def test_one_missing_gradient_does_not_step(self):
+        model = Two()
+        optimizer = _optimizer(model)
+        inputs = torch.ones(1, 2)
+        (model.left(inputs) + model.right(inputs)).sum().backward()
+        guarded_optimizer_step(model, optimizer, max_norm=1.0)
+        saved = _tensor_state(optimizer)
+        left = model.left.weight.detach().clone()
+        right = model.right.weight.detach().clone()
+        model.zero_grad(set_to_none=True)
+        model.left(inputs).sum().backward()
+        self.assertIsNone(model.right.weight.grad)
+        result = guarded_optimizer_step(model, optimizer, max_norm=1.0)
+        self.assertFalse(result["stepped"])
+        self.assertEqual(result["reason"], "missing_gradients")
+        self.assertTrue(torch.equal(model.left.weight, left))
+        self.assertTrue(torch.equal(model.right.weight, right))
+        for key, slot in _tensor_state(optimizer).items():
+            for name, value in slot.items():
+                self.assertTrue(torch.equal(value, saved[key][name]))
+
+    def test_frozen_parameter_without_a_gradient_can_still_step(self):
+        model = Two()
+        model.right.requires_grad_(False)
+        optimizer = torch.optim.AdamW([parameter for parameter in model.parameters() if parameter.requires_grad], lr=0.1)
+        right = model.right.weight.detach().clone()
+        model.left(torch.ones(1, 2)).sum().backward()
+        self.assertIsNone(model.right.weight.grad)
+        result = guarded_optimizer_step(model, optimizer, max_norm=1.0)
+        self.assertTrue(result["stepped"])
+        self.assertTrue(torch.equal(model.right.weight, right))
 
     def test_baseline_and_d1_stay_protected(self):
         baseline = new_candidate()

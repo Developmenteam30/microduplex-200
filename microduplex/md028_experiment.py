@@ -311,19 +311,21 @@ def _rejected_step(reason: str) -> dict:
 
 
 def guarded_optimizer_step(model: nn.Module, optimizer: torch.optim.Optimizer, max_norm: float) -> dict:
-    """Step only after gradients and the gradient norm are finite.
+    """Step only when every trainable parameter has a finite gradient.
 
-    A rejection leaves model weights and optimizer state untouched and does not
-    call optimizer.step(). Disposable models may use this directly. Candidate C
-    still has to pass apply_synthetic_step, which checks authorization first.
+    Parameters with requires_grad False are frozen and are not part of this
+    contract. There is no name-based allowlist for a trainable parameter that
+    has no gradient. A rejection leaves model weights and optimizer state
+    untouched and does not call optimizer.step(). Disposable models may use
+    this directly. Candidate C still has to pass apply_synthetic_step, which
+    checks authorization first.
     """
     trainable = _trainable_parameters(model)
-    present = [parameter for parameter in trainable if parameter.grad is not None]
-    if not present:
+    if not trainable or any(parameter.grad is None for parameter in trainable):
         return _rejected_step("missing_gradients")
-    if any(not torch.isfinite(parameter.grad).all() for parameter in present):
+    if any(not torch.isfinite(parameter.grad).all() for parameter in trainable):
         return _rejected_step("non_finite_gradient")
-    grad_norm = _total_grad_norm(present)
+    grad_norm = _total_grad_norm(trainable)
     if not torch.isfinite(grad_norm):
         return _rejected_step("non_finite_gradient_norm")
     torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm)
