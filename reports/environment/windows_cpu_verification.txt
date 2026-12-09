@@ -1,0 +1,73 @@
+# MD-029A Windows CPU verification
+# No training run. No optimizer.step. No checkpoint written.
+# No credentials or environment-variable values are recorded.
+
+python_version: 3.12.10
+python_architecture: 64-bit AMD64
+base_python: C:\Users\USER\AppData\Local\Programs\Python\Python312\python.exe
+venv_python: D:\Projects\microduplex-200\.venv-windows-cpu\Scripts\python.exe
+pip_version: 26.3
+hardware: Windows 11 x64, AMD Ryzen 5 5500GT, 6 physical / 12 logical, 16530817024 bytes RAM
+backend: cpu
+precision: float32
+batch_size: 1
+context_frames: 150
+cpu_threads_set: 4
+
+torch: 2.15.0+cpu
+torch.version.cuda: None
+torch.cuda.is_available: False
+numpy: 2.5.5
+encodec: 0.1.1
+torchaudio: 2.11.1+cpu
+einops: 0.8.2
+
+pytorch_import: pass
+cpu_device: pass
+matmul_8x8_finite: pass
+autograd_grad: 3.0
+small_backward: pass
+
+encodec_import: pass
+encodec_modules: SConv1d, SLSTM, SEANetResnetBlock
+encodec_checkpoint: missing
+encodec_checkpoint_path: %USERPROFILE%\.cache\torch\hub\checkpoints\encodec_24khz-d7cc33bc.th
+encodec_expected_sha256: d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf
+encodec_load: not run
+encodec_encode_decode: not run
+
+configuration_sha256: f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220
+configuration_match: true
+parameter_count: 3982720
+max_context: 150
+forward_seconds: 0.0874
+backward_seconds: 0.0975
+loss_finite: true
+code_logits_shape: [1, 150, 8, 1024]
+user_activity_shape: [1, 150, 2]
+companion_activity_shape: [1, 150, 2]
+turn_mode_shape: [1, 150, 4]
+hidden_shape: [1, 150, 256]
+parameters_with_grad: 67
+weights_unchanged_after_backward: true
+optimizer_step_called: false
+
+measure_after_import_avail_bytes: 6568034304
+measure_after_import_rss_bytes: 207028224
+measure_after_import_load_percent: 60
+measure_after_forward_avail_bytes: 6577897472
+measure_after_forward_rss_bytes: 319758336
+measure_after_forward_load_percent: 60
+measure_after_backward_avail_bytes: 6584369152
+measure_after_backward_rss_bytes: 320569344
+measure_after_backward_load_percent: 60
+measure_total_ram_bytes: 16530817024
+measure_d_free_bytes_after_verification: 106271420416
+measure_d_total_bytes: 107373129728
+
+warnings:
+- torchaudio 2.11.1+cpu is installed beside torch 2.15.0+cpu. Import succeeded. Checkpoint load was not tested.
+- EnCodec weight file is not on this machine. It was not downloaded.
+- datasets/collection/recording_consent_template.md working-tree SHA-256 differed from the stored constant in tests/unit/test_project_hold.py. core.autocrlf is true.
+- scripts/md028_train.py calls current_rss_bytes, which invokes Unix ps. ps.exe is not on PATH.
+- Live audio still loads AudioToolbox from microduplex/mac_audio.py. That path was not executed.

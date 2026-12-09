@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-windows-cpu/
 .python-version
 .mypy_cache/
 .pytest_cache/
