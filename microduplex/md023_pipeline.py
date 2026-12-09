@@ -7,8 +7,10 @@ id drops work that belongs to an older turn after barge-in.
 
 from __future__ import annotations
 
+import ctypes
 import os
 import subprocess
+import sys
 import threading
 import time
 from collections import deque
@@ -98,20 +100,168 @@ def counter_delta(start: dict, end: dict) -> list[dict]:
     return rows
 
 
-def current_rss_bytes() -> int | None:
+# Previous process CPU sample. The first current_cpu_percent() call stores a
+# baseline and returns None. A reported 0 would mean "no time has passed yet",
+# which is not a measurement.
+_CPU_BASELINE = {"wall": None, "process": None}
+
+
+def reset_process_cpu_baseline() -> None:
+    """Drop the CPU sample baseline. The next reading returns None."""
+    _CPU_BASELINE["wall"] = None
+    _CPU_BASELINE["process"] = None
+
+
+def _positive_int(value) -> int | None:
+    if isinstance(value, bool) or not isinstance(value, int):
+        return None
+    if value <= 0:
+        return None
+    return value
+
+
+def _rss_from_psutil() -> int | None:
+    import psutil
+
+    return _positive_int(int(psutil.Process().memory_info().rss))
+
+
+def _rss_from_windows() -> int | None:
+    class ProcessMemoryCounters(ctypes.Structure):
+        _fields_ = [
+            ("cb", ctypes.c_ulong),
+            ("PageFaultCount", ctypes.c_ulong),
+            ("PeakWorkingSetSize", ctypes.c_size_t),
+            ("WorkingSetSize", ctypes.c_size_t),
+            ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+            ("QuotaPagedPoolUsage", ctypes.c_size_t),
+            ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+            ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+            ("PagefileUsage", ctypes.c_size_t),
+            ("PeakPagefileUsage", ctypes.c_size_t),
+        ]
+
+    counters = ProcessMemoryCounters()
+    counters.cb = ctypes.sizeof(ProcessMemoryCounters)
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.GetCurrentProcess.restype = ctypes.c_void_p
+    query = getattr(kernel, "K32GetProcessMemoryInfo", None)
+    if query is None:
+        return None
+    query.argtypes = [ctypes.c_void_p, ctypes.POINTER(ProcessMemoryCounters), ctypes.c_ulong]
+    query.restype = ctypes.c_int
+    if not query(kernel.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+        return None
+    return _positive_int(int(counters.WorkingSetSize))
+
+
+def _rss_from_ps() -> int | None:
+    """Unix `ps` resident set, converted from KiB to bytes. Never used on Windows."""
+    if sys.platform == "win32":
+        return None
     try:
         text = subprocess.check_output(["ps", "-o", "rss=", "-p", str(os.getpid())], text=True).strip()
-        return int(text) * 1024
-    except (subprocess.CalledProcessError, ValueError):
+        kibibytes = int(text)
+    except (OSError, subprocess.CalledProcessError, ValueError):
         return None
+    if kibibytes <= 0:
+        return None
+    return kibibytes * 1024
+
+
+def current_rss_bytes() -> int | None:
+    """Resident set size of this process in bytes.
+
+    Returns None when the operating system does not provide a measurement.
+    Zero is not used as a stand-in for a missing reading.
+    """
+    readers = [_rss_from_psutil, _rss_from_windows if sys.platform == "win32" else _rss_from_ps]
+    for reader in readers:
+        try:
+            value = reader()
+        except Exception:
+            value = None
+        if value is not None:
+            return value
+    return None
+
+
+def _cpu_seconds_from_psutil() -> float | None:
+    import psutil
+
+    times = psutil.Process().cpu_times()
+    return float(times.user + times.system)
+
+
+def _cpu_seconds_from_windows() -> float | None:
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.GetCurrentProcess.restype = ctypes.c_void_p
+    kernel.GetProcessTimes.argtypes = [
+        ctypes.c_void_p,
+        ctypes.POINTER(ctypes.c_ulonglong),
+        ctypes.POINTER(ctypes.c_ulonglong),
+        ctypes.POINTER(ctypes.c_ulonglong),
+        ctypes.POINTER(ctypes.c_ulonglong),
+    ]
+    kernel.GetProcessTimes.restype = ctypes.c_int
+    created = ctypes.c_ulonglong()
+    exited = ctypes.c_ulonglong()
+    kernel_time = ctypes.c_ulonglong()
+    user_time = ctypes.c_ulonglong()
+    if not kernel.GetProcessTimes(
+        kernel.GetCurrentProcess(),
+        ctypes.byref(created),
+        ctypes.byref(exited),
+        ctypes.byref(kernel_time),
+        ctypes.byref(user_time),
+    ):
+        return None
+    return (int(kernel_time.value) + int(user_time.value)) / 10_000_000
+
+
+def _cpu_seconds_from_resource() -> float | None:
+    if sys.platform == "win32":
+        return None
+    try:
+        import resource
+    except ImportError:
+        return None
+    usage = resource.getrusage(resource.RUSAGE_SELF)
+    return float(usage.ru_utime + usage.ru_stime)
+
+
+def _process_cpu_seconds() -> float | None:
+    for reader in (_cpu_seconds_from_psutil, _cpu_seconds_from_windows if sys.platform == "win32" else _cpu_seconds_from_resource):
+        try:
+            value = reader()
+        except Exception:
+            value = None
+        if value is not None:
+            return value
+    return None
 
 
 def current_cpu_percent() -> float | None:
-    try:
-        text = subprocess.check_output(["ps", "-o", "%cpu=", "-p", str(os.getpid())], text=True).strip()
-        return float(text)
-    except (subprocess.CalledProcessError, ValueError):
+    """Process CPU utilization since the previous call, not system utilization.
+
+    The value uses the same scale as Unix `ps %cpu`: 100 means one full core,
+    and more than one core can push it above 100. The first call after import
+    or reset_process_cpu_baseline() establishes a baseline and returns None.
+    The reading does not wait or spawn a process when psutil or the platform
+    clock is available.
+    """
+    process_seconds = _process_cpu_seconds()
+    now = time.monotonic()
+    previous_wall = _CPU_BASELINE["wall"]
+    previous_process = _CPU_BASELINE["process"]
+    _CPU_BASELINE["wall"] = now
+    _CPU_BASELINE["process"] = process_seconds
+    if process_seconds is None or previous_wall is None or previous_process is None:
         return None
+    elapsed = now - previous_wall
+    if elapsed <= 0:
+        return None
+    return (process_seconds - previous_process) / elapsed * 100.0
 
 
 class NeuralStream:

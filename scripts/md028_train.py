@@ -19,7 +19,7 @@ import sys
 sys.path.insert(0, str(ROOT))
 
 from microduplex.candidate_c_config import configuration_hash  # noqa: E402
-from microduplex.live_pipeline import load_frozen_codec  # noqa: E402
+from microduplex.live_pipeline import load_frozen_codec, require_frozen_encodec_checkpoint  # noqa: E402
 from microduplex.md011_experimental import package_bytes, weight_bytes  # noqa: E402
 from microduplex.md020_candidate import UntrainedCandidate  # noqa: E402
 from microduplex.md023_infer import BlockCacheStep  # noqa: E402
@@ -79,8 +79,8 @@ def _train(model, optimizer, examples, steps: int, device, rss_start: int | None
         value.backward()
         nonzero = any(parameter.grad is not None and float(parameter.grad.detach().abs().sum().item()) > 0 for parameter in model.parameters())
         stepped = apply_synthetic_step(model, optimizer, ROOT)
-        if not stepped["gradients_finite"]:
-            aborted = "non_finite_gradient"
+        if not stepped["stepped"] or not stepped["gradients_finite"]:
+            aborted = stepped.get("reason") or "non_finite_gradient"
             break
         rss = current_rss_bytes()
         if rss is not None:
@@ -184,6 +184,7 @@ def main() -> None:
     parser.add_argument("--frames", type=int, default=CONTEXT_FRAMES)
     parser.add_argument("--skip-tests", action="store_true")
     args = parser.parse_args()
+    require_frozen_encodec_checkpoint()
     torch.set_num_threads(4)
     torch.manual_seed(SEED)
     device = torch.device("cpu")

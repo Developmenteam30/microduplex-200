@@ -6,6 +6,7 @@ step_variant(..., mode="stack"). Audio callbacks never call this module.
 
 from __future__ import annotations
 
+import hashlib
 import time
 from collections import deque
 from dataclasses import dataclass, field
@@ -26,6 +27,9 @@ UNSPECIFIED_LANGUAGE = 3
 MAX_CONTEXT = 1_200
 PLAYBACK_CHUNKS = 8
 CHECKPOINT_DIR = Path.home() / ".cache" / "torch" / "hub" / "checkpoints"
+FROZEN_ENCODEC_NAME = "encodec_24khz-d7cc33bc.th"
+FROZEN_ENCODEC_SHA256 = "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf"
+FROZEN_ENCODEC_BYTES = 93_171_529
 
 
 @dataclass
@@ -188,9 +192,46 @@ class DialogueRuntime:
         self.previous = torch.zeros(1, 8, dtype=torch.long)
 
 
+def frozen_encodec_path() -> Path:
+    return CHECKPOINT_DIR / FROZEN_ENCODEC_NAME
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def require_frozen_encodec_checkpoint() -> Path:
+    """Return the frozen EnCodec file after checking its size and SHA-256.
+
+    A missing file raises FileNotFoundError whose message starts with
+    ENCODEC_CHECKPOINT_MISSING. This function does not download or create
+    a replacement.
+    """
+    path = frozen_encodec_path()
+    if not path.is_file():
+        raise FileNotFoundError(
+            "ENCODEC_CHECKPOINT_MISSING: "
+            f"copy the existing frozen checkpoint to {path}. "
+            f"Expected {FROZEN_ENCODEC_BYTES} bytes and SHA-256 {FROZEN_ENCODEC_SHA256}. "
+            "Do not download a replacement."
+        )
+    size = path.stat().st_size
+    if size != FROZEN_ENCODEC_BYTES:
+        raise RuntimeError(f"ENCODEC_CHECKPOINT_SIZE_MISMATCH: {path} is {size} bytes")
+    digest = _sha256_file(path)
+    if digest != FROZEN_ENCODEC_SHA256:
+        raise RuntimeError(f"ENCODEC_CHECKPOINT_HASH_MISMATCH: {path}")
+    return path
+
+
 def load_frozen_codec():
     from encodec.model import EncodecModel
 
+    require_frozen_encodec_checkpoint()
     model = EncodecModel.encodec_model_24khz(repository=CHECKPOINT_DIR)
     model.set_target_bandwidth(6.0)
     model.eval()

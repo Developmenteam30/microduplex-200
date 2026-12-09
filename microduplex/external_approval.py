@@ -36,9 +36,20 @@ PLACEHOLDERS = frozenset({
 })
 
 
+def document_bytes(path: Path) -> bytes:
+    """Consent-document bytes with newlines folded to LF.
+
+    The stored SHA-256 is the committed document, whose newlines are LF.
+    A Windows checkout may hold the same characters with CRLF. The hash is
+    therefore the normalized document content, not the raw checkout bytes.
+    No other byte is changed.
+    """
+    return path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
 def document_sha256(path: Path | None = None) -> str:
     source = path or CONSENT_PATH
-    return hashlib.sha256(source.read_bytes()).hexdigest()
+    return hashlib.sha256(document_bytes(source)).hexdigest()
 
 
 def _blank(value: object) -> bool:

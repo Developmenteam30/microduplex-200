@@ -1,8 +1,10 @@
-# MD-029A Windows CPU environment lock
-# Generated inside .venv-windows-cpu. Do not install this file globally.
-# CPU PyTorch index: https://download.pytorch.org/whl/cpu
-# encodec==0.1.1 was installed with --no-deps so pip would not replace the CPU torch wheel.
-# PyYAML is absent: the training config parser is microduplex/candidate_c_config.py.
+# MD-029A.1 Windows CPU environment lock
+# Environment: .venv-windows-cpu
+# CPU index: https://download.pytorch.org/whl/cpu
+# torch 2.11.0+cpu is paired with torchaudio 2.11.1+cpu.
+# The CPU index has no torchaudio wheel for torch 2.12 or newer.
+# encodec==0.1.1 was installed with --no-deps.
+# PyYAML is not installed. The training config parser is local.
 
 einops==0.8.2
 encodec==0.1.1
@@ -13,8 +15,9 @@ MarkupSafe==3.0.3
 mpmath==1.3.0
 networkx==3.7
 numpy==2.5.5
+psutil==7.2.2
 setuptools==78.1.0
 sympy==1.14.0
-torch==2.15.0+cpu
+torch==2.11.0+cpu
 torchaudio==2.11.1+cpu
 typing_extensions==4.16.0
