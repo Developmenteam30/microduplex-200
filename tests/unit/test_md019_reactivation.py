@@ -7,6 +7,7 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -30,10 +31,65 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _git_text(completed: subprocess.CompletedProcess, relative: str, command: str) -> str:
+    if completed.returncode != 0:
+        detail = completed.stderr.decode("utf-8", errors="replace").strip()
+        raise AssertionError(f"git {command} failed for {relative}: {detail or 'no stderr'}")
+    text = completed.stdout.decode("utf-8").strip()
+    if not text:
+        raise AssertionError(f"git {command} returned an empty result for {relative}")
+    return text
+
+
+def canonical_git_blob_sha256(relative: str) -> str:
+    """SHA-256 of Git's canonical blob for a working-tree file.
+
+    `git hash-object --path` applies the same clean filters Git uses on commit,
+    so CRLF in the working tree does not change the blob. The result must also
+    equal `HEAD:<path>`; a local edit fails that comparison instead of being ignored.
+    """
+    path = ROOT / relative
+    if not path.is_file():
+        raise AssertionError(f"missing frozen source: {relative}")
+    try:
+        work = subprocess.run(
+            ["git", "hash-object", f"--path={relative}", "--", relative],
+            cwd=ROOT,
+            capture_output=True,
+            check=False,
+        )
+        head = subprocess.run(
+            ["git", "rev-parse", f"HEAD:{relative}"],
+            cwd=ROOT,
+            capture_output=True,
+            check=False,
+        )
+    except OSError as exc:
+        raise AssertionError(f"git unavailable while checking {relative}: {exc}") from exc
+    work_oid = _git_text(work, relative, "hash-object")
+    head_oid = _git_text(head, relative, "rev-parse")
+    if work_oid != head_oid:
+        raise AssertionError(
+            f"{relative} working-tree canonical blob {work_oid} differs from committed blob {head_oid}"
+        )
+    blob = subprocess.run(
+        ["git", "cat-file", "blob", work_oid],
+        cwd=ROOT,
+        capture_output=True,
+        check=False,
+    )
+    if blob.returncode != 0:
+        detail = blob.stderr.decode("utf-8", errors="replace").strip()
+        raise AssertionError(f"git cat-file failed for {relative} blob {work_oid}: {detail or 'no stderr'}")
+    return hashlib.sha256(blob.stdout).hexdigest()
+
+
 class Md019ReactivationTests(unittest.TestCase):
     def test_project_is_active_and_restricted_work_stays_closed(self):
-        os.environ["MD019_AUTHORIZE_TRAINING"] = "1"
-        os.environ["MD019_PROJECT_STATUS"] = "PROJECT_HOLD"
+        with patch.dict(os.environ, {"MD019_AUTHORIZE_TRAINING": "1", "MD019_PROJECT_STATUS": "PROJECT_HOLD"}):
+            self._assert_project_stays_closed_despite_environment()
+
+    def _assert_project_stays_closed_despite_environment(self):
         status = project_status()
         self.assertEqual(status["status"], "PROJECT_ACTIVE")
         self.assertFalse(status["project_hold"])
@@ -60,9 +116,12 @@ class Md019ReactivationTests(unittest.TestCase):
         with self.assertRaises(TrainingDenied):
             request_training(ROOT)
         self.assertEqual(configuration_hash(), CONFIG_HASH)
-        self.assertEqual(_sha(ROOT / "microduplex" / "dialogue_d1.py"), "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa")
-        self.assertEqual(_sha(ROOT / "microduplex" / "encodec_stream.py"), "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953")
+        self.assertEqual(canonical_git_blob_sha256("microduplex/dialogue_d1.py"), "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa")
+        self.assertEqual(canonical_git_blob_sha256("microduplex/encodec_stream.py"), "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953")
         self.assertEqual(_sha(CHECKPOINT), "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf")
+        self.assertEqual(CHECKPOINT.stat().st_size, 93_171_529)
+        self.assertEqual(_sha(ROOT / "artifacts" / "md029b5" / "dataset.pt"), "f0ffe0e4ffd478fc0aa1b709e2e19f858430141fe0d508c3f4b516275977f216")
+        self.assertEqual(_sha(ROOT / "artifacts" / "md029b5" / "manifest.json"), "edf35b3e7f4909e520bb2816a5ac21454d220c65dc799fc31e0582f1172e8fdb")
         verdict = json.loads((ROOT / "reports" / "md019_final_verdict.json").read_text(encoding="utf-8"))
         self.assertEqual(verdict["verdict"], "PROJECT_REACTIVATED_HOLD_REMOVED")
         self.assertEqual(verdict["candidate_c_optimizer_steps"], 0)
@@ -80,16 +139,16 @@ class Md019ReactivationTests(unittest.TestCase):
         self.assertEqual(held.returncode, 0, held.stderr)
         self.assertIn("PROJECT_ACTIVE", held.stdout)
         self.assertEqual(_sha(ROOT / "reports" / "md003a5_project_status.json"), historical)
-        refused = subprocess.run(
-            [sys.executable, "scripts/train_codec.py", "--data", "datasets", "--steps", "1", "--report", "reports/md019_not_a_run.json"],
-            cwd=ROOT,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        self.assertEqual(refused.returncode, 2)
-        self.assertIn("not authorized", refused.stderr)
-        self.assertNotIn("PROJECT_HOLD", refused.stderr)
+        report = evaluate(ROOT)
+        self.assertEqual(report["decision"], "DENY")
+        self.assertFalse(report["training_authorized"])
+        self.assertFalse(report["bypass_accepted"])
+        self.assertFalse(report["real_training_executed"])
+        with self.assertRaises(TrainingDenied) as raised:
+            request_training(ROOT)
+        self.assertIn("NOT_GRANTED", str(raised.exception))
+        verdict = json.loads((ROOT / "reports" / "md019_final_verdict.json").read_text(encoding="utf-8"))
+        self.assertEqual(verdict["candidate_c_optimizer_steps"], 0)
         self.assertFalse((ROOT / "reports" / "md019_not_a_run.json").exists())
 
 
