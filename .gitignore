@@ -19,5 +19,6 @@ datasets/audio/
 *.onnx
 *.gguf
 checkpoints/
+/experiments/
 models/weights/
 .DS_Store
