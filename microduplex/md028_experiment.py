@@ -13,7 +13,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from microduplex.candidate_c_config import configuration_hash
+from microduplex.candidate_c_config import LANGUAGE_IDS, configuration_hash
 from microduplex.dialogue_d1 import INIT_SEED
 from microduplex.md011_experimental import CANDIDATE_C, ExperimentalDialogue
 from microduplex.md023_integrity import weight_fingerprint
@@ -117,6 +117,18 @@ def _align(tokens: torch.Tensor, frames: int) -> tuple[torch.Tensor, dict]:
     return tokens[:kept].contiguous(), {"encoder_frames": actual, "kept_frames": kept, "label_frames": frames}
 
 
+def training_fields(companion_tokens: torch.Tensor) -> dict:
+    """Inputs read by forward_loss. Language id 3 is the existing unspecified class."""
+    companion_input = torch.zeros_like(companion_tokens)
+    if int(companion_tokens.shape[0]) > 1:
+        companion_input[1:] = companion_tokens[:-1]
+    return {
+        "companion_input": companion_input,
+        "teacher_codes": companion_tokens.clone(),
+        "language_id": int(LANGUAGE_IDS["unspecified"]),
+    }
+
+
 def build_example(codec, spec: dict, frames: int = CONTEXT_FRAMES) -> dict:
     rendered = render_pattern(spec, frames)
     user_tokens, user_align = _align(encode_waveform(codec, rendered["user_wave"]), frames)
@@ -128,20 +140,18 @@ def build_example(codec, spec: dict, frames: int = CONTEXT_FRAMES) -> dict:
     companion_report = validate_tokens(companion_tokens.view(1, kept, CODEBOOKS), samples=kept * HOP)
     if not report["ok"] or not companion_report["ok"]:
         raise RuntimeError(f"token contract failed for {spec['name']}: {report['issues']} {companion_report['issues']}")
-    companion_input = torch.zeros_like(companion_tokens)
-    if kept > 1:
-        companion_input[1:] = companion_tokens[:-1]
+    fields = training_fields(companion_tokens)
     return {
         "name": spec["name"],
         "split": spec["split"],
         "user_tokens": user_tokens,
         "companion_tokens": companion_tokens,
-        "companion_input": companion_input,
-        "teacher_codes": companion_tokens.clone(),
+        "companion_input": fields["companion_input"],
+        "teacher_codes": fields["teacher_codes"],
         "user_activity": torch.from_numpy(rendered["user_activity"][:kept].copy()),
         "companion_activity": torch.from_numpy(rendered["companion_activity"][:kept].copy()),
         "turn": torch.from_numpy(rendered["turn"][:kept].copy()),
-        "language_id": 3,
+        "language_id": fields["language_id"],
         "alignment": {"user": user_align, "companion": companion_align, "kept_frames": kept},
         "natural_speech": False,
         "samples": kept * HOP,
