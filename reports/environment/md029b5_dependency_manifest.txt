@@ -1,0 +1,55 @@
+MD-029B.5 dependency manifest
+Date: 2026-12-10
+Verdict: CANONICAL_EXPORT_CREATED
+Host: Windows reconstruction, not the historical Mac environment
+
+Interpreter:
+C:\Users\USER\AppData\Local\Programs\Python\Python312\python.exe
+Python 3.12.10
+
+Venv:
+.venv-md029b5-torch222
+
+Known historical targets installed here:
+- torch==2.2.2+cpu
+- torchaudio==2.2.2+cpu
+- encodec==0.1.1
+
+Known historical target that this host does not match:
+- CPython 3.12.13 on macOS was not used. This venv is Windows Python 3.12.10.
+
+Reconstructed dependencies:
+- numpy==1.26.4
+  Pin chosen because torch 2.2.2 predates the NumPy 2 ABI. Not a version recorded by MD-028.
+- einops==0.8.2
+  Unpinned EnCodec dependency, installed with --no-deps.
+
+Torch wheel dependencies resolved from the official CPU index and PyPI:
+- filelock==4.4.2
+- fsspec==2026.9.0
+- Jinja2==3.1.6
+- MarkupSafe==3.0.4
+- mpmath==1.3.0
+- networkx==3.7
+- sympy==1.14.0
+- typing_extensions==4.16.0
+
+pip freeze:
+
+einops==0.8.2
+encodec==0.1.1
+filelock==4.4.2
+fsspec==2026.9.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+mpmath==1.3.0
+networkx==3.7
+numpy==1.26.4
+sympy==1.14.0
+torch==2.2.2+cpu
+torchaudio==2.2.2+cpu
+typing_extensions==4.16.0
+
+Left unchanged:
+- .venv-windows-cpu (torch 2.11.0+cpu)
+- the existing Python 3.12.10 installation

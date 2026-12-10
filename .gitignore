@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 .venv/
 .venv-windows-cpu/
+.venv-md029b5-torch222/
 .python-version
 .mypy_cache/
 .pytest_cache/
