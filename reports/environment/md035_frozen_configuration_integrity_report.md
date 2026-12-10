@@ -1,6 +1,6 @@
 # MD-035 frozen configuration integrity report
 
-Date: 2026-12-10. Starting commit: `42bc5194e71a2b2c0b22cd7d0c484ea5f85ab1c8`. The working tree was clean. No commit was created.
+Date: 2026-12-10. Starting commit: `42bc5194e71a2b2c0b22cd7d0c484ea5f85ab1c8`. The working tree was clean. MD-035 commit: `43d3345c827ba08572955a0850004932c821f376`.
 
 ## MD-029B
 
