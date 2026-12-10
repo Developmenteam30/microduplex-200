@@ -148,6 +148,12 @@ def build_example(codec, spec: dict, frames: int = CONTEXT_FRAMES) -> dict:
     }
 
 
+def tensor_sha256(value: torch.Tensor) -> str:
+    """SHA-256 of the contiguous tensor bytes consumed by dataset_fingerprint()."""
+    array = value.detach().cpu().contiguous().numpy()
+    return hashlib.sha256(array.tobytes()).hexdigest()
+
+
 def dataset_fingerprint(examples: list[dict]) -> str:
     digest = hashlib.sha256()
     for example in examples:
