@@ -1,6 +1,6 @@
 # MD-036 synthetic Windows report
 
-Date: 2026-12-10. Starting commit: `b739698140d09e49e38753dcd4796a666627f2a3`.
+Date: 2026-12-10. Starting commit: `b739698140d09e49e38753dcd4796a666627f2a3`. Experiment commit: `c1eca65c1785f4b0802bb360cb314e787f55f211`.
 
 The 200-step run completed. It is a pipeline and CPU test on tones and silence. It is not a speech result.
 
