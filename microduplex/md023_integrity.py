@@ -6,6 +6,7 @@ import hashlib
 from pathlib import Path
 
 from microduplex.candidate_c_config import configuration_hash
+from microduplex.canonical_source import CanonicalSourceError, canonical_blob_sha256
 from microduplex.md011_experimental import ENCODEC_BYTES, PACKAGE_LIMIT, package_bytes, weight_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,15 +36,24 @@ def weight_fingerprint(model) -> str:
     return digest.hexdigest()
 
 
-def frozen_report() -> dict:
-    dialogue = ROOT / "microduplex" / "dialogue_d1.py"
-    adapter = ROOT / "microduplex" / "encodec_stream.py"
+def _source_hash(root: Path, relative: str) -> tuple[str | None, str | None]:
+    """Canonical blob hash, or an explicit error. Never a raw working-tree hash."""
+    try:
+        return canonical_blob_sha256(root, relative), None
+    except CanonicalSourceError as exc:
+        return None, str(exc)
+
+
+def frozen_report(source_root: Path | None = None) -> dict:
+    root = Path(source_root) if source_root is not None else ROOT
+    dialogue_hash, dialogue_error = _source_hash(root, "microduplex/dialogue_d1.py")
+    adapter_hash, adapter_error = _source_hash(root, "microduplex/encodec_stream.py")
     config = ROOT / "configs" / "candidate_c_training.yaml"
     checkpoint_hash = sha256_file(CHECKPOINT) if CHECKPOINT.exists() else None
     config_hash = configuration_hash()
     hashes = {
-        "microduplex/dialogue_d1.py": sha256_file(dialogue),
-        "microduplex/encodec_stream.py": sha256_file(adapter),
+        "microduplex/dialogue_d1.py": dialogue_hash,
+        "microduplex/encodec_stream.py": adapter_hash,
         "configs/candidate_c_training.yaml": sha256_file(config),
         "encodec_checkpoint": checkpoint_hash,
         "configuration_sha256": config_hash,
@@ -51,12 +61,16 @@ def frozen_report() -> dict:
     return {
         "hashes": hashes,
         "expected": EXPECTED,
-        "dialogue_d1_unchanged": hashes["microduplex/dialogue_d1.py"] == EXPECTED["microduplex/dialogue_d1.py"],
-        "adapter_unchanged": hashes["microduplex/encodec_stream.py"] == EXPECTED["microduplex/encodec_stream.py"],
+        "dialogue_d1_unchanged": dialogue_hash == EXPECTED["microduplex/dialogue_d1.py"],
+        "adapter_unchanged": adapter_hash == EXPECTED["microduplex/encodec_stream.py"],
         "checkpoint_unchanged": checkpoint_hash == EXPECTED["encodec_checkpoint"],
         "configuration_unchanged": config_hash == EXPECTED["configuration_sha256"],
         "checkpoint_bytes": CHECKPOINT.stat().st_size if CHECKPOINT.exists() else None,
         "checkpoint_bytes_match_accounting_constant": CHECKPOINT.exists() and CHECKPOINT.stat().st_size == ENCODEC_BYTES,
+        "source_errors": {
+            "microduplex/dialogue_d1.py": dialogue_error,
+            "microduplex/encodec_stream.py": adapter_error,
+        },
     }
 
 
