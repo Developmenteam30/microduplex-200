@@ -1,6 +1,6 @@
 # MD-034 canonical integrity report
 
-Date: 2026-12-10. Starting commit: `11d284f58c8a85a5c87963fb571457122f2f5381`. No commit was created.
+Date: 2026-12-10. Starting commit: `11d284f58c8a85a5c87963fb571457122f2f5381`. MD-034 commit: `42bc5194e71a2b2c0b22cd7d0c484ea5f85ab1c8`.
 
 ## Root cause
 

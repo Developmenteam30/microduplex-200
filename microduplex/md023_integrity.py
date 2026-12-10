@@ -12,9 +12,11 @@ from microduplex.md011_experimental import ENCODEC_BYTES, PACKAGE_LIMIT, package
 ROOT = Path(__file__).resolve().parents[1]
 CHECKPOINT = Path.home() / ".cache" / "torch" / "hub" / "checkpoints" / "encodec_24khz-d7cc33bc.th"
 
+YAML_RELATIVE = "configs/candidate_c_training.yaml"
 EXPECTED = {
     "microduplex/dialogue_d1.py": "e8bcf9826539686c9b220bfbd578e83a87221f8d897b73171b9ea1f571dfb6aa",
     "microduplex/encodec_stream.py": "b7854f67b009926c35aefb2199b095e1ce65f857ec545fe7e9b45c48c531e953",
+    YAML_RELATIVE: "30a3db5cee680572b3752b0eea3e4486b6499d22f5d4bf10ec194c6b25b8f63b",
     "encodec_checkpoint": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
     "configuration_sha256": "f42d1fda449a2da990a27a5c510c6951f30e0b56ebdc17561a35142047e34220",
 }
@@ -48,13 +50,13 @@ def frozen_report(source_root: Path | None = None) -> dict:
     root = Path(source_root) if source_root is not None else ROOT
     dialogue_hash, dialogue_error = _source_hash(root, "microduplex/dialogue_d1.py")
     adapter_hash, adapter_error = _source_hash(root, "microduplex/encodec_stream.py")
-    config = ROOT / "configs" / "candidate_c_training.yaml"
+    yaml_hash, yaml_error = _source_hash(root, YAML_RELATIVE)
     checkpoint_hash = sha256_file(CHECKPOINT) if CHECKPOINT.exists() else None
     config_hash = configuration_hash()
     hashes = {
         "microduplex/dialogue_d1.py": dialogue_hash,
         "microduplex/encodec_stream.py": adapter_hash,
-        "configs/candidate_c_training.yaml": sha256_file(config),
+        YAML_RELATIVE: yaml_hash,
         "encodec_checkpoint": checkpoint_hash,
         "configuration_sha256": config_hash,
     }
@@ -63,6 +65,7 @@ def frozen_report(source_root: Path | None = None) -> dict:
         "expected": EXPECTED,
         "dialogue_d1_unchanged": dialogue_hash == EXPECTED["microduplex/dialogue_d1.py"],
         "adapter_unchanged": adapter_hash == EXPECTED["microduplex/encodec_stream.py"],
+        "yaml_unchanged": yaml_hash == EXPECTED[YAML_RELATIVE],
         "checkpoint_unchanged": checkpoint_hash == EXPECTED["encodec_checkpoint"],
         "configuration_unchanged": config_hash == EXPECTED["configuration_sha256"],
         "checkpoint_bytes": CHECKPOINT.stat().st_size if CHECKPOINT.exists() else None,
@@ -70,6 +73,7 @@ def frozen_report(source_root: Path | None = None) -> dict:
         "source_errors": {
             "microduplex/dialogue_d1.py": dialogue_error,
             "microduplex/encodec_stream.py": adapter_error,
+            YAML_RELATIVE: yaml_error,
         },
     }
 

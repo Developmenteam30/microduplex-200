@@ -13,6 +13,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from microduplex.canonical_source import CanonicalSourceError, canonical_blob_sha256  # noqa: E402
 from microduplex.candidate_c_config import configuration_hash  # noqa: E402
 from microduplex.dialogue_d1 import INIT_SEED, DialogueD1  # noqa: E402
 from microduplex.live_pipeline import (  # noqa: E402
@@ -76,14 +77,9 @@ REPORTED = {
 }
 
 
-def _git_blob_sha256(relative: str) -> str:
-    completed = subprocess.run(
-        ["git", "cat-file", "blob", f"HEAD:{relative}"],
-        cwd=ROOT,
-        check=True,
-        capture_output=True,
-    )
-    return hashlib.sha256(completed.stdout).hexdigest()
+def _git_blob_sha256(relative: str, root: Path | None = None) -> str:
+    """SHA-256 of the canonical blob. A working-tree edit fails closed."""
+    return canonical_blob_sha256(ROOT if root is None else root, relative)
 
 
 def _file_identity(path: Path) -> dict:
@@ -379,6 +375,93 @@ class CheckpointValidationTests(unittest.TestCase):
         self.assertEqual(after["adapter_blob_sha256"], ADAPTER_BLOB_SHA256)
         self.assertIs(after["status"]["training_allowed"], False)
         self.assertIs(after["status"]["recruitment_allowed"], False)
+
+
+class Md029bSourceIntegrityTests(unittest.TestCase):
+    """Working-tree checks for the MD-029B blob helper. No model and no training."""
+
+    def test_crlf_checkout_matches_canonical_blob(self):
+        import os
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            env = os.environ.copy()
+            env.update(
+                {
+                    "GIT_AUTHOR_NAME": "md035",
+                    "GIT_AUTHOR_EMAIL": "md035@example.com",
+                    "GIT_COMMITTER_NAME": "md035",
+                    "GIT_COMMITTER_EMAIL": "md035@example.com",
+                }
+            )
+
+            def git(*args: str) -> None:
+                completed = subprocess_run(args, repo, env)
+                self.assertEqual(completed.returncode, 0, completed.stderr.decode("utf-8", errors="replace"))
+
+            git("init", "-b", "main")
+            git("config", "core.autocrlf", "true")
+            relative = "sample.py"
+            (repo / relative).write_bytes(b"alpha\nbeta\n")
+            git("add", "--", relative)
+            git("commit", "-m", "lf")
+            (repo / relative).write_bytes(b"alpha\r\nbeta\r\n")
+            digest = _git_blob_sha256(relative, repo)
+            self.assertEqual(digest, hashlib.sha256(b"alpha\nbeta\n").hexdigest())
+
+    def test_uncommitted_edit_fails(self):
+        import os
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            env = os.environ.copy()
+            env.update(
+                {
+                    "GIT_AUTHOR_NAME": "md035",
+                    "GIT_AUTHOR_EMAIL": "md035@example.com",
+                    "GIT_COMMITTER_NAME": "md035",
+                    "GIT_COMMITTER_EMAIL": "md035@example.com",
+                }
+            )
+
+            def git(*args: str) -> None:
+                completed = subprocess_run(args, repo, env)
+                self.assertEqual(completed.returncode, 0, completed.stderr.decode("utf-8", errors="replace"))
+
+            git("init", "-b", "main")
+            (repo / "sample.py").write_bytes(b"alpha\n")
+            git("add", "--", "sample.py")
+            git("commit", "-m", "base")
+            (repo / "sample.py").write_bytes(b"alpha\nedited\n")
+            with self.assertRaises(CanonicalSourceError) as raised:
+                _git_blob_sha256("sample.py", repo)
+            self.assertIn("differs from committed blob", str(raised.exception))
+
+    def test_missing_git_fails_closed(self):
+        from unittest.mock import patch
+
+        with patch("microduplex.canonical_source.subprocess.run", side_effect=FileNotFoundError("git")):
+            with self.assertRaises(CanonicalSourceError) as raised:
+                _git_blob_sha256("microduplex/dialogue_d1.py")
+        self.assertIn("git unavailable", str(raised.exception).lower())
+
+    def test_missing_source_fails_closed(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(CanonicalSourceError) as raised:
+                _git_blob_sha256("missing.py", Path(tmp))
+        self.assertIn("missing frozen source: missing.py", str(raised.exception))
+
+    def test_committed_project_sources_keep_frozen_hashes(self):
+        self.assertEqual(_git_blob_sha256("microduplex/dialogue_d1.py"), D1_BLOB_SHA256)
+        self.assertEqual(_git_blob_sha256("microduplex/encodec_stream.py"), ADAPTER_BLOB_SHA256)
+
+
+def subprocess_run(args, repo, env):
+    return subprocess.run(["git", *args], cwd=repo, env=env, capture_output=True, check=False)
 
 
 if __name__ == "__main__":
